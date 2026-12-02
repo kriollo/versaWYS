@@ -20,24 +20,24 @@
         "format:check": "prettier --check \"src/**/*.{js,ts,vue,css,json}\""
     },
     "dependencies": {
-        "sweetalert2": "^11.26.25",
+        "sweetalert2": "^11.26.26",
         "vue": "^3.5.46"
     },
     "devDependencies": {
         "@prettier/plugin-php": "^0.26.0",
         "@tailwindcss/cli": "4.3.5",
-        "@trivago/prettier-plugin-sort-imports": "^6.0.2",
-        "@types/node": "^26.6.6",
+        "@trivago/prettier-plugin-sort-imports": "^6.0.3",
+        "@types/node": "^26.6.11",
         "@vue/compiler-dom": "^3.5.46",
         "@vue/reactivity": "^3.5.46",
         "@vue/runtime-core": "^3.5.46",
         "@vue/runtime-dom": "^3.5.46",
         "@zackad/prettier-plugin-twig": "^0.18.1",
         "code-tag": "^1.2.0",
-        "globals": "^17.14.0",
-        "oxlint": "1.95.0",
+        "globals": "^17.15.0",
+        "oxlint": "1.96.0",
         "prettier": "3.10.1",
         "tailwindcss": "4.3.5",
-        "versacompiler": "3.0.3"
+        "versacompiler": "3.0.4"
     }
 }

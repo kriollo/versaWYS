@@ -826,8 +826,7 @@ class SPANavigation {
         try {
             // Solo la app de la página: la barra superior tiene sus propias apps y no se tocan al navegar
             const contenedorVue = document.querySelector(DOM_SELECTORS.MAIN_CONTENT) as
-                | (Element & { __vue_app__?: { unmount: () => void } })
-                | null;
+                (Element & { __vue_app__?: { unmount: () => void } }) | null;
             try {
                 contenedorVue?.__vue_app__?.unmount();
             } catch (error) {

@@ -138,7 +138,7 @@
     };
     const setFilesLocal = (filesInput: FileList | null) => {
         ArrayFilesErrors.value = [];
-        if (!filesInput || filesInput.length <= 0) {
+        if (!filesInput || filesInput.length === 0) {
             loading.value = false;
             return;
         }

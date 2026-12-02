@@ -248,10 +248,7 @@ class DashboardManager {
 
         const toggleSidebarMobile = (): void => {
             $toggleAsideHamburger.classList.toggle('rotate-90');
-            $toggleAside.setAttribute(
-                'aria-expanded',
-                String($toggleAsideHamburger.classList.contains('rotate-90')),
-            );
+            $toggleAside.setAttribute('aria-expanded', String($toggleAsideHamburger.classList.contains('rotate-90')));
 
             const width = window.innerWidth;
             if (UI_BREAKPOINTS.MOBILE_MAX_WIDTH > width) {
