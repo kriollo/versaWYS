@@ -924,13 +924,11 @@ class SPANavigation {
         const normalPriorityScripts = externalScripts.filter(script => (script.priority ?? 0) <= 0);
 
         // Cargar scripts de alta prioridad primero (secuencialmente)
-        if (highPriorityScripts.length > 0) {
-            // Usar un bucle for...of para garantizar la carga secuencial y fiable
-            for (const script of highPriorityScripts) {
-                if (script.src) {
-                    // eslint-disable-next-line no-await-in-loop
-                    await this.loadExternalScript(script.src);
-                }
+        // Usar un bucle for...of para garantizar la carga secuencial y fiable
+        for (const script of highPriorityScripts) {
+            if (script.src) {
+                // eslint-disable-next-line no-await-in-loop
+                await this.loadExternalScript(script.src);
             }
         }
 
