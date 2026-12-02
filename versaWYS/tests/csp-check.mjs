@@ -20,11 +20,21 @@ const chrome = spawn('google-chrome', [
     `--remote-debugging-port=${PORT}`, `--user-data-dir=${tmp}/chrome`, 'about:blank',
 ], { stdio: 'ignore' });
 
-let targets;
-for (let i = 0; i < 50 && !targets; i++) {
-    try { targets = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json(); } catch { await sleep(200); }
+// Chrome tarda en abrir su puerto y en crear la pestaña: en un CI frío puede pasar de 10 s
+let page;
+for (let i = 0; i < 150 && !page; i++) {
+    try {
+        page = (await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json()).find(t => t.type === 'page');
+    } catch {
+        // Aún no abre el puerto
+    }
+    if (!page) await sleep(200);
 }
-const page = targets.find(t => t.type === 'page');
+if (!page) {
+    console.error('Chrome no abrió una pestaña en 30 s');
+    chrome.kill();
+    process.exit(1);
+}
 const ws = new WebSocket(page.webSocketDebuggerUrl);
 await new Promise(r => ws.addEventListener('open', r));
 
