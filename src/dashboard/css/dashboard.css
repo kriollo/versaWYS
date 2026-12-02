@@ -23,7 +23,7 @@ layer(base);
     --color-gray-200: #e5e5e5;
     --color-gray-300: #d4d4d4;
     --color-gray-400: #a3a3a3;
-    --color-gray-500: #737373;
+    --color-gray-500: #6b6b6b;
     --color-gray-600: #525252;
     --color-gray-700: #404040;
     --color-gray-800: #262626;
@@ -183,6 +183,107 @@ layer(base);
     button:not(:disabled),
     [role='button']:not(:disabled) {
         cursor: pointer;
+    }
+}
+
+/* Contraste mínimo de texto 4.5:1 (WCAG 1.4.3) en ambos temas, para todas las pantallas */
+.text-white.bg-brand,
+.text-white.bg-brand-600 {
+    background-color: var(--color-brand-700);
+}
+
+.text-white.bg-brand:hover,
+.text-white.bg-brand-600:hover {
+    background-color: var(--color-brand-800);
+}
+
+html:not(.dark) .text-brand {
+    color: var(--color-brand-700);
+}
+
+html.dark .text-brand:not([class*='dark:text-']) {
+    color: var(--color-brand-400);
+}
+
+html:not(.dark) .text-gray-400:not(.bg-black *) {
+    color: var(--color-gray-500);
+}
+
+html.dark .text-gray-500:not([class*='dark:text-']),
+html.dark .dark\:text-gray-500,
+html.dark .dark\:text-gray-600 {
+    color: var(--color-gray-400);
+}
+
+html.dark :is([type='checkbox'], [type='radio']):not(:checked) {
+    background-color: var(--color-gray-700);
+    border-color: var(--color-gray-500);
+}
+
+/* Foco visible en todo control que no define el suyo (WCAG 2.4.7) */
+:where(a, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+}
+
+/* Los formularios no se salen de la pantalla: los anchos fijos ceden en el teléfono */
+@media (max-width: 639px) {
+    #main-content :is(select, input, textarea) {
+        max-width: 100%;
+    }
+
+    /* 16px evita el zoom automático de iOS al enfocar un campo */
+    :is(select, input:not([type='checkbox']):not([type='radio']), textarea) {
+        font-size: 1rem;
+    }
+}
+
+/* Las píldoras y textos de la tabla común parten en 11px */
+.text-\[10px\] {
+    font-size: 0.6875rem;
+}
+
+/* Con el dedo, los controles de las filas tienen espacio para tocarlos (WCAG 2.5.8) */
+#main-content td button,
+#main-content td a {
+    min-width: 1.5rem;
+    min-height: 1.5rem;
+}
+
+/* Enlaces y botones de texto sueltos: alto mínimo para tocarlos */
+@media (max-width: 1279px) {
+    #main-content :is(nav[aria-label='Breadcrumb'] a, button.text-xs, a.text-sm.inline-block, li > a) {
+        display: inline-flex;
+        align-items: center;
+        min-height: 1.5rem;
+    }
+}
+
+@media (pointer: coarse) {
+    #main-content td button {
+        min-width: 2.25rem;
+        min-height: 2.25rem;
+    }
+}
+
+#main-content input[type='number']:not([class]),
+#main-content select {
+    min-height: 2rem;
+}
+
+/* Teléfonos angostos: las barras de herramientas bajan de línea antes que salirse */
+@media (max-width: 379px) {
+    #main-content .flex.items-center.gap-4 {
+        flex-wrap: wrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
     }
 }
 
@@ -641,6 +742,65 @@ ul[id^='dropdown-'] {
     /* Si el sidebar está en el lado izquierdo, mostrar submenús a la derecha */
     #sidebar ul[id^='dropdown-'] {
         @apply left-full right-auto ml-2 mr-0;
+    }
+}
+
+/* En el teléfono el submenú se despliega bajo su opción, como acordeón, en vez de flotar sobre el menú */
+@media (max-width: 1023px) {
+    /* Columna con altura propia: sin ella la lista no tiene dónde desplazarse */
+    #sidebar:not(.hidden) {
+        display: flex;
+        flex-direction: column;
+        width: min(20rem, 86vw);
+        height: 100dvh;
+        z-index: 25;
+        box-shadow: 0 0 2rem rgb(0 0 0 / 0.35);
+    }
+
+    #sidebar .sidebar-scroll {
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        padding-inline: 0.5rem;
+        padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+    }
+
+    #sidebar .sidebar-item-button,
+    #sidebar versa-link > a,
+    #sidebar .sidebar-item a {
+        min-height: 2.75rem;
+    }
+
+    #sidebar .sidebar-item-button[aria-expanded='true'] [sidebar-item-i] {
+        rotate: 90deg;
+    }
+
+    #sidebar .tooltip-sidebar {
+        display: none;
+    }
+
+    #sidebar .sidebar-item {
+        flex-wrap: wrap;
+    }
+
+    #sidebar [class*='hover:ml-4']:hover {
+        margin-left: 0;
+    }
+
+    #sidebar ul[id^='dropdown-'] {
+        position: static !important;
+        width: 100%;
+        min-width: 0;
+        max-height: none !important;
+        margin: 0;
+        border: 0;
+        box-shadow: none;
+        padding: 0 0 0.25rem 1.75rem;
+        background: transparent;
+        transition: none;
+    }
+
+    #sidebar ul[id^='dropdown-']:not([style*='visible']) {
+        display: none;
     }
 }
 

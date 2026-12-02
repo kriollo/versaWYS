@@ -851,7 +851,7 @@ class SPANavigation {
             const script = document.createElement('script');
             script.type = 'module';
             script.src = `/public/dashboard/js/${SCRIPT_NAMES.VUE_LOADER}?${Date.now()}&m=${modulePath}`;
-            // vue-loader descarta su módulo si, al terminar de descargarlo, ya se navegó a otra página
+            // Vue-loader descarta su módulo si, al terminar de descargarlo, ya se navegó a otra página
             (window as any).__spaVueVigente = script.src;
 
             // Remover scripts anteriores

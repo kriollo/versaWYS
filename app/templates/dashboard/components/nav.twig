@@ -1,13 +1,13 @@
 <nav
     class="fixed z-30 w-full bg-white border-b border-gray-200 dark:bg-gray-950 dark:border-gray-800 transition-colors duration-200">
-    <div class="px-3 py-3 lg:px-5 lg:pl-3">
+    <div class="px-1 py-3 sm:px-3 lg:px-5 lg:pl-3">
         <div class="flex items-center justify-between">
             <div class="flex items-center justify-start">
-                <a href="{{ getPanelUrl('dashboard') }}" data-spa class="flex mx-2 md:mr-4 group" title="VersaWYS">
+                <a href="{{ getPanelUrl('dashboard') }}" data-spa class="flex shrink-0 mx-1 sm:mx-2 md:mr-4 group" title="{{ config.build.name }}">
                     <img
                         src="{{ getAssets('dashboard', 'img', '/favicon.png') }}"
                         class="h-12 mr-3 transition-transform group-hover:scale-105"
-                        alt="VERSABOT Logo" />
+                        alt="{{ config.build.name }}" />
                     <span
                         class="hidden md:flex self-center text-xl font-bold sm:text-2xl whitespace-nowrap dark:text-white tracking-tight">
                         {% set _app_name_parts = config.build.name|split(' ') %}
@@ -24,6 +24,8 @@
                 <div class="flex items-center">
                     <button
                         id="toggleAside"
+                        type="button"
+                        aria-label="Abrir o cerrar el menú"
                         aria-expanded="true"
                         aria-controls="sidebar"
                         class="p-2 text-gray-600 rounded-sm cursor-pointer hover:text-gray-900 hover:bg-gray-100 focus:bg-gray-100 dark:focus:bg-[#1a1a1a] focus:ring-2 focus:ring-gray-100 dark:focus:ring-gray-700 dark:text-gray-400 dark:hover:bg-[#1a1a1a] dark:hover:text-brand flex justify-center items-center transition-all duration-200">
@@ -45,7 +47,7 @@
                 </div>
             </div>
 
-            <div class="flex items-center gap-2">
+            <div class="flex shrink-0 items-center sm:gap-2">
                 <div class="hidden mr-3 -mb-1 sm:block">
                     {% if current_user.role != 'superadmin' %}
                         <span class="text-sm font-medium text-gray-500 dark:text-gray-400">
@@ -115,7 +117,7 @@
                     <div>
                         <button
                             type="button"
-                            class="flex text-sm rounded-full border-2 border-black focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600 dark:border-brand transition-colors"
+                            class="flex shrink-0 text-sm rounded-full border-2 border-black focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600 dark:border-brand transition-colors"
                             id="user-menu-button-2"
                             aria-expanded="false"
                             data-dropdown-toggle="dropdown">

@@ -5,10 +5,16 @@ Los cambios del núcleo están en el CHANGELOG de `versawys/kernel`.
 
 ## [Unreleased]
 
+### Añadido
+- **Menú lateral en teléfono y tablet**: en el teléfono el submenú se abre bajo su opción, como acordeón, con áreas táctiles de 44 px. En tablet horizontal (menos de 1280 px) el menú parte contraído si no hay una preferencia guardada. El botón del menú tiene nombre accesible y `aria-expanded` refleja si está abierto.
+- **Accesibilidad base para todas las pantallas**: contraste de texto 4.5:1 (WCAG 1.4.3) en ambos temas, foco visible en todo control (2.4.7), controles de las filas de al menos 24 px (2.5.8) y 36 px con el dedo, formularios que no se salen en el teléfono (con texto de 16 px, sin el zoom de iOS) y respeto a `prefers-reduced-motion`.
+
 ### Corregido
+- La barra superior usa `config.build.name` como título y texto alternativo del logo, y no se desborda en teléfonos angostos.
 - La prueba «los datos inválidos responden…» espera 400 para un JSON que no se puede leer, como responde el kernel desde 3.17.3 (el CI del kernel fallaba por esto).
 
 ### Cambiado
+- `versawys/kernel` 3.17.7, `symfony/mailer` 7.4.24 y `twig/twig` 3.31.1: sin las vulnerabilidades CVE-2026-133751, CVE-2026-133755 (TLS del correo frente a un intermediario) y CVE-2026-133764 (sandbox de Twig), que hacían fallar `composer audit` en el CI.
 - `versawys/kernel` 3.17.5: la portada con `?utm_source=`, `?gclid=` o `?fbclid=` ya no responde 404; `config:init` genera `crypt.key` y `app:check:deploy` avisa si falta.
 - `versawys/kernel` 3.17.1: el límite de peticiones ya no se reinicia con tráfico simultáneo.
 - `versawys/kernel` 3.17.0 y sus versiones comunes de `customTable` y `customTableSimple`. Lo propio de cada proyecto se configura en `window.AppConfig.tabla`.

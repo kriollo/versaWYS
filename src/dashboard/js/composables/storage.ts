@@ -156,8 +156,9 @@ export const useSidebar = (): {
     const hasSidebarState = (): boolean => storage.has('sidebar-collapsed');
 
     const isSidebarCollapsed = (): boolean => {
-        const state = getSidebarState();
-        return state === 'true';
+        // Sin preferencia guardada, en tablet horizontal parte contraído para dejarle espacio al contenido
+        const state = storage.get('sidebar-collapsed');
+        return state === null || state === undefined ? window.innerWidth < 1280 : String(state) === 'true';
     };
 
     const isSidebarExpanded = (): boolean => !isSidebarCollapsed();

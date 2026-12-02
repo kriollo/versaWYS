@@ -248,6 +248,10 @@ class DashboardManager {
 
         const toggleSidebarMobile = (): void => {
             $toggleAsideHamburger.classList.toggle('rotate-90');
+            $toggleAside.setAttribute(
+                'aria-expanded',
+                String($toggleAsideHamburger.classList.contains('rotate-90')),
+            );
 
             const width = window.innerWidth;
             if (UI_BREAKPOINTS.MOBILE_MAX_WIDTH > width) {
@@ -625,7 +629,7 @@ class DashboardManager {
     ): void {
         const width = window.innerWidth;
 
-        if (width <= UI_BREAKPOINTS.MOBILE_MAX_WIDTH) {
+        if (width < UI_BREAKPOINTS.DESKTOP_MIN_WIDTH) {
             // En móvil, asegurar que el sidebar esté oculto por defecto y el backdrop también
             $aside.classList.add('hidden');
             $sidebarBackdrop.classList.add('hidden');

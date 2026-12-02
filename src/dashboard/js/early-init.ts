@@ -8,7 +8,7 @@
 const getSidebarCollapsedState = (): boolean => {
     try {
         const state = localStorage.getItem('sidebar-collapsed');
-        return state === 'true';
+        return state === null ? window.innerWidth < 1280 : state === 'true';
     } catch {
         return false; // Por defecto expandido
     }

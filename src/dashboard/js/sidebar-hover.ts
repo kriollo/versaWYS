@@ -15,6 +15,9 @@ const DROPDOWN_MARGIN = 8; // Separación mínima con los bordes de la ventana
 const SECTION_STORAGE_KEY = 'versaWYS.sidebar.expandedSections';
 let lastSectionUrl = '';
 
+/** En teléfono y tablet vertical el submenú es un acordeón que se abre al tocar, no un panel flotante. */
+const esMovil = (): boolean => window.innerWidth < 1024;
+
 /**
  * Ajusta un submenú para que siempre quepa en la ventana.
  *
@@ -24,6 +27,9 @@ let lastSectionUrl = '';
  * opciones inalcanzables. Al ser `fixed` no los recorta el scroll del sidebar.
  */
 function fitDropdownToViewport(dropdown: HTMLElement, parentItem: HTMLElement): void {
+    if (esMovil()) {
+        return;
+    }
     // Si el submenú no está desplegado (display:none) no hay nada que medir
     if (getComputedStyle(dropdown).display === 'none') {
         return;
@@ -76,6 +82,10 @@ function hideAllDropdowns(): void {
         dropdown.style.visibility = 'hidden';
         dropdown.style.opacity = '0';
         dropdown.style.pointerEvents = 'none';
+    });
+
+    document.querySelectorAll('.sidebar-item-button[aria-expanded="true"]').forEach(b => {
+        b.setAttribute('aria-expanded', 'false');
     });
 
     // Ocultar todos los tooltips también
@@ -399,7 +409,7 @@ function initSidebarDropdowns(): void {
         sidebarScroll.addEventListener(
             'scroll',
             () => {
-                if (currentOpenDropdown) {
+                if (currentOpenDropdown && !esMovil()) {
                     hideAllDropdowns();
                 }
             },
@@ -416,11 +426,17 @@ function initSidebarDropdowns(): void {
 
         // Eventos del item del menú padre
         item.addEventListener('mouseenter', () => {
+            if (esMovil()) {
+                return;
+            }
             cancelHideDropdown();
             showDropdown(dropdown, item);
         });
 
         item.addEventListener('mouseleave', event => {
+            if (esMovil()) {
+                return;
+            }
             // Solo programar ocultado si no nos movemos al submenú
             const mouseEvent = event as MouseEvent;
             const relatedTarget = mouseEvent.relatedTarget as HTMLElement;
@@ -435,8 +451,34 @@ function initSidebarDropdowns(): void {
         });
 
         dropdown.addEventListener('mouseleave', () => {
-            scheduleHideDropdown(dropdown, item);
+            if (!esMovil()) {
+                scheduleHideDropdown(dropdown, item);
+            }
         });
+
+        // Al tocar o con el teclado: abre y cierra. Una sola vez por botón, aunque la navegación SPA reinicialice
+        const boton = item.querySelector<HTMLElement>('.sidebar-item-button');
+        if (boton && boton.dataset.acordeon !== '1') {
+            boton.dataset.acordeon = '1';
+            boton.setAttribute('aria-expanded', 'false');
+            boton.addEventListener('click', () => {
+                if (!esMovil()) {
+                    return;
+                }
+                const abrir = dropdown.style.visibility !== 'visible';
+                hideAllDropdowns();
+                if (abrir) {
+                    dropdown.removeAttribute('style');
+                    dropdown.style.visibility = 'visible';
+                    dropdown.style.opacity = '1';
+                    dropdown.style.pointerEvents = 'auto';
+                    currentOpenDropdown = dropdown;
+                    _currentParentItem = item;
+                    boton.setAttribute('aria-expanded', 'true');
+                    boton.scrollIntoView({ block: 'nearest' });
+                }
+            });
+        }
 
         // Asegurar que el submenú esté oculto inicialmente
         hideDropdown(dropdown, item);
@@ -501,6 +543,24 @@ if (document.readyState === 'loading') {
 document.addEventListener('spa:component:updated', () => {
     cleanup();
     setTimeout(initSidebarDropdowns, 150);
+});
+
+// En móvil, elegir una opción cierra el menú. Se espera al clic completo para no cortar la navegación
+document.addEventListener('click', event => {
+    const sidebar = document.querySelector('#sidebar');
+    const enlace = event
+        .composedPath()
+        .find(n => n instanceof Element && n.matches('a[href], versa-link') && sidebar?.contains(n));
+    if (!enlace || !esMovil()) {
+        return;
+    }
+    setTimeout(() => {
+        hideAllDropdowns();
+        sidebar?.classList.add('hidden');
+        document.querySelector('#sidebarBackdrop')?.classList.add('hidden');
+        document.querySelector('#toggleAsideHamburger')?.classList.remove('rotate-90');
+        document.querySelector('#toggleAside')?.setAttribute('aria-expanded', 'false');
+    }, 0);
 });
 
 // Cerrar todos los dropdowns al hacer clic fuera del sidebar
