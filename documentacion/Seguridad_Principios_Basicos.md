@@ -132,7 +132,7 @@ $guardado = Crypt::encrypt($apiKey);   // también acepta números y arreglos
 $apiKey = Crypt::decrypt($guardado);   // excepción si el valor fue alterado o es de otra clave
 ```
 
-- La clave es `crypt.key` en `config.json` (32 bytes en base64: `php -r "echo base64_encode(random_bytes(32));"`). Si no existe, se deriva de `session.key`.
+- La clave es `crypt.key` en `config.json` (32 bytes en base64: `php -r "echo base64_encode(random_bytes(32));"`); `config:init` la genera desde el kernel 3.17.5. Si no existe, se deriva de `session.key`, y rotar `session.key` deja ilegible todo lo cifrado: `app:check:deploy` lo avisa. En un proyecto que ya tiene datos cifrados, fijar `crypt.key` = base64 de la `session.key` actual (`php -r 'echo base64_encode("<session.key>");'`): lo cifrado se sigue leyendo y `session.key` queda libre para rotarse.
 - **Cambiar cualquiera de las dos hace ilegible lo ya cifrado.** Respáldala junto con la base.
 - Para migrar valores guardados en texto plano: `Crypt::isEncrypted($valor)` dice si ya están cifrados.
 

@@ -334,12 +334,12 @@ describe('peticiones y errores controlados', function (): void {
         expect($res['status'])->toBe(403)->and($res['json']['success'])->toBe(0);
     });
 
-    it('los datos inválidos responden 422, nunca 500', function (array|string $body, array $headers): void {
+    it('los datos inválidos responden 422 (400 si el JSON no se puede leer), nunca 500', function (array|string $body, array $headers): void {
         [$jar, $csrf] = loginAs('admin@test.cl');
 
         $res = api('POST', '/admin/users/addUser', $jar, $body, ['X-CSRF-Token: ' . $csrf, ...$headers]);
 
-        expect($res['status'])->toBe(422)
+        expect($res['status'])->toBe($body === '{mal' ? 400 : 422)
             ->and($res['json']['success'])->toBe(0)
             ->and($res['json']['message'])->toBeString();
     })->with([

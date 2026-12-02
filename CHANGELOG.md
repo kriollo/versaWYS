@@ -5,7 +5,11 @@ Los cambios del núcleo están en el CHANGELOG de `versawys/kernel`.
 
 ## [Unreleased]
 
+### Corregido
+- La prueba «los datos inválidos responden…» espera 400 para un JSON que no se puede leer, como responde el kernel desde 3.17.3 (el CI del kernel fallaba por esto).
+
 ### Cambiado
+- `versawys/kernel` 3.17.5: la portada con `?utm_source=`, `?gclid=` o `?fbclid=` ya no responde 404; `config:init` genera `crypt.key` y `app:check:deploy` avisa si falta.
 - `versawys/kernel` 3.17.1: el límite de peticiones ya no se reinicia con tráfico simultáneo.
 - `versawys/kernel` 3.17.0 y sus versiones comunes de `customTable` y `customTableSimple`. Lo propio de cada proyecto se configura en `window.AppConfig.tabla`.
 

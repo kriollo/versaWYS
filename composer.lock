@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4a6d929103986e90d24ab6f192c27625",
+    "content-hash": "4950f5846d97946a8b00296b377c3cc0",
     "packages": [
         {
             "name": "doctrine/lexer",
@@ -1583,16 +1583,16 @@
         },
         {
             "name": "versawys/kernel",
-            "version": "v3.17.1",
+            "version": "v3.17.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/kriollo/versawys-kernel.git",
-                "reference": "1fc95c12ccda4983c57db1743f4dbdbb6f8fe1bf"
+                "reference": "0a17fe10997e0c25554476c1d7b72166f86ab2dc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/kriollo/versawys-kernel/zipball/1fc95c12ccda4983c57db1743f4dbdbb6f8fe1bf",
-                "reference": "1fc95c12ccda4983c57db1743f4dbdbb6f8fe1bf",
+                "url": "https://api.github.com/repos/kriollo/versawys-kernel/zipball/0a17fe10997e0c25554476c1d7b72166f86ab2dc",
+                "reference": "0a17fe10997e0c25554476c1d7b72166f86ab2dc",
                 "shasum": ""
             },
             "require": {
@@ -1648,8 +1648,8 @@
                 "issues": "https://github.com/kriollo/versawys-kernel/issues",
                 "source": "https://github.com/kriollo/versawys-kernel"
             },
-            "time": "2026-11-23T20:55:49+00:00",
-            "published-time": "2026-11-23T21:00:39+00:00"
+            "time": "2026-12-02T19:08:36+00:00",
+            "published-time": "2026-12-02T19:08:43+00:00"
         }
     ],
     "packages-dev": [
