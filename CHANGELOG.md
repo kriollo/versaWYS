@@ -5,6 +5,22 @@ Los cambios del núcleo están en el CHANGELOG de `versawys/kernel`.
 
 ## [Unreleased]
 
+### Cambiado
+- `versawys/kernel` ^4.0 y `versaorm/versaorm-php` ^2.4: PHP 8.4 como mínimo; la CI prueba 8.4, 8.5 y 8.6.
+- Todos los diálogos usan el modal oficial (`components/modal.vue`); se quitan los componentes de diálogo sin uso.
+  Mago analiza con `versaWYS/vendor` incluido y guarda en baseline (`mago-lint-baseline.toml`, `mago-baseline.toml`)
+  solo lo que ya existía.
+
+### Seguridad
+- Recuperar la contraseña: el enlace se arma con `build.base_url` (editable en Configuración → Build) y nunca con
+  el `Host` de la petición; fuera de debug, sin ella el correo no se envía. `/admin/lost-password/send` tiene límite de
+  intentos, en la base queda solo el hash del token y su duración se configura en `auth.reset_token_minutes` (5 a 1440,
+  60 por omisión), también desde Configuración.
+- La consola SQL y exportar o importar la base piden la contraseña otra vez (`AuthMiddleware::confirmarClave`, vale
+  10 minutos y cuenta los intentos como el login).
+- Subir un ZIP al gestor de archivos cuenta los bytes reales extraídos: un tamaño declarado falso ya no llena el disco.
+- El perfil asignado a un usuario tiene que ser de su empresa.
+
 ### Añadido
 - **Menú lateral en teléfono y tablet**: en el teléfono el submenú se abre bajo su opción, como acordeón, con áreas táctiles de 44 px. En tablet horizontal (menos de 1280 px) el menú parte contraído si no hay una preferencia guardada. El botón del menú tiene nombre accesible y `aria-expanded` refleja si está abierto.
 - **Accesibilidad base para todas las pantallas**: contraste de texto 4.5:1 (WCAG 1.4.3) en ambos temas, foco visible en todo control (2.4.7), controles de las filas de al menos 24 px (2.5.8) y 36 px con el dedo, formularios que no se salen en el teléfono (con texto de 16 px, sin el zoom de iOS) y respeto a `prefers-reduced-motion`.
