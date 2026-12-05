@@ -4,8 +4,8 @@ php-version = "8.4.0"
 
 [source]
 paths = ["app"]
-includes = []
-excludes = ["versaWYS/vendor", "versaWYS/tests", "versaWYS/cache", "src", "public", "node_modules"]
+includes = ["versaWYS/vendor"]
+excludes = ["versaWYS/tests", "versaWYS/cache", "src", "public", "node_modules"]
 
 [formatter]
 print-width = 120
@@ -14,6 +14,8 @@ use-tabs = false
 parentheses-around-new-in-member-access = true
 
 [linter]
+# Los issues que ya existían: solo falla uno nuevo. Lo nuevo se arregla, no se agrega aquí
+baseline = "mago-lint-baseline.toml"
 integrations = []
 
 [linter.rules]
@@ -32,6 +34,8 @@ too-many-properties = { enabled = false }
 
 
 [analyzer]
+# Los issues que ya existían: solo falla uno nuevo. Lo nuevo se arregla, no se agrega aquí
+baseline = "mago-baseline.toml"
 find-unused-definitions = true
 find-unused-expressions = true
 analyze-dead-code = true
