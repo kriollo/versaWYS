@@ -1519,16 +1519,16 @@
         },
         {
             "name": "versaorm/versaorm-php",
-            "version": "2.4.1",
+            "version": "2.4.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/kriollo/versa-orm.git",
-                "reference": "8b73d076d4f27879cfb5e83efb89f64ed79ce08e"
+                "reference": "67818253a00d2a6ae63c9de9a1b354bc6a424847"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/kriollo/versa-orm/zipball/8b73d076d4f27879cfb5e83efb89f64ed79ce08e",
-                "reference": "8b73d076d4f27879cfb5e83efb89f64ed79ce08e",
+                "url": "https://api.github.com/repos/kriollo/versa-orm/zipball/67818253a00d2a6ae63c9de9a1b354bc6a424847",
+                "reference": "67818253a00d2a6ae63c9de9a1b354bc6a424847",
                 "shasum": ""
             },
             "require": {
@@ -1591,8 +1591,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-04T01:38:20+00:00",
-            "published-time": "2026-12-04T01:38:25+00:00"
+            "time": "2026-12-05T17:21:57+00:00",
+            "published-time": "2026-12-05T17:23:21+00:00"
         },
         {
             "name": "versawys/kernel",

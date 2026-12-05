@@ -6,6 +6,8 @@ Los cambios del núcleo están en el CHANGELOG de `versawys/kernel`.
 ## [Unreleased]
 
 ### Cambiado
+- `versaorm/versaorm-php` 2.4.2 y `friendsoftwig/twigcs` 6.7: sin avisos de obsolescencia en PHP 8.5 y con instalación en 8.6.
+- Sin `curl_close()`, `finfo_close()`, `imagedestroy()` ni `setAccessible()`: no hacen nada desde PHP 8.0/8.1 y PHP 8.5 los declara obsoletos.
 - `versawys/kernel` ^4.0 y `versaorm/versaorm-php` ^2.4: PHP 8.4 como mínimo; la CI prueba 8.4, 8.5 y 8.6.
 - Todos los diálogos usan el modal oficial (`components/modal.vue`); se quitan los componentes de diálogo sin uso.
   Mago analiza con `versaWYS/vendor` incluido y guarda en baseline (`mago-lint-baseline.toml`, `mago-baseline.toml`)
