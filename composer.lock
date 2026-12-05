@@ -1596,16 +1596,16 @@
         },
         {
             "name": "versawys/kernel",
-            "version": "v4.0.0",
+            "version": "v4.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/kriollo/versawys-kernel.git",
-                "reference": "74bd7956913a2f1a51ff75d71c75749bf7779213"
+                "reference": "a6c11d8941049a98bafea24c7f4fb6eed9ab927c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/kriollo/versawys-kernel/zipball/74bd7956913a2f1a51ff75d71c75749bf7779213",
-                "reference": "74bd7956913a2f1a51ff75d71c75749bf7779213",
+                "url": "https://api.github.com/repos/kriollo/versawys-kernel/zipball/a6c11d8941049a98bafea24c7f4fb6eed9ab927c",
+                "reference": "a6c11d8941049a98bafea24c7f4fb6eed9ab927c",
                 "shasum": ""
             },
             "require": {
@@ -1661,8 +1661,8 @@
                 "issues": "https://github.com/kriollo/versawys-kernel/issues",
                 "source": "https://github.com/kriollo/versawys-kernel"
             },
-            "time": "2026-12-04T00:38:57+00:00",
-            "published-time": "2026-12-04T00:39:02+00:00"
+            "time": "2026-12-05T18:10:28+00:00",
+            "published-time": "2026-12-05T18:10:34+00:00"
         }
     ],
     "packages-dev": [
