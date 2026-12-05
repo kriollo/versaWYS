@@ -4,10 +4,10 @@
     "type": "project",
     "license": "MIT",
     "require": {
-        "php": ">=8.3",
+        "php": ">=8.4",
         "twig/twig": "^3.31",
-        "versaorm/versaorm-php": "^2.2.5",
-        "versawys/kernel": "^3.17.7"
+        "versaorm/versaorm-php": "^2.4",
+        "versawys/kernel": "^4.0"
     },
     "require-dev": {
         "friendsoftwig/twigcs": "^6.7.0",

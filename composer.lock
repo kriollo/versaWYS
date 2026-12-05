@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d0d402fbed91f2f759014914d0209fca",
+    "content-hash": "9be8f03c31ad4a570685bc605ea9f6e7",
     "packages": [
         {
             "name": "doctrine/lexer",
@@ -1138,16 +1138,16 @@
         },
         {
             "name": "symfony/polyfill-mbstring",
-            "version": "v1.43.3",
+            "version": "v1.44.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/polyfill-mbstring.git",
-                "reference": "122889ed24dc000165bcbfd77ec412f15cbdfc6a"
+                "reference": "405fab322b57b5de45db8af1b1ef00d2190c8637"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/polyfill-mbstring/zipball/122889ed24dc000165bcbfd77ec412f15cbdfc6a",
-                "reference": "122889ed24dc000165bcbfd77ec412f15cbdfc6a",
+                "url": "https://api.github.com/repos/symfony/polyfill-mbstring/zipball/405fab322b57b5de45db8af1b1ef00d2190c8637",
+                "reference": "405fab322b57b5de45db8af1b1ef00d2190c8637",
                 "shasum": ""
             },
             "require": {
@@ -1199,7 +1199,7 @@
                 "shim"
             ],
             "support": {
-                "source": "https://github.com/symfony/polyfill-mbstring/tree/v1.43.3"
+                "source": "https://github.com/symfony/polyfill-mbstring/tree/v1.44.1"
             },
             "funding": [
                 {
@@ -1219,8 +1219,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-28T09:35:49+00:00",
-            "published-time": "2026-10-28T10:07:45+00:00"
+            "time": "2026-12-05T12:29:41+00:00",
+            "published-time": "2026-12-05T15:40:28+00:00"
         },
         {
             "name": "symfony/service-contracts",
@@ -1519,21 +1519,21 @@
         },
         {
             "name": "versaorm/versaorm-php",
-            "version": "2.3.1",
+            "version": "2.4.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/kriollo/versa-orm.git",
-                "reference": "66e83306c5738ec25f6a884f4e67e89444bf98ff"
+                "reference": "8b73d076d4f27879cfb5e83efb89f64ed79ce08e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/kriollo/versa-orm/zipball/66e83306c5738ec25f6a884f4e67e89444bf98ff",
-                "reference": "66e83306c5738ec25f6a884f4e67e89444bf98ff",
+                "url": "https://api.github.com/repos/kriollo/versa-orm/zipball/8b73d076d4f27879cfb5e83efb89f64ed79ce08e",
+                "reference": "8b73d076d4f27879cfb5e83efb89f64ed79ce08e",
                 "shasum": ""
             },
             "require": {
                 "ext-json": "*",
-                "php": "^8.1"
+                "php": "^8.4"
             },
             "require-dev": {
                 "friendsofphp/php-cs-fixer": "~3.94.0",
@@ -1591,21 +1591,21 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-02T20:30:23+00:00",
-            "published-time": "2026-12-02T20:30:29+00:00"
+            "time": "2026-12-04T01:38:20+00:00",
+            "published-time": "2026-12-04T01:38:25+00:00"
         },
         {
             "name": "versawys/kernel",
-            "version": "v3.17.7",
+            "version": "v4.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/kriollo/versawys-kernel.git",
-                "reference": "eacdb879f286f20f139eaca794c1259410c705af"
+                "reference": "74bd7956913a2f1a51ff75d71c75749bf7779213"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/kriollo/versawys-kernel/zipball/eacdb879f286f20f139eaca794c1259410c705af",
-                "reference": "eacdb879f286f20f139eaca794c1259410c705af",
+                "url": "https://api.github.com/repos/kriollo/versawys-kernel/zipball/74bd7956913a2f1a51ff75d71c75749bf7779213",
+                "reference": "74bd7956913a2f1a51ff75d71c75749bf7779213",
                 "shasum": ""
             },
             "require": {
@@ -1614,7 +1614,7 @@
                 "ext-mbstring": "*",
                 "ext-pdo": "*",
                 "firebase/php-jwt": "^7.2.2",
-                "php": ">=8.3",
+                "php": ">=8.4",
                 "symfony/mailer": "^7.4.24 || ^8.1.12",
                 "twig/cssinliner-extra": "^3.26",
                 "twig/twig": "^3.31.1",
@@ -1661,8 +1661,8 @@
                 "issues": "https://github.com/kriollo/versawys-kernel/issues",
                 "source": "https://github.com/kriollo/versawys-kernel"
             },
-            "time": "2026-12-02T19:30:12+00:00",
-            "published-time": "2026-12-02T19:30:22+00:00"
+            "time": "2026-12-04T00:38:57+00:00",
+            "published-time": "2026-12-04T00:39:02+00:00"
         }
     ],
     "packages-dev": [
@@ -5797,7 +5797,7 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": ">=8.3"
+        "php": ">=8.4"
     },
     "platform-dev": {},
     "plugin-api-version": "2.11.0"
