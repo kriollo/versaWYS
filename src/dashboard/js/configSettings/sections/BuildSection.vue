@@ -83,6 +83,22 @@
                     required
                     v-model="model.charset" />
             </div>
+            <div class="space-y-2 col-span-2">
+                <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white" for="build_base_url">
+                    URL pública
+                </label>
+                <input
+                    id="build_base_url"
+                    type="url"
+                    placeholder="https://app.ejemplo.cl"
+                    class="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-brand/30 focus:border-brand block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-brand/30 dark:focus:border-brand"
+                    v-model.trim="model.base_url" />
+                <p class="text-xs text-gray-500 dark:text-gray-400">
+                    Con ella se arman los enlaces de los correos, como el de recuperar la contraseña. Sin ella, fuera
+                    del modo debug esos correos no se envían (el enlace no se arma con el Host de la petición, que un
+                    atacante puede falsificar).
+                </p>
+            </div>
         </div>
 
         <div class="space-y-2">

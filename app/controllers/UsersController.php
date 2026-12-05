@@ -395,10 +395,14 @@ class UsersController extends GlobalControllers
             return null;
         }
 
-        return [
-            'role' => $role,
-            'empresa' => $isSuperAdmin ? (int) $empresa : (int) $this->empresaSelected['id'],
-        ];
+        $idEmpresa = $isSuperAdmin ? (int) $empresa : (int) $this->empresaSelected['id'];
+        // El perfil tiene que ser de esa empresa: el de otra traería permisos que esta no definió
+        $perfil = Functions::text($params['id_perfil'] ?? null);
+        if (preg_match('/^\d+$/', $perfil) !== 1 || (new Perfil())->getPerfil((int) $perfil, $idEmpresa) === null) {
+            return null;
+        }
+
+        return ['role' => $role, 'empresa' => $idEmpresa];
     }
 
     /**

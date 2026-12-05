@@ -35,6 +35,7 @@
             auth: {
                 expiration_days_password: 90,
                 inactive_account_days: 30,
+                reset_token_minutes: 60,
                 password_policy: { large: 8, uppercase: true, lowercase: true, number: true, special_chars: true },
             },
             build: {
@@ -42,6 +43,7 @@
                 version: '',
                 timezone: '',
                 charset: '',
+                base_url: '',
                 debug: false,
             },
             admin: { custom_url: '', hide_default: false, redirect_404: false },

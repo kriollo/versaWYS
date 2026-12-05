@@ -17,15 +17,28 @@ function recuperacion_pedir(string $email): versaWYS\kernel\Testing\TestResponse
     $client = TestDatabase::boot();
     $client->get('/admin/lost-password');
 
-    return $client->patchJson('/admin/lost-password/send', ['email' => $email]);
+    // Los enlaces con token se arman con build.base_url, nunca con el Host de la petición
+    return versaWYS\kernel\Testing\TestClient::withConfig(['build' => ['base_url' => 'https://app.prueba.test']], fn() => $client->patchJson(
+        '/admin/lost-password/send',
+        ['email' => $email],
+    ));
 }
 
 function recuperacion_token(string $email): string
 {
-    $stmt = TestDatabase::pdo()->prepare('SELECT restore_token FROM versa_users WHERE email = ?');
-    $stmt->execute([$email]);
+    // En la base queda solo el hash: el token sale del correo encolado
+    foreach (TestDatabase::pdo()->query(
+        "SELECT payload FROM versa_jobs WHERE job LIKE '%EnviarCorreo' ORDER BY id DESC",
+    ) as $fila) {
+        $datos = json_decode((string) $fila['payload'], true);
+        if (mb_strtolower((string) ($datos['to']['email'] ?? '')) === mb_strtolower($email)) {
+            parse_str((string) parse_url((string) $datos['data']['btnhref'], PHP_URL_QUERY), $q);
 
-    return (string) $stmt->fetchColumn();
+            return (string) ($q['token'] ?? '');
+        }
+    }
+
+    return '';
 }
 
 /** @return array<string, mixed> */
@@ -64,7 +77,7 @@ it('el enlace cambia la contraseña una sola vez', function (): void {
 it('un enlace vencido o inventado no sirve', function (): void {
     $email = TestDatabase::user();
     $vencido = bin2hex(random_bytes(32)) . '.' . (time() - 60);
-    TestDatabase::pdo()->prepare('UPDATE versa_users SET restore_token = ? WHERE email = ?')->execute([$vencido, $email]);
+    TestDatabase::pdo()->prepare('UPDATE versa_users SET restore_token = ? WHERE email = ?')->execute([hash('sha256', $vencido), $email]);
 
     foreach ([$vencido, 'inventado', bin2hex(random_bytes(32)) . '.' . (time() + 3600)] as $token) {
         TestDatabase::boot()->get('/admin/reset-password?token=' . rawurlencode($token))->assertStatus(404);
@@ -127,4 +140,46 @@ it('si el servidor de correo falla, el trabajo lanza para que la cola lo reinten
 
     expect(fn() => $job->handle(['to' => ['email' => 'falla@prueba.test'], 'subject' => 'Hola', 'type' => 'html', 'body' => '<p>x</p>']))
         ->toThrow(RuntimeException::class);
+});
+
+it('en la base queda solo el hash del token: el valor guardado no sirve como enlace', function (): void {
+    $email = TestDatabase::user();
+    recuperacion_pedir($email)->assertOk();
+    $token = recuperacion_token($email);
+    $stmt = TestDatabase::pdo()->prepare('SELECT restore_token FROM versa_users WHERE email = ?');
+    $stmt->execute([$email]);
+    $guardado = (string) $stmt->fetchColumn();
+
+    expect($guardado)->toBe(hash('sha256', $token));
+    TestDatabase::boot()->get('/admin/reset-password?token=' . rawurlencode($guardado))->assertStatus(404);
+});
+
+it('sin build.base_url (y fuera de debug) no envía el enlace y responde igual exista o no el correo', function (): void {
+    $email = TestDatabase::user();
+    $client = TestDatabase::boot();
+    $client->get('/admin/lost-password');
+    [$existe, $noExiste] = versaWYS\kernel\Testing\TestClient::withConfig(
+        ['build' => ['base_url' => '', 'debug' => false]],
+        fn() => [
+            $client->patchJson('/admin/lost-password/send', ['email' => $email]),
+            $client->patchJson('/admin/lost-password/send', ['email' => 'nadie-' . bin2hex(random_bytes(4)) . '@prueba.test']),
+        ],
+    );
+
+    expect($existe->status)->toBe($noExiste->status)
+        ->and($existe->json('message'))->toBe($noExiste->json('message'))
+        ->and(recuperacion_token($email))->toBe('');
+});
+
+it('el enlace del correo usa build.base_url y dura lo que diga auth.reset_token_minutes', function (): void {
+    $email = TestDatabase::user();
+    $client = TestDatabase::boot();
+    $client->get('/admin/lost-password');
+    versaWYS\kernel\Testing\TestClient::withConfig(
+        ['build' => ['base_url' => 'https://app.prueba.test'], 'auth' => ['reset_token_minutes' => 15]],
+        fn() => $client->patchJson('/admin/lost-password/send', ['email' => $email])->assertOk(),
+    );
+    $token = recuperacion_token($email);
+
+    expect((int) substr((string) strrchr($token, '.'), 1))->toBeLessThanOrEqual(time() + 900)->toBeGreaterThan(time() + 800);
 });

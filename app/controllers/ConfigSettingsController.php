@@ -9,6 +9,7 @@ use DateTimeImmutable;
 use versaWYS\kernel\cli\CommandExecutor;
 use versaWYS\kernel\cli\ConfigManager;
 use versaWYS\kernel\GlobalControllers;
+use versaWYS\kernel\helpers\Functions;
 use versaWYS\kernel\Loggin;
 use versaWYS\kernel\Schedule;
 use versaWYS\kernel\ScheduledTask;
@@ -60,6 +61,7 @@ class ConfigSettingsController extends GlobalControllers
                 'auth' => [
                     'expiration_days_password' => (int) ($config['auth']['expiration_days_password'] ?? 90),
                     'inactive_account_days' => (int) ($config['auth']['inactive_account_days'] ?? 30),
+                    'reset_token_minutes' => (int) ($config['auth']['reset_token_minutes'] ?? 60),
                     'password_policy' => [
                         'large' => (int) ($config['auth']['password_policy']['large'] ?? 8),
                         'uppercase' => (bool) ($config['auth']['password_policy']['uppercase'] ?? true),
@@ -73,6 +75,7 @@ class ConfigSettingsController extends GlobalControllers
                     'version' => $config['build']['version'] ?? '',
                     'timezone' => $config['build']['timezone'] ?? '',
                     'charset' => $config['build']['charset'] ?? '',
+                    'base_url' => (string) ($config['build']['base_url'] ?? ''),
                     'debug' => (bool) ($config['build']['debug'] ?? false),
                 ],
                 'admin' => [
@@ -113,6 +116,12 @@ class ConfigSettingsController extends GlobalControllers
 
         $config['auth']['expiration_days_password'] = (int) $params['auth']['expiration_days_password'];
         $config['auth']['inactive_account_days'] = (int) $params['auth']['inactive_account_days'];
+        $config['auth'] = self::conValor(
+            $config,
+            'auth',
+            'reset_token_minutes',
+            (int) Functions::text(self::valor($params, 'auth', 'reset_token_minutes'), '60'),
+        );
         $config['auth']['password_policy']['large'] = (int) $params['auth']['password_policy']['large'];
         $config['auth']['password_policy']['uppercase'] = $this->toBool(
             $params['auth']['password_policy']['uppercase'] ?? false,
@@ -131,6 +140,13 @@ class ConfigSettingsController extends GlobalControllers
         $config['build']['version'] = (string) $params['build']['version'];
         $config['build']['timezone'] = (string) $params['build']['timezone'];
         $config['build']['charset'] = (string) $params['build']['charset'];
+        // Los enlaces de los correos (recuperar clave) se arman con ella, nunca con el Host de la petición
+        $config['build'] = self::conValor(
+            $config,
+            'build',
+            'base_url',
+            rtrim(trim(Functions::text(self::valor($params, 'build', 'base_url'))), '/'),
+        );
 
         // El modo debug muestra rutas, trazas y SQL en los errores: cada cambio queda en el log de seguridad
         $debug = $this->toBool($params['build']['debug'] ?? false);
@@ -202,6 +218,25 @@ class ConfigSettingsController extends GlobalControllers
         CommandExecutor::runInBackground('schedule:exec', [$task->id()]);
 
         return ['success' => 1, 'message' => 'Tarea lanzada: ' . $task->description()];
+    }
+
+    /** `$datos[$grupo][$clave]` sin suponer que cada nivel es un arreglo (la petición y config.json llegan `mixed`). */
+    private static function valor(mixed $datos, string $grupo, string $clave): mixed
+    {
+        return is_array($datos) && is_array($datos[$grupo] ?? null) ? $datos[$grupo][$clave] ?? null : null;
+    }
+
+    /**
+     * El grupo `$grupo` de config.json con `$clave` cambiada.
+     *
+     * @return array<array-key, mixed>
+     */
+    private static function conValor(mixed $config, string $grupo, string $clave, mixed $valor): array
+    {
+        $nivel = is_array($config) && is_array($config[$grupo] ?? null) ? $config[$grupo] : [];
+        $nivel[$clave] = $valor;
+
+        return $nivel;
     }
 
     private function toBool(mixed $value): bool

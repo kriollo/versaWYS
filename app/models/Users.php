@@ -127,8 +127,14 @@ class Users extends VersaORMModel
      */
     public function saveTokenResetPass(string $email, #[SensitiveParameter] string $token): void
     {
+        // Un correo que no existe no recibe token (y no se le dice al que lo pidió)
         $user = $this->findOne('versa_users', $email, 'email');
-        $user->restore_token = $token;
+        if (!$user instanceof VersaModel) {
+            return;
+        }
+
+        // Solo su hash: quien lea la base no obtiene un enlace que sirva
+        $user->restore_token = hash('sha256', $token);
         $user->store();
     }
 
@@ -148,15 +154,24 @@ class Users extends VersaORMModel
             return [];
         }
 
-        return $this->findWithCompany($token, 'versa_users.restore_token');
+        return $this->findWithCompany(hash('sha256', $token), 'versa_users.restore_token');
     }
 
     /**
-     * Token de recuperación de contraseña de un solo uso, válido por una hora salvo que se indique otro plazo.
+     * Token de recuperación de contraseña de un solo uso, válido por resetTokenTtl() salvo que se indique otro plazo.
      */
-    public static function newResetToken(int $ttlSeconds = 3600): string
+    public static function newResetToken(?int $ttlSeconds = null): string
     {
-        return bin2hex(random_bytes(32)) . '.' . (time() + $ttlSeconds);
+        return bin2hex(random_bytes(32)) . '.' . (time() + ($ttlSeconds ?? self::resetTokenTtl()));
+    }
+
+    /** Cuánto dura el enlace de recuperar la clave: auth.reset_token_minutes (por omisión 60, entre 5 y 1440). */
+    public static function resetTokenTtl(): int
+    {
+        /** @var array<string, mixed> $config */
+        global $config;
+
+        return max(5, min(1440, (int) ($config['auth']['reset_token_minutes'] ?? 60))) * 60;
     }
 
     /**

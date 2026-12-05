@@ -25,6 +25,7 @@ class ConfigSettingsMiddleware
             'login_time' => $params['login_attempt']['time'] ?? null,
             'expiration_days_password' => $params['auth']['expiration_days_password'] ?? null,
             'inactive_account_days' => $params['auth']['inactive_account_days'] ?? null,
+            'reset_token_minutes' => $params['auth']['reset_token_minutes'] ?? null,
             'password_large' => $params['auth']['password_policy']['large'] ?? null,
             'build_name' => $params['build']['name'] ?? null,
             'build_version' => $params['build']['version'] ?? null,
@@ -47,6 +48,7 @@ class ConfigSettingsMiddleware
             'login_time' => 'required|int:positive',
             'expiration_days_password' => 'required|int:positive',
             'inactive_account_days' => 'required|int:positive',
+            'reset_token_minutes' => 'required|int:5-1440',
             'password_large' => 'required|int:positive',
             'build_name' => 'required|string',
             'build_version' => 'required|string',
@@ -54,6 +56,11 @@ class ConfigSettingsMiddleware
             'build_charset' => 'required|string',
             'admin_custom_url' => 'required|string',
         ]);
+
+        $baseUrl = trim(Functions::text($params['build']['base_url'] ?? null));
+        if ($baseUrl !== '' && preg_match('#^https?://[^\s/]+/?$#', $baseUrl) !== 1) {
+            $errors['build_base_url'] = 'La URL pública es como https://app.ejemplo.cl, sin rutas al final';
+        }
 
         // Valores que PHP y el Router usan directamente: deben ser reales, no solo no vacíos
         if (!in_array($flat['build_timezone'], timezone_identifiers_list(), strict: true)) {

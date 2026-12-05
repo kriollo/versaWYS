@@ -122,18 +122,25 @@ describe('alta', function (): void {
         $admin->postJson('/admin/users/addUser', usuarios_alta(['rol' => 'superadmin']))->assertStatus(403);
 
         // Pide la empresa 1, pero el usuario queda en la suya
-        $datos = usuarios_alta(['empresa' => 1]);
+        $datos = usuarios_alta(['empresa' => 1, 'id_perfil' => perfil_de_empresa($empresa)]);
         $admin->postJson('/admin/users/addUser', $datos)->assertOk();
         expect((int) usuarios_fila($datos['email'])['id_empresa'])->toBe($empresa);
     });
 
     it('un superadministrador sí puede asignar otra empresa', function (): void {
         $empresa = TestDatabase::empresa('Destino');
-        $datos = usuarios_alta(['empresa' => $empresa, 'rol' => 'admin']);
+        $datos = usuarios_alta(['empresa' => $empresa, 'rol' => 'admin', 'id_perfil' => perfil_de_empresa($empresa)]);
 
         TestDatabase::login(TestDatabase::user('superadmin'))->postJson('/admin/users/addUser', $datos)->assertOk();
 
         expect(usuarios_fila($datos['email']))->toMatchArray(['id_empresa' => $empresa, 'role' => 'admin']);
+    });
+
+    it('no acepta el perfil de otra empresa', function (): void {
+        $datos = usuarios_alta(['id_perfil' => perfil_de_empresa(TestDatabase::empresa('Perfil ajeno'))]);
+
+        TestDatabase::login(TestDatabase::user('admin'))->postJson('/admin/users/addUser', $datos)->assertStatus(403);
+        expect(usuarios_fila($datos['email'])['email'] ?? null)->toBeNull();
     });
 
     it('un usuario común no crea usuarios', function (): void {
@@ -273,3 +280,11 @@ describe('avatar', function (): void {
         exec('rm -rf ' . escapeshellarg($dir));
     });
 });
+
+/** Un perfil de esa empresa (se crea la primera vez): el alta exige que el perfil sea de la empresa del usuario */
+function perfil_de_empresa(int $idEmpresa): int
+{
+    $id = TestDatabase::pdo()->query("SELECT id FROM versa_perfil WHERE id_empresa = {$idEmpresa} ORDER BY id LIMIT 1")->fetchColumn();
+
+    return $id !== false ? (int) $id : (new app\models\Perfil())->savePerfil(['id_empresa' => $idEmpresa, 'nombre' => 'Pruebas']);
+}

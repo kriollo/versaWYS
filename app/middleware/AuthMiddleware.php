@@ -4,10 +4,15 @@ declare(strict_types=1);
 
 namespace app\middleware;
 
+use app\models\Users;
+use VersaORM\VersaORMException;
 use versaWYS\kernel\GlobalMiddleware;
 use versaWYS\kernel\helpers\Functions;
 use versaWYS\kernel\Output;
+use versaWYS\kernel\Request;
 use versaWYS\kernel\Response;
+use versaWYS\kernel\SecurityUtils;
+use versaWYS\kernel\Session;
 
 /**
  * Class AuthMiddleware.
@@ -171,6 +176,60 @@ class AuthMiddleware extends GlobalMiddleware
                 'code' => 422,
             ];
         }
+
+        return true;
+    }
+
+    /** Cuánto vale la contraseña confirmada para las operaciones delicadas */
+    public const int CLAVE_CONFIRMADA_SEGUNDOS = 600;
+
+    /**
+     * Lo más delicado (consola SQL, importar y exportar la base): pide de nuevo la contraseña de quien está en
+     * sesión, válida CLAVE_CONFIRMADA_SEGUNDOS. Quien se apodere de una sesión abierta no llega a la base sin ella.
+     * Responde 403 con `requiere_clave` para que la pantalla la pida y reintente con `clave_actual`.
+     *
+     * @throws VersaORMException si la base no responde al buscar al usuario
+     */
+    public function confirmarClave(): true|array
+    {
+        /**
+         * @var Session $session
+         * @var Request $request
+         */
+        global $session, $request;
+
+        if ((int) ($session->get('clave_confirmada_hasta') ?? 0) > time()) {
+            return true;
+        }
+
+        $clave = Functions::text($request->getRawParams()['clave_actual'] ?? null);
+        if ($clave === '') {
+            return [
+                'success' => 0,
+                'requiere_clave' => true,
+                'message' => 'Confirma tu contraseña para continuar',
+                'code' => 403,
+            ];
+        }
+
+        // Los intentos cuentan como los del login: adivinar la clave aquí tampoco es gratis
+        $idUser = (int) $session->get('id_user');
+        $limite = SecurityUtils::checkRateLimit('confirmar-clave:' . $idUser, 'login');
+        if ($limite !== true) {
+            return $limite;
+        }
+
+        $user = (new Users())->findWithCompany($idUser);
+        if ($user === [] || !Functions::verifyHash($clave, (string) ($user['password'] ?? ''))) {
+            return [
+                'success' => 0,
+                'requiere_clave' => true,
+                'message' => 'La contraseña no es correcta',
+                'code' => 403,
+            ];
+        }
+
+        $session->set('clave_confirmada_hasta', time() + self::CLAVE_CONFIRMADA_SEGUNDOS);
 
         return true;
     }

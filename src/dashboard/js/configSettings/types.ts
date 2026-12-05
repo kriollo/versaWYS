@@ -15,6 +15,7 @@ export interface ConfigSettingsData {
     auth: {
         expiration_days_password: number;
         inactive_account_days: number;
+        reset_token_minutes: number;
         password_policy: {
             large: number;
             uppercase: boolean;
@@ -28,6 +29,7 @@ export interface ConfigSettingsData {
         version: string;
         timezone: string;
         charset: string;
+        base_url: string;
         debug: boolean;
     };
     admin: {

@@ -16,6 +16,7 @@ use versaWYS\kernel\helpers\Functions;
 use versaWYS\kernel\Loggin;
 use versaWYS\kernel\NotFound;
 use versaWYS\kernel\Queue;
+use versaWYS\kernel\Request;
 use versaWYS\kernel\Response;
 
 class DashBoardController extends GlobalControllers
@@ -196,6 +197,27 @@ class DashBoardController extends GlobalControllers
     }
 
     /**
+     * La base de los enlaces con token que van por correo: build.base_url. Nunca el Host de la petición fuera de debug:
+     * un atacante lo falsifica y el enlace del correo de la víctima apunta a su dominio. null si no está configurada.
+     */
+    private function baseCorreos(): ?string
+    {
+        /**
+         * @var Request $request
+         * @var array<string, mixed> $config
+         */
+        global $request, $config;
+
+        $build = is_array($config['build'] ?? null) ? $config['build'] : [];
+        $fija = rtrim(Functions::text($build['base_url'] ?? null), '/');
+        if ($fija !== '') {
+            return $fija;
+        }
+
+        return ($build['debug'] ?? false) === true ? rtrim($request->getBaseUrl(), '/') : null;
+    }
+
+    /**
      * Envía el correo de recuperación de contraseña de forma asíncrona.
      * El token ya queda guardado en DB antes de despachar el background process,
      * por lo que siempre se responde success inmediatamente (fire-and-forget).
@@ -205,6 +227,18 @@ class DashBoardController extends GlobalControllers
         global $request, $config;
 
         try {
+            // Antes de buscar el correo: sin URL fija la respuesta es la misma para todos (no revela quién existe)
+            $baseUrl = $this->baseCorreos();
+            if ($baseUrl === null) {
+                Loggin::error(
+                    'lost-password: falta build.base_url: el enlace no se arma con el Host de la petición',
+                    'security',
+                );
+                Response::json(['success' => 0, 'message' => 'No se pudo enviar el correo. Inténtelo más tarde.'], 500);
+
+                return;
+            }
+
             $params = $request->getAllParams();
 
             $userModel = new Models\Users();
@@ -220,7 +254,6 @@ class DashBoardController extends GlobalControllers
             $token = Models\Users::newResetToken();
             $userModel->saveTokenResetPass($user['email'], $token);
 
-            $baseUrl = $request->getBaseUrl();
             $adminUrl = $config['admin']['custom_url'];
 
             // Construir images_embed para el favicon (logo del correo)
@@ -239,7 +272,10 @@ class DashBoardController extends GlobalControllers
                 'template' => 'mail/layout',
                 'data' => [
                     'url_logo' => $baseUrl . '/' . $adminUrl,
-                    'content' => 'Para recuperar su contraseña, haga clic en el siguiente enlace:',
+                    'content' =>
+                        'Para recuperar su contraseña, haga clic en el siguiente enlace (vale '
+                            . intdiv(Models\Users::resetTokenTtl(), 60)
+                            . ' minutos y sirve una vez):',
                     'btnhref' => sprintf('%s/%s/reset-password?token=%s', $baseUrl, $adminUrl, $token),
                     'copyright' =>
                         '&copy; '

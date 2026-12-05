@@ -15,6 +15,9 @@ use ZipArchive;
 
 class MediaController extends GlobalControllers
 {
+    /** Máximo de un archivo extraído de un ZIP (el mismo de un archivo subido) */
+    private const int MAX_ZIP_ENTRY_BYTES = 50 * 1024 * 1024;
+
     private const array FOLDER_NOT_FOUND = [
         'success' => 0,
         'message' => 'La carpeta no existe o no pertenece a la empresa.',
@@ -588,6 +591,7 @@ class MediaController extends GlobalControllers
 
         $maxTotalExtractedBytes = 250 * 1024 * 1024;
         $totalExtractedBytes = 0;
+        $realExtractedBytes = 0;
 
         for ($index = 0; $index < $zip->numFiles; $index++) {
             $entryStat = $zip->statIndex($index);
@@ -674,9 +678,21 @@ class MediaController extends GlobalControllers
                 continue;
             }
 
-            stream_copy_to_stream($entryStream, $tmpHandle);
+            // El tamaño que declara el ZIP se puede falsear (zip bomb): se copia con tope y se cuentan los bytes reales
+            $copiados = (int) stream_copy_to_stream($entryStream, $tmpHandle, self::MAX_ZIP_ENTRY_BYTES + 1);
             fclose($tmpHandle);
             fclose($entryStream);
+            $realExtractedBytes += $copiados;
+            if ($copiados > self::MAX_ZIP_ENTRY_BYTES || $realExtractedBytes > $maxTotalExtractedBytes) {
+                unlink($tmpExtractPath);
+                $results[] = [
+                    'success' => false,
+                    'name' => $safeOriginalName,
+                    'message' => 'ZIP rechazado: el archivo extraído supera el máximo permitido.',
+                ];
+
+                break;
+            }
 
             $validation = $this->validateExtractedFile($tmpExtractPath, $safeOriginalName, $mediaType);
             if (!$validation['valid']) {

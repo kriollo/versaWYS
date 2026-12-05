@@ -21,6 +21,7 @@ Router::group(
         // description: Genera un dump completo de la base de datos y devuelve un token de descarga.
         Router::post('/export/prepare', [DatabaseBackupController::class, 'prepareExport'])->middleware([
             [AuthMiddleware::class, 'validateCSRFToken'],
+            [AuthMiddleware::class, 'confirmarClave'],
         ]);
 
         // description: Descarga (y elimina del servidor) el dump generado previamente.
@@ -31,12 +32,14 @@ Router::group(
         // request-body name:dump type:file description:Dump SQL a restaurar
         Router::post('/import', [DatabaseBackupController::class, 'importDatabase'])->middleware([
             [AuthMiddleware::class, 'validateCSRFToken'],
+            [AuthMiddleware::class, 'confirmarClave'],
         ]);
 
         // description: Consola SQL: ejecuta la consulta y devuelve hasta 500 filas. Queda registrada en el log.
         // request-body name:query type:string description:Sentencia SQL a ejecutar
         Router::post('/query', [DatabaseBackupController::class, 'runQuery'])->middleware([
             [AuthMiddleware::class, 'validateCSRFToken'],
+            [AuthMiddleware::class, 'confirmarClave'],
         ]);
     },
     [

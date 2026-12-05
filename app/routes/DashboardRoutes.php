@@ -71,7 +71,9 @@ Router::group(
 
         // description: Define la ruta para enviar el correo de recuperación de contraseña.
         // request-body name:email type:string description:Correo electrónico del administrador
+        // Con límite de intentos (por IP y por correo): sin él se puede llenar de correos el buzón de cualquiera
         Router::patch('/lost-password/send', [DashBoardController::class, 'sendLostPassword'])->middleware([
+            [AuthMiddleware::class, 'checkLoginRateLimit'],
             [AuthMiddleware::class, 'checkMail'],
         ]);
 

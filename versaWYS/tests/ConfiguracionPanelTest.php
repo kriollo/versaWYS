@@ -20,7 +20,7 @@ function config_datos(array $cambios = []): array
         'login_attempt' => ['max' => 5, 'time' => 120],
         'auth' => [
             'expiration_days_password' => 90,
-            'inactive_account_days' => 30,
+            'inactive_account_days' => 30, 'reset_token_minutes' => 60,
             'password_policy' => ['large' => 8, 'uppercase' => true, 'lowercase' => true, 'number' => true, 'special_chars' => true],
         ],
         'build' => ['name' => 'Panel de prueba', 'version' => '1.0.0', 'timezone' => 'America/Santiago', 'charset' => 'UTF-8', 'debug' => false],
@@ -126,9 +126,29 @@ describe('tareas programadas', function (): void {
     });
 });
 
+/** Un superadmin en sesión que ya confirmó su contraseña (la consola y los respaldos la piden otra vez) */
+function consola_super(?string $email = null): versaWYS\kernel\Testing\TestClient
+{
+    $super = TestDatabase::login($email ?? TestDatabase::user('superadmin'));
+    $super->postJson('/admin/configuracion/database/query', ['query' => 'SELECT 1', 'clave_actual' => TestDatabase::PASSWORD])
+        ->assertOk();
+
+    return $super;
+}
+
 describe('consola SQL', function (): void {
-    it('devuelve filas, confirma lo que no las devuelve y explica un error', function (): void {
+    it('pide de nuevo la contraseña antes de usar la base, y la recuerda unos minutos', function (): void {
         $super = TestDatabase::login(TestDatabase::user('superadmin'));
+        $consulta = fn(array $extra = []) => $super->postJson('/admin/configuracion/database/query', ['query' => 'SELECT 1'] + $extra);
+
+        $consulta()->assertStatus(403)->assertJsonPath('requiere_clave', true);
+        $consulta(['clave_actual' => 'No-es-la-clave1'])->assertStatus(403)->assertJsonPath('message', 'La contraseña no es correcta');
+        $consulta(['clave_actual' => TestDatabase::PASSWORD])->assertOk();
+        $consulta()->assertOk();
+    });
+
+    it('devuelve filas, confirma lo que no las devuelve y explica un error', function (): void {
+        $super = consola_super();
 
         $filas = $super->postJson('/admin/configuracion/database/query', ['query' => "SELECT 'hola' AS saludo"])->assertOk();
         expect($filas->json('data.rows'))->toBe([['saludo' => 'hola']]);
@@ -147,7 +167,7 @@ describe('consola SQL', function (): void {
     it('cada consulta queda registrada con quién la ejecutó, aunque falle', function (): void {
         $email = TestDatabase::user('superadmin');
         $marca = 'auditoria_' . bin2hex(random_bytes(4));
-        TestDatabase::login($email)->postJson('/admin/configuracion/database/query', ['query' => "SELECT * FROM {$marca}"]);
+        consola_super($email)->postJson('/admin/configuracion/database/query', ['query' => "SELECT * FROM {$marca}"]);
 
         global $config;
         $log = implode('', array_map(file_get_contents(...), glob($config['logging']['dir'] . 'database_*.log') ?: []));
@@ -166,14 +186,14 @@ describe('respaldos', function (): void {
             $this->markTestSkipped('Las pruebas corren en PostgreSQL (VERSA_TEST_DB): el respaldo real lo cubre RespaldoPostgresTest');
         }
 
-        $super = TestDatabase::login(TestDatabase::user('superadmin'));
+        $super = consola_super();
 
         $super->postJson('/admin/configuracion/database/export/prepare')->assertStatus(422)
             ->assertJsonPath('message', 'Los respaldos desde el panel funcionan con MySQL/MariaDB y PostgreSQL.');
     });
 
     it('un token de descarga inválido o inexistente responde 404', function (): void {
-        $super = TestDatabase::login(TestDatabase::user('superadmin'));
+        $super = consola_super();
 
         foreach (['no-es-token', str_repeat('a', 32), '..%2F..%2Fconfig'] as $token) {
             $super->get("/admin/configuracion/database/export/{$token}/download")->assertStatus(404);
@@ -184,7 +204,7 @@ describe('respaldos', function (): void {
         $archivo = sys_get_temp_dir() . '/versa_' . bin2hex(random_bytes(3)) . '.txt';
         file_put_contents($archivo, 'SELECT 1;');
 
-        TestDatabase::login(TestDatabase::user('superadmin'))
+        consola_super()
             ->postFile('/admin/configuracion/database/import', [], ['dump' => $archivo])
             ->assertStatus(422)->assertJsonPath('message', 'Solo se aceptan archivos .sql');
     });
