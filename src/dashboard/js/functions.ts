@@ -154,9 +154,26 @@ export const versaFetch = async (params: VersaParamsFetch): Promise<VersaFetchRe
         }
     }
 
+    // Un caller puede pasar valores que son Ref (inject('csrf_token') es Ref<string> en el provider):
+    // se desenrollan, y un token CSRF que no sea texto nunca pisa el vigente del DOM (viajaba como
+    // "[object Object]" y el servidor respondía 403)
+    const callerHeaders: Record<string, unknown> = {};
+    for (const [clave, valor] of Object.entries(headers ?? {})) {
+        callerHeaders[clave] = (valor as { value?: unknown } | null)?.value ?? valor;
+    }
+
+    const finalHeaders: Record<string, unknown> = { ...defaultHeaders, ...callerHeaders };
+    if (typeof finalHeaders['X-CSRF-Token'] !== 'string' || finalHeaders['X-CSRF-Token'] === '') {
+        if (defaultHeaders['X-CSRF-Token']) {
+            finalHeaders['X-CSRF-Token'] = defaultHeaders['X-CSRF-Token'];
+        } else {
+            delete finalHeaders['X-CSRF-Token'];
+        }
+    }
+
     const init: RequestInit = {
         method,
-        headers: { ...defaultHeaders, ...headers },
+        headers: finalHeaders,
         credentials,
         body: null,
     };
