@@ -25,11 +25,7 @@
         },
         {
             "label": "Ejecutar compiladores versaCompile",
-            "dependsOn": [
-                "npm: tailwindcss - versaCompileJS",
-                "npm: watch - versaCompileJS",
-                "php: php versaCLI serve"
-            ],
+            "dependsOn": ["npm: tailwindcss - versaCompileJS", "npm: watch - versaCompileJS"],
             "dependsOrder": "parallel",
             "runOptions": {
                 "runOn": "folderOpen"

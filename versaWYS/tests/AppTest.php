@@ -101,7 +101,7 @@ describe('TestClient', function (): void {
         $admin->container()->instance(MailService::class, new class ($enviados) extends MailService {
             public function __construct(private readonly ArrayObject $enviados) {}
 
-            public function enviar(array $to, string $asunto, string $cuerpo, ContentType $tipo = ContentType::HTML, array $imagenesEmbed = []): bool
+            public function enviar(array $to, string $asunto, string $cuerpo, ContentType $tipo = ContentType::HTML, array $imagenesEmbed = [], array $adjuntos = []): bool
             {
                 $this->enviados[] = [$to['email'], $asunto];
 

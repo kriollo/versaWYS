@@ -351,6 +351,7 @@
             :id="idModal"
             ref="modal"
             role="dialog"
+            :aria-labelledby="`${idModal}-titulo`"
             aria-modal="true"
             tabindex="-1"
             @keydown.esc.stop="emit('accion', { accion: 'closeModal' })">
@@ -364,6 +365,7 @@
                             'cursor-move select-none': drag,
                         }"
                         :data-drag-handle="drag ? 'true' : undefined"
+                        :id="`${idModal}-titulo`"
                         ref="modalHeader">
                         <slot name="modalTitle"></slot>
                     </div>

@@ -5,15 +5,15 @@
     "license": "MIT",
     "require": {
         "php": ">=8.4",
-        "twig/twig": "^3.31",
-        "versaorm/versaorm-php": "^2.4",
-        "versawys/kernel": "^4.0"
+        "twig/twig": "^3.31.1",
+        "versaorm/versaorm-php": "^2.4.2",
+        "versawys/kernel": "^4.1.5"
     },
     "require-dev": {
         "friendsoftwig/twigcs": "^6.7.0",
-        "pestphp/pest": "^5.3.7",
-        "rector/rector": "^2.9.2",
-        "carthage-software/mago": "^1.62.0"
+        "pestphp/pest": "^5.4.0",
+        "rector/rector": "^2.9.4",
+        "carthage-software/mago": "^1.65.1"
     },
     "autoload": {
         "psr-4": {
@@ -43,7 +43,7 @@
         "mago:lint:fix": "mago lint --fix --unsafe --format-after-fix",
         "rector:check": "rector process --config versaWYS/rector.php --dry-run --ansi",
         "rector:fix": "rector process --config versaWYS/rector.php --ansi",
-        "test": "pest --configuration versaWYS/phpunit.xml",
+        "test": "pest --configuration versaWYS/phpunit.xml --test-directory=versaWYS/tests",
         "check": [
             "@mago:fmt:check",
             "@test"

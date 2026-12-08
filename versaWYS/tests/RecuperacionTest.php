@@ -126,7 +126,7 @@ it('si el servidor de correo falla, el trabajo lanza para que la cola lo reinten
 
         public function __construct() {}
 
-        public function enviar(array $to, string $asunto, string $cuerpo, versaWYS\kernel\ContentType $tipo = versaWYS\kernel\ContentType::HTML, array $imagenesEmbed = []): bool
+        public function enviarTemplate(array $to, string $asunto, string $template, array $contexto = [], array $imagenesEmbed = [], array $adjuntos = []): bool
         {
             $this->enviados[] = $to['email'];
 

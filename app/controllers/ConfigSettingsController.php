@@ -116,11 +116,11 @@ class ConfigSettingsController extends GlobalControllers
 
         $config['auth']['expiration_days_password'] = (int) $params['auth']['expiration_days_password'];
         $config['auth']['inactive_account_days'] = (int) $params['auth']['inactive_account_days'];
-        $config['auth'] = self::conValor(
+        $config['auth'] = $this->conValor(
             $config,
             'auth',
             'reset_token_minutes',
-            (int) Functions::text(self::valor($params, 'auth', 'reset_token_minutes'), '60'),
+            (int) Functions::text($this->valor($params, 'auth', 'reset_token_minutes'), '60'),
         );
         $config['auth']['password_policy']['large'] = (int) $params['auth']['password_policy']['large'];
         $config['auth']['password_policy']['uppercase'] = $this->toBool(
@@ -141,11 +141,11 @@ class ConfigSettingsController extends GlobalControllers
         $config['build']['timezone'] = (string) $params['build']['timezone'];
         $config['build']['charset'] = (string) $params['build']['charset'];
         // Los enlaces de los correos (recuperar clave) se arman con ella, nunca con el Host de la petición
-        $config['build'] = self::conValor(
+        $config['build'] = $this->conValor(
             $config,
             'build',
             'base_url',
-            rtrim(trim(Functions::text(self::valor($params, 'build', 'base_url'))), '/'),
+            rtrim(trim(Functions::text($this->valor($params, 'build', 'base_url'))), '/'),
         );
 
         // El modo debug muestra rutas, trazas y SQL en los errores: cada cambio queda en el log de seguridad
@@ -221,7 +221,7 @@ class ConfigSettingsController extends GlobalControllers
     }
 
     /** `$datos[$grupo][$clave]` sin suponer que cada nivel es un arreglo (la petición y config.json llegan `mixed`). */
-    private static function valor(mixed $datos, string $grupo, string $clave): mixed
+    private function valor(mixed $datos, string $grupo, string $clave): mixed
     {
         return is_array($datos) && is_array($datos[$grupo] ?? null) ? $datos[$grupo][$clave] ?? null : null;
     }
@@ -231,7 +231,7 @@ class ConfigSettingsController extends GlobalControllers
      *
      * @return array<array-key, mixed>
      */
-    private static function conValor(mixed $config, string $grupo, string $clave, mixed $valor): array
+    private function conValor(mixed $config, string $grupo, string $clave, mixed $valor): array
     {
         $nivel = is_array($config) && is_array($config[$grupo] ?? null) ? $config[$grupo] : [];
         $nivel[$clave] = $valor;
