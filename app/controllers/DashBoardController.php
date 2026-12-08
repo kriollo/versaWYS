@@ -156,7 +156,7 @@ class DashBoardController extends GlobalControllers
         }
 
         // El JWT deja de servir aunque alguien conserve una copia de la cookie
-        $session->revokeToken($cookie->get('tknHash'));
+        $session->revokeToken($cookie->get(\versaWYS\kernel\Session::tokenCookieName()));
 
         foreach ($session->getAll() as $key => $value) {
             $session->delete($key);
@@ -421,8 +421,8 @@ class DashBoardController extends GlobalControllers
             $heartbeatEmpresaId = (int) ($session->get('empresa_id') ?? 0);
             $usuario = (new CacheUsers())->getUserData($heartbeatUserId, $heartbeatEmpresaId)['user'] ?? [];
             if ($usuario === [] || GlobalMiddleware::blockedReason($usuario, $heartbeatEmpresaId) !== null) {
-                $session->revokeToken($cookie->get('tknHash'));
-                $cookie->delete('tknHash');
+                $session->revokeToken($cookie->get(\versaWYS\kernel\Session::tokenCookieName()));
+                $cookie->delete(\versaWYS\kernel\Session::tokenCookieName());
                 $session->destroy();
                 $this->handleSessionExpired('Cuenta desactivada o empresa suspendida');
 
@@ -433,7 +433,7 @@ class DashBoardController extends GlobalControllers
             $session->touchSessionActivity();
 
             // 3. Obtener datos del JWT para calcular tiempos
-            $token = $cookie->get('tknHash');
+            $token = $cookie->get(\versaWYS\kernel\Session::tokenCookieName());
             if (!$token) {
                 $this->handleSessionExpired('Token de autenticación no encontrado post-validación');
 
