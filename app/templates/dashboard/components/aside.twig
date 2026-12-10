@@ -1,7 +1,7 @@
 <aside
     id="sidebar"
     class="fixed top-0 left-0 z-20 w-56 h-full pt-16 font-normal duration-75 transition-width bg-white dark:bg-gray-950 border-r border-gray-100 dark:border-gray-800 hidden lg:flex lg:flex-col lg:shrink-0"
-    aria-label="Sidebar">
+    aria-label="Menú principal">
     <div
         class="relative flex flex-col flex-1 min-h-0 pt-0 bg-white border-gray-200 dark:bg-gray-950 dark:border-gray-700 ease-in-out duration-500">
         <div class="flex flex-col flex-1 min-h-0 pb-4">
@@ -88,7 +88,7 @@
                                             aria-expanded="true">
                                             <span>{{ sectionLabel }}</span>
                                             <i
-                                                class="bi bi-caret-down-fill text-[10px] transition-transform duration-200"
+                                                class="bi bi-caret-down-fill text-[0.625rem] transition-transform duration-200"
                                                 data-section-caret
                                                 aria-hidden="true"></i>
                                         </button>
@@ -209,7 +209,7 @@
                                     <ul
                                         id="dropdown-{{ uniqueId }}"
                                         class="flex flex-col rounded-lg space-y-2 absolute left-full top-0 z-30 bg-white dark:bg-gray-950 border border-gray-200 dark:border-gray-700 shadow-2xl min-w-max hidden group-hover:flex"
-                                        style="max-height: calc(100vh - 1rem); overflow-y: auto; overscroll-behavior: contain;">
+                                        style="max-height: calc(100dvh - 1rem); overflow-y: auto; overscroll-behavior: contain;">
                                         {% for submenu in menu_user %}
                                             {% if submenu.desc_menu == m.desc_menu and submenu.desc_submenu != '' %}
                                                 <li>

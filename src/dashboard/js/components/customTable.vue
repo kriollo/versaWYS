@@ -1098,13 +1098,13 @@
                                     v-if="col.type !== 'actions' && col.type !== 'file' && col.type !== 'position'"
                                     class="flex flex-col opacity-30 group-hover:opacity-100 transition-opacity">
                                     <i
-                                        class="bi bi-caret-up-fill text-[8px] leading-none"
+                                        class="bi bi-caret-up-fill text-[0.5rem] leading-none"
                                         :class="{
                                             'text-brand opacity-100':
                                                 data.meta.order[0] === col.field && data.meta.order[1] === 'asc',
                                         }"></i>
                                     <i
-                                        class="bi bi-caret-down-fill text-[8px] leading-none"
+                                        class="bi bi-caret-down-fill text-[0.5rem] leading-none"
                                         :class="{
                                             'text-brand opacity-100':
                                                 data.meta.order[0] === col.field && data.meta.order[1] === 'desc',
@@ -1279,7 +1279,7 @@
                                         </a>
                                         <span
                                             v-if="col.valueAditional"
-                                            class="text-[10px] text-gray-500 uppercase font-black">
+                                            class="text-[0.625rem] text-gray-500 uppercase font-black">
                                             {{ row[col.valueAditional] }}
                                         </span>
                                     </div>
@@ -1299,8 +1299,8 @@
                                 <!--progress-->
                                 <div v-else-if="col.type === 'progress'" class="w-full min-w-[100px]">
                                     <div class="flex justify-between items-center mb-1">
-                                        <span class="text-[10px] font-black uppercase text-gray-400">Progreso</span>
-                                        <span class="text-[10px] font-mono font-bold">{{ row[col.field] }}%</span>
+                                        <span class="text-[0.625rem] font-black uppercase text-gray-400">Progreso</span>
+                                        <span class="text-[0.625rem] font-mono font-bold">{{ row[col.field] }}%</span>
                                     </div>
                                     <div class="w-full bg-gray-100 dark:bg-white/10 rounded-full h-1.5 overflow-hidden">
                                         <div
@@ -1338,7 +1338,7 @@
                                                 stroke-linecap="round"></circle>
                                         </svg>
                                         <span
-                                            class="absolute inset-0 flex items-center justify-center text-[8px] font-black">
+                                            class="absolute inset-0 flex items-center justify-center text-[0.5rem] font-black">
                                             {{ row[col.field] }}%
                                         </span>
                                     </div>
@@ -1369,7 +1369,7 @@
                                 <!--badge-->
                                 <div v-else-if="col.type === 'badge'" class="flex justify-start">
                                     <span
-                                        class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider"
+                                        class="px-2.5 py-0.5 rounded-full text-[0.625rem] font-black uppercase tracking-wider"
                                         :class="
                                             col.config?.classField
                                                 ? row[col.config.classField]
@@ -1397,7 +1397,7 @@
                                     <div
                                         class="w-4 h-4 rounded-full border border-black/10 dark:border-white/20"
                                         :style="{ backgroundColor: row[col.field] }"></div>
-                                    <span class="font-mono text-[10px] uppercase text-gray-500">
+                                    <span class="font-mono text-[0.625rem] uppercase text-gray-500">
                                         {{ row[col.field] }}
                                     </span>
                                 </div>
@@ -1495,9 +1495,11 @@
                                             :id="`acciones-${uidMenu}-${index}`"
                                             popover
                                             class="w-64 p-1 rounded-xl border border-gray-200 bg-white text-gray-700 shadow-xl dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200">
-                                            <div v-for="grupo in gruposMenu(col.buttons ?? [], row)" :key="grupo.nombre">
+                                            <div
+                                                v-for="grupo in gruposMenu(col.buttons ?? [], row)"
+                                                :key="grupo.nombre">
                                                 <p
-                                                    class="px-3 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wide text-gray-400">
+                                                    class="px-3 pt-2 pb-1 text-[0.6875rem] font-bold uppercase tracking-wide text-gray-400">
                                                     {{ grupo.nombre }}
                                                 </p>
                                                 <button
@@ -1532,7 +1534,7 @@
                                         v-for="col in getHiddenColumns"
                                         :key="col.field"
                                         class="flex flex-col gap-2 p-3 rounded-xl bg-white/50 dark:bg-black/20 border border-black/5 dark:border-white/5">
-                                        <span class="text-[10px] font-black uppercase tracking-widest text-brand">
+                                        <span class="text-[0.625rem] font-black uppercase tracking-widest text-brand">
                                             {{ col.title }}
                                         </span>
                                         <div class="text-sm font-medium text-gray-800 dark:text-gray-200">
@@ -1584,7 +1586,12 @@
                                             </template>
                                             <template v-else-if="col.type === 'currency' || col.type === 'money'">
                                                 <span class="font-mono font-bold">
-                                                    {{ formatCurrency(row[col.field], (col.moneda && row[col.moneda]) || 'CLP') }}
+                                                    {{
+                                                        formatCurrency(
+                                                            row[col.field],
+                                                            (col.moneda && row[col.moneda]) || 'CLP',
+                                                        )
+                                                    }}
                                                 </span>
                                             </template>
                                             <template v-else-if="col.type === 'date'">
@@ -1624,7 +1631,7 @@
                                                             class="h-full bg-brand"
                                                             :style="{ width: `${row[col.field]}%` }"></div>
                                                     </div>
-                                                    <span class="text-[10px] font-mono font-bold">
+                                                    <span class="text-[0.625rem] font-mono font-bold">
                                                         {{ row[col.field] }}%
                                                     </span>
                                                 </div>
@@ -1649,7 +1656,7 @@
                                             </template>
                                             <template v-else-if="col.type === 'badge'">
                                                 <span
-                                                    class="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider"
+                                                    class="px-2.5 py-1 rounded-full text-[0.625rem] font-black uppercase tracking-wider"
                                                     :class="
                                                         col.config?.classField
                                                             ? row[col.config.classField]

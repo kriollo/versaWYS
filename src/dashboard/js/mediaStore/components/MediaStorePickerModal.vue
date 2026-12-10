@@ -368,7 +368,7 @@
                             <div
                                 v-for="(file, index) in selectedFiles"
                                 :key="index"
-                                class="flex items-center gap-2 px-3 py-1 bg-brand/10 text-brand border border-brand/20 rounded-full text-[10px]">
+                                class="flex items-center gap-2 px-3 py-1 bg-brand/10 text-brand border border-brand/20 rounded-full text-[0.625rem]">
                                 <span class="max-w-[120px] truncate">{{ file.name }}</span>
                                 <button @click="removeSelectedFile(index)" class="hover:text-red-500 transition-colors">
                                     <i class="bi bi-x-lg"></i>
@@ -416,7 +416,7 @@
                             Inicio
                         </button>
                         <template v-for="(crumb, idx) in folderPath" :key="crumb.id">
-                            <i class="bi bi-chevron-right text-[10px] text-gray-300 dark:text-gray-600"></i>
+                            <i class="bi bi-chevron-right text-[0.625rem] text-gray-300 dark:text-gray-600"></i>
                             <button
                                 class="hover:text-brand transition-colors"
                                 :class="
@@ -490,7 +490,7 @@
                             </div>
                             <div class="p-2 border-t border-yellow-100/50 dark:border-yellow-800/20">
                                 <p
-                                    class="text-[11px] font-medium text-gray-700 dark:text-gray-300 truncate"
+                                    class="text-[0.6875rem] font-medium text-gray-700 dark:text-gray-300 truncate"
                                     :title="folder.name">
                                     {{ folder.name }}
                                 </p>
@@ -513,7 +513,7 @@
                                 <div
                                     class="absolute inset-0 bg-brand/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                                     <div
-                                        class="bg-brand text-white text-[10px] font-bold px-2 py-1 rounded-full shadow-lg">
+                                        class="bg-brand text-white text-[0.625rem] font-bold px-2 py-1 rounded-full shadow-lg">
                                         SELECCIONAR
                                     </div>
                                 </div>
@@ -521,7 +521,7 @@
 
                             <div class="p-2 border-t border-gray-50 dark:border-gray-800">
                                 <p
-                                    class="text-[11px] font-medium text-gray-700 dark:text-gray-300 truncate"
+                                    class="text-[0.6875rem] font-medium text-gray-700 dark:text-gray-300 truncate"
                                     :title="asset.original_name">
                                     {{ asset.original_name }}
                                 </p>

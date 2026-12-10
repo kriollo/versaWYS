@@ -1,12 +1,12 @@
 <script setup lang="ts">
     import { html } from 'code-tag';
-    import Swal from '@/dashboard/js/comun/swal';
     import { computed, ref, toRefs } from 'vue';
 
     import dropZone from '@/dashboard/js/components/dropZone.vue';
     import loader from '@/dashboard/js/components/loader.vue';
     import modal from '@/dashboard/js/components/modal.vue';
     import { getSheetNames, readXlsx } from '@/dashboard/js/composables/useXlsx';
+    import Swal from '@/dashboard/js/comun/swal';
     import { GLOBAL_CONSTANTS } from '@/dashboard/js/constants';
     import type { AccionData, actionsType, SwalResult } from '@/dashboard/types/versaTypes';
 

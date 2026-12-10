@@ -1,8 +1,8 @@
 <script setup lang="ts">
-    import Swal from '@/dashboard/js/comun/swal';
     import { type Ref, watch } from 'vue';
 
     import switchToggle from '@/dashboard/js/components/switchToggle.vue';
+    import Swal from '@/dashboard/js/comun/swal';
     import type { ConfigSettingsData } from '@/dashboard/js/configSettings/types';
 
     const model = defineModel({ required: true }) as Ref<ConfigSettingsData['build']>;

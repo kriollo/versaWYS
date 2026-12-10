@@ -1,9 +1,9 @@
 <script setup lang="ts">
     import { html } from 'code-tag';
-    import Swal from '@/dashboard/js/comun/swal';
     import { inject, onWatcherCleanup, ref, type Ref, watchEffect } from 'vue';
 
     import modal from '@/dashboard/js/components/modal.vue';
+    import Swal from '@/dashboard/js/comun/swal';
     import { API_RESPONSE_CODES, GLOBAL_CONSTANTS } from '@/dashboard/js/constants';
     import { versaAlert, versaFetch } from '@/dashboard/js/functions';
     import { ShowModalSubFormInjection } from '@/dashboard/js/modules/InjectKeys';

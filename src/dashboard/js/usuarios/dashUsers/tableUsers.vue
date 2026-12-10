@@ -1,10 +1,10 @@
 <script setup lang="ts">
     import type { SweetAlertOptions } from 'sweetalert2';
-    import Swal from '@/dashboard/js/comun/swal';
     // Importar tipos
     import { inject, ref, watch } from 'vue';
 
     import customTable from '@/dashboard/js/components/customTable.vue';
+    import Swal from '@/dashboard/js/comun/swal';
     import { API_RESPONSE_CODES } from '@/dashboard/js/constants';
     import { versaFetch, VersaToast } from '@/dashboard/js/functions';
     import modalUpdatePass from '@/dashboard/js/usuarios/dashUsers/modalUpdatePass.vue';

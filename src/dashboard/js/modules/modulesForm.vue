@@ -1,10 +1,10 @@
 <script setup lang="ts">
     import { html } from 'code-tag';
-    import Swal from '@/dashboard/js/comun/swal';
     import { inject, onWatcherCleanup, ref, type Ref, watchEffect } from 'vue';
 
     import check from '@/dashboard/js/components/check.vue';
     import modal from '@/dashboard/js/components/modal.vue';
+    import Swal from '@/dashboard/js/comun/swal';
     import { API_RESPONSE_CODES } from '@/dashboard/js/constants';
     import { removeScape, sanitizeSvgContent, versaAlert, versaFetch } from '@/dashboard/js/functions';
     import { type itemSelectedType, ShowModalFormInjection } from '@/dashboard/js/modules/InjectKeys';

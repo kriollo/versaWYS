@@ -1,12 +1,12 @@
 <script setup lang="ts">
     import { html } from 'code-tag';
     import type { Perfil } from 'perfilTypes';
-    import Swal from '@/dashboard/js/comun/swal';
     import { inject, onMounted, provide, ref } from 'vue';
 
     import breadcrumb from '@/dashboard/js/components/breadcrumb.vue';
     import lineHr from '@/dashboard/js/components/lineHr.vue';
     import { $dom } from '@/dashboard/js/composables/dom';
+    import Swal from '@/dashboard/js/comun/swal';
     import { versaFetch, VersaToast } from '@/dashboard/js/functions';
     import listPerfilesSide from '@/dashboard/js/perfil/listPerfilesSide.vue';
     import perfilSide from '@/dashboard/js/perfil/perfilSide.vue';

@@ -89,7 +89,7 @@
             @click.self="emit('close')">
             <header class="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-3 sm:px-7">
                 <div class="min-w-0">
-                    <p class="text-[10px] font-semibold uppercase tracking-[0.24em] text-white/45">Media Store</p>
+                    <p class="text-[0.625rem] font-semibold uppercase tracking-[0.24em] text-white/45">Media Store</p>
                     <p
                         class="mt-1 max-w-[65vw] truncate text-sm font-medium text-white/90"
                         :title="asset.original_name">
@@ -145,7 +145,7 @@
             </main>
 
             <footer
-                class="flex items-center justify-center gap-3 border-t border-white/10 px-4 py-3 text-[11px] tracking-wide text-white/45">
+                class="flex items-center justify-center gap-3 border-t border-white/10 px-4 py-3 text-[0.6875rem] tracking-wide text-white/45">
                 <span class="font-mono sm:hidden">{{ counter }}</span>
                 <span class="hidden sm:inline">Usa las flechas para navegar</span>
                 <span class="hidden h-1 w-1 rounded-full bg-white/30 sm:block" aria-hidden="true"></span>

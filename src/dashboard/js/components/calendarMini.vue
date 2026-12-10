@@ -188,7 +188,7 @@
             <div
                 v-for="dl in DAY_LABELS"
                 :key="dl"
-                class="text-center text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-600 py-1">
+                class="text-center text-[0.625rem] font-black uppercase tracking-widest text-gray-400 dark:text-gray-600 py-1">
                 {{ dl }}
             </div>
         </div>

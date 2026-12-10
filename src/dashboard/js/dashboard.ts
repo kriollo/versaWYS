@@ -255,6 +255,7 @@ class DashboardManager {
                 // En móvil, solo toggle la visibilidad del sidebar
                 $aside.classList.toggle('hidden');
                 $sidebarBackdrop.classList.toggle('hidden');
+                $toggleAside.setAttribute('aria-expanded', String(!$aside.classList.contains('hidden')));
 
                 // En móvil cuando se muestra, asegurar que esté expandido (w-56) para mostrar textos
                 if (!$aside.classList.contains('hidden')) {
@@ -662,6 +663,29 @@ if (window.__dashboardLoaded) {
     let isReinitializing = false;
     let globalDashboardInstance: DashboardManager | null = null;
 
+    /** Marca el enlace activo del nav y del sidebar para lectores de pantalla. */
+    const marcarEnlaceActivo = (): void => {
+        const ruta = window.location.pathname.replace(/\/$/, '') || '/';
+        document.querySelectorAll<HTMLAnchorElement>('#sidebar a[href], nav.site-nav a[href]').forEach(enlace => {
+            const href = enlace.getAttribute('href');
+            if (!href || href === '#') {
+                enlace.removeAttribute('aria-current');
+                return;
+            }
+            let destino = href;
+            try {
+                destino = new URL(href, window.location.origin).pathname.replace(/\/$/, '') || '/';
+            } catch {
+                // Enlaces no parseables se comparan tal cual
+            }
+            if (destino === ruta) {
+                enlace.setAttribute('aria-current', 'page');
+            } else {
+                enlace.removeAttribute('aria-current');
+            }
+        });
+    };
+
     const initializeDashboard = () => {
         if (dashboardInitialized && !isReinitializing) {
             return;
@@ -672,6 +696,7 @@ if (window.__dashboardLoaded) {
             globalDashboardInstance = DashboardManager.getInstance();
         }
         globalDashboardInstance.init();
+        marcarEnlaceActivo();
 
         dashboardInitialized = true;
         isReinitializing = false;
@@ -722,6 +747,8 @@ if (window.__dashboardLoaded) {
                 globalDashboardInstance = DashboardManager.getInstance();
                 globalDashboardInstance.init();
             }
+
+            marcarEnlaceActivo();
 
             if (debugMode) {
                 console.log('[Dashboard] Reinitialization complete');

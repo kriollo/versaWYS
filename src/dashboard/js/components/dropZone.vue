@@ -1,11 +1,11 @@
 <script setup lang="ts">
     import { html } from 'code-tag';
-    import Swal from '@/dashboard/js/comun/swal';
     import { computed, type Ref, ref } from 'vue';
 
     import loader from '@/dashboard/js/components/loader.vue';
     import { $dom } from '@/dashboard/js/composables/dom';
     import { useFileZise, useValidFile } from '@/dashboard/js/composables/useValidFile';
+    import Swal from '@/dashboard/js/comun/swal';
 
     const emit = defineEmits(['accion']);
     const props = defineProps({

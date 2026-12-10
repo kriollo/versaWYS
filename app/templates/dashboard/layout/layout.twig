@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="dark">
+<html lang="es">
 	<head>
 		<!-- sólo para que no de error de mixin con ngrok, se puede sacar en producción -->
 		{% if config['build']['debug'] == '1' %}
@@ -9,6 +9,20 @@
 		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
 		<meta charset="UTF-8"/>
 		<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        {# Tema claro/oscuro para la UI nativa desde el primer paint; el script de abajo fija el elegido #}
+        <meta name="color-scheme" content="light dark" />
+        {# Respeta el tamaño de texto del sistema (Android/iOS); los tamaños van en rem #}
+        <meta name="text-scale" content="scale" />
+
+        {# Tema aplicado antes del primer paint para evitar el destello de modo oscuro #}
+        <script nonce="{{ csp_nonce() }}">
+            (() => {
+                const guardado = localStorage.getItem('color-theme');
+                const oscuro = guardado ? guardado === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.classList.toggle('dark', oscuro);
+                document.documentElement.style.colorScheme = oscuro ? 'dark' : 'light';
+            })();
+        </script>
 
 		<meta name="csp-nonce" content="{{ csp_nonce() }}"/>
 	<script nonce="{{ csp_nonce() }}" src="{{ getAssets('dashboard', 'js', 'early-init.js') }}"></script>
@@ -25,28 +39,6 @@
 		</title>
 		{% block appHeader %}{% endblock %}
 
-		<style>
-		/* Custom Scrollbar for Webkit */
-		::-webkit-scrollbar {
-			width: 8px;
-			height: 8px;
-		}
-		::-webkit-scrollbar-track {
-			background: #000;
-		}
-		::-webkit-scrollbar-thumb {
-			background: #333;
-			border-radius: 4px;
-		}
-		::-webkit-scrollbar-thumb:hover {
-			background: #555;
-		} /* Selection Color */
-		::selection {
-			background-color: theme('colors.brand.DEFAULT');
-			color: #fff;
-		}
-	</style>
-
 	<script nonce="{{ csp_nonce() }}">
 		window.AppConfig = {
 debug: {{ config.build.debug ? 'true' : 'false' }},
@@ -56,7 +48,7 @@ version: "{{ config.build.debug ? 'now'|date('U') : config.build.version }}"
 	</script>
 </head>
 
-<body class="bg-gray-50 dark:bg-[#050505] min-h-screen flex flex-col font-sans transition-colors duration-200">
+<body class="bg-gray-50 dark:bg-[#050505] min-h-dvh flex flex-col font-sans transition-colors duration-200">
 	{% if maintenance is defined and maintenance %}
 		<div id="maintenance-banner" class="w-full px-4 py-2 text-sm text-center font-medium bg-yellow-400 text-yellow-950" role="status">
 			Sitio en mantenimiento: los demás ven la página de mantenimiento. Para abrirlo: <code>versaCLI app:up</code>

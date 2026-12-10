@@ -8,7 +8,7 @@
 {% endblock %}
 {% block appBody %}
     {% include 'dashboard/components/nav.twig' %}
-    <div class="fixed inset-0 flex overflow-hidden pt-16 bg-gray-50 dark:bg-[#050505]">
+    <div class="dashboard-shell flex min-h-dvh w-full bg-gray-50 dark:bg-[#050505]">
         {% include 'dashboard/components/aside.twig' %}
         <div
             class="fixed inset-0 z-10 hidden bg-gray-900/50 dark:bg-black/80 backdrop-blur-xs"
@@ -16,8 +16,8 @@
 
         <div
             id="main"
-            class="flex-1 lg:ml-56 dark:bg-[#050505] flex flex-col transition-all duration-300 overflow-hidden">
-            <div id="main-content" class="flex-1 min-h-0 p-6 overflow-auto">
+            class="dashboard-main flex-1 lg:ml-56 dark:bg-[#050505] flex flex-col transition-all duration-300">
+            <div id="main-content" class="flex-1 p-6">
                 {% block appDashboard %}
 
                 {% endblock %}

@@ -1,6 +1,5 @@
-import Swal from '@/dashboard/js/comun/swal';
-
 import { $dom } from '@/dashboard/js/composables/dom';
+import Swal from '@/dashboard/js/comun/swal';
 import {
     DATE_FORMAT,
     HTTP_STATUS,

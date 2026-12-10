@@ -1,8 +1,8 @@
 <script setup lang="ts">
-    import Swal from '@/dashboard/js/comun/swal';
     import { inject, ref, type Ref } from 'vue';
 
     import customTable from '@/dashboard/js/components/customTable.vue';
+    import Swal from '@/dashboard/js/comun/swal';
     import { API_RESPONSE_CODES, GLOBAL_CONSTANTS } from '@/dashboard/js/constants';
     import { convertDataTypes, versaFetch, VersaToast } from '@/dashboard/js/functions';
     import { type itemSelectedType, ShowModalFormInjection } from '@/dashboard/js/modules/InjectKeys';

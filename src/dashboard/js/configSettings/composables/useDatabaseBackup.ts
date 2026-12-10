@@ -1,6 +1,6 @@
-import Swal from '@/dashboard/js/comun/swal';
 import { inject, ref, type Ref } from 'vue';
 
+import Swal from '@/dashboard/js/comun/swal';
 import { API_RESPONSE_CODES } from '@/dashboard/js/constants';
 import { getPanelUrl, versaFetch } from '@/dashboard/js/functions';
 import type { VersaFetchResponse } from '@/dashboard/types/versaTypes.d';

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-    import Swal from '@/dashboard/js/comun/swal';
     import { ref } from 'vue';
 
+    import Swal from '@/dashboard/js/comun/swal';
     import { type QueryResult, useDatabaseBackup } from '@/dashboard/js/configSettings/composables/useDatabaseBackup';
     import { versaAlert } from '@/dashboard/js/functions';
 

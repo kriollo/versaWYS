@@ -1,5 +1,5 @@
-import * as cptable from 'xlsx/dist/cpexcel.full';
 import { read, set_cptable, utils, writeFile } from 'xlsx';
+import * as cptable from 'xlsx/dist/cpexcel.full';
 
 import { GLOBAL_CONSTANTS } from '@/dashboard/js/constants';
 

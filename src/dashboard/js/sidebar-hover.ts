@@ -572,4 +572,66 @@ document.addEventListener('click', event => {
     }
 });
 
+// Escape cierra el drawer móvil y devuelve el foco al botón que lo abrió
+document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !esMovil()) {
+        return;
+    }
+    const sidebar = document.querySelector('#sidebar');
+    if (!sidebar || sidebar.classList.contains('hidden')) {
+        return;
+    }
+    hideAllDropdowns();
+    sidebar.classList.add('hidden');
+    document.querySelector('#sidebarBackdrop')?.classList.add('hidden');
+    document.querySelector('#toggleAsideHamburger')?.classList.remove('rotate-90');
+    const toggle = document.querySelector<HTMLButtonElement>('#toggleAside');
+    toggle?.setAttribute('aria-expanded', 'false');
+    toggle?.focus();
+});
+
+// Drawer móvil modal: abierto en móvil, el contenido de atrás queda inerte y el sidebar se anuncia como diálogo.
+// Se observa la clase `hidden` de #sidebar para cubrir todas las formas de abrir y cerrar (botón, fondo,
+// Elegir una opción, Escape, cambiar el tamaño de la ventana) sin repetir la lógica en cada una.
+let observadorDrawer: MutationObserver | null = null;
+
+function sincronizarDrawerModal(): void {
+    const sidebar = document.querySelector<HTMLElement>('#sidebar');
+    const main = document.querySelector<HTMLElement>('#main');
+    if (!sidebar || !main) {
+        return;
+    }
+    const abierto = esMovil() && !sidebar.classList.contains('hidden');
+    if (abierto === sidebar.hasAttribute('aria-modal')) {
+        return;
+    }
+    main.inert = abierto;
+    if (abierto) {
+        sidebar.setAttribute('role', 'dialog');
+        sidebar.setAttribute('aria-modal', 'true');
+        sidebar.querySelector<HTMLElement>('a[href], button, [tabindex]:not([tabindex="-1"])')?.focus();
+    } else {
+        sidebar.removeAttribute('role');
+        sidebar.removeAttribute('aria-modal');
+        if (sidebar.contains(document.activeElement)) {
+            document.querySelector<HTMLElement>('#toggleAside')?.focus();
+        }
+    }
+}
+
+function observarDrawer(): void {
+    observadorDrawer?.disconnect();
+    const sidebar = document.querySelector('#sidebar');
+    if (!sidebar) {
+        return;
+    }
+    observadorDrawer = new MutationObserver(sincronizarDrawerModal);
+    observadorDrawer.observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+    sincronizarDrawerModal();
+}
+
+observarDrawer();
+document.addEventListener('spa:component:updated', observarDrawer);
+window.addEventListener('resize', sincronizarDrawerModal);
+
 export default initSidebarDropdowns;

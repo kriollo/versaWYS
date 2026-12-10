@@ -172,7 +172,7 @@
         <transition name="raycast-fade">
             <div
                 v-if="isOpen"
-                class="raycast-overlay fixed inset-0 z-9999 flex items-start justify-center pt-[15vh]"
+                class="raycast-overlay fixed inset-0 z-9999 flex items-start justify-center pt-[15dvh]"
                 @click.self="closeLauncher">
                 <!-- Backdrop blur -->
                 <div class="absolute inset-0 bg-black/50 dark:bg-black/70 backdrop-blur-xs"></div>

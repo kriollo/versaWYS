@@ -1,9 +1,9 @@
 <script setup lang="ts">
-    import Swal from '@/dashboard/js/comun/swal';
     import type { VersaFetchResponse } from 'versaTypes';
     import { computed, inject, nextTick, onMounted, ref, type Ref, watch } from 'vue';
 
     import Breadcrumb from '@/dashboard/js/components/breadcrumb.vue';
+    import Swal from '@/dashboard/js/comun/swal';
     import { versaAlert, versaFetch } from '@/dashboard/js/functions';
     import MediaImageViewer from '@/dashboard/js/mediaStore/components/MediaImageViewer.vue';
     import MediaThumbnail from '@/dashboard/js/mediaStore/components/MediaThumbnail.vue';
@@ -1135,7 +1135,7 @@
                             Raíz
                         </button>
                         <template v-for="(crumb, idx) in folderPath" :key="crumb.id">
-                            <i class="bi bi-chevron-right text-[10px] text-gray-300 dark:text-gray-600"></i>
+                            <i class="bi bi-chevron-right text-[0.625rem] text-gray-300 dark:text-gray-600"></i>
                             <button
                                 class="hover:text-brand transition-colors"
                                 :class="
@@ -1341,19 +1341,19 @@
                                 <div class="flex gap-1 justify-end">
                                     <button
                                         @click="cancelRenameFolder"
-                                        class="text-[10px] text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
+                                        class="text-[0.625rem] text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
                                         Cancelar
                                     </button>
                                     <button
                                         @click="saveRenameFolder(folder.id)"
-                                        class="text-[10px] text-brand font-bold">
+                                        class="text-[0.625rem] text-brand font-bold">
                                         Guardar
                                     </button>
                                 </div>
                             </div>
                             <template v-else>
                                 <h3
-                                    class="text-[13px] font-semibold text-gray-700 dark:text-gray-300 truncate cursor-pointer"
+                                    class="text-[0.8125rem] font-semibold text-gray-700 dark:text-gray-300 truncate cursor-pointer"
                                     :title="folder.name"
                                     @click="navigateToFolder(folder)">
                                     {{ folder.name }}
@@ -1469,10 +1469,10 @@
                                 <div class="flex gap-1 justify-end">
                                     <button
                                         @click="cancelRename"
-                                        class="text-[10px] text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
+                                        class="text-[0.625rem] text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
                                         Cancelar
                                     </button>
-                                    <button @click="saveRename(asset.id)" class="text-[10px] text-brand font-bold">
+                                    <button @click="saveRename(asset.id)" class="text-[0.625rem] text-brand font-bold">
                                         Guardar
                                     </button>
                                 </div>
@@ -1488,25 +1488,25 @@
                                 <div class="flex gap-1 justify-end">
                                     <button
                                         @click="cancelMove"
-                                        class="text-[10px] text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
+                                        class="text-[0.625rem] text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
                                         Cancelar
                                     </button>
-                                    <button @click="confirmMove" class="text-[10px] text-brand font-bold">Mover</button>
+                                    <button @click="confirmMove" class="text-[0.625rem] text-brand font-bold">Mover</button>
                                 </div>
                             </div>
 
                             <template v-else>
                                 <h3
-                                    class="text-[13px] font-semibold text-gray-900 dark:text-white truncate mb-0.5"
+                                    class="text-[0.8125rem] font-semibold text-gray-900 dark:text-white truncate mb-0.5"
                                     :title="asset.original_name">
                                     {{ asset.original_name }}
                                 </h3>
                                 <div class="flex items-center justify-between">
-                                    <span class="text-[10px] text-gray-400 font-medium">
+                                    <span class="text-[0.625rem] text-gray-400 font-medium">
                                         {{ formatBytes(asset.size_bytes) }}
                                     </span>
                                     <span
-                                        class="text-[10px] text-gray-400 capitalize bg-gray-50 dark:bg-gray-800/50 px-1.5 py-0.5 rounded-md border border-gray-100 dark:border-gray-800">
+                                        class="text-[0.625rem] text-gray-400 capitalize bg-gray-50 dark:bg-gray-800/50 px-1.5 py-0.5 rounded-md border border-gray-100 dark:border-gray-800">
                                         {{ asset.mime.split('/')[1] || asset.media_type }}
                                     </span>
                                 </div>
@@ -1616,13 +1616,13 @@
                                 <p class="text-sm font-semibold text-gray-900 dark:text-white truncate">
                                     {{ asset.original_name }}
                                 </p>
-                                <p class="text-[11px] text-gray-500 dark:text-gray-400">
+                                <p class="text-[0.6875rem] text-gray-500 dark:text-gray-400">
                                     {{ asset.mime }} · {{ formatBytes(asset.size_bytes) }}
                                 </p>
                             </template>
                         </div>
 
-                        <span class="hidden md:block text-[11px] text-gray-500 dark:text-gray-400 whitespace-nowrap">
+                        <span class="hidden md:block text-[0.6875rem] text-gray-500 dark:text-gray-400 whitespace-nowrap">
                             {{ formatDate(asset.created_at) }}
                         </span>
 

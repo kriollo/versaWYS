@@ -1,10 +1,10 @@
 <script setup lang="ts">
     import type { Perfil } from 'perfilTypes';
-    import Swal from '@/dashboard/js/comun/swal';
     import { inject, type Ref, ref, watch } from 'vue';
 
     import check from '@/dashboard/js/components/check.vue';
     import inputEditable from '@/dashboard/js/components/inputEditable.vue';
+    import Swal from '@/dashboard/js/comun/swal';
     import { sanitizeSvgContent, versaFetch } from '@/dashboard/js/functions';
     import type { AccionData, actionsType } from '@/dashboard/types/versaTypes';
 
