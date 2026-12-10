@@ -27,10 +27,10 @@
     }
 
     const props = withDefaults(defineProps<Props>(), {
-        availableDays: [],
-        disabledDates: [],
+        availableDays: () => [],
+        disabledDates: () => [],
         minDate: '',
-        markedDates: {},
+        markedDates: () => ({}),
     });
 
     const emit = defineEmits<{

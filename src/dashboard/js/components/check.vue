@@ -51,8 +51,8 @@
 </script>
 <template>
     <div class="flex gap-2">
-        <input :id="id" type="checkbox" class="h-5 w-5" :class="checkType" v-model="estado" :disabled="disabled" />
-        <label class="block text-sm font-medium text-gray-900 dark:text-white" :for="id">
+        <input :id="String(id)" type="checkbox" class="h-5 w-5" :class="checkType" v-model="estado" :disabled="disabled" />
+        <label class="block text-sm font-medium text-gray-900 dark:text-white" :for="String(id)">
             {{ label }}
         </label>
     </div>

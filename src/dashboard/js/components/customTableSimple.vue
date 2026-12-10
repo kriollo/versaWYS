@@ -405,7 +405,7 @@
                         <i class="bi bi-chevron-left" aria-hidden="true"></i>
                     </a>
                 </li>
-                <li v-if="getLimitPages[0] > 1">
+                <li v-if="(getLimitPages[0] ?? 1) > 1">
                     <a
                         class="flex items-center justify-center w-8 h-8 mx-0.5 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-800 cursor-pointer"
                         @click="changePage(1)">
@@ -413,7 +413,7 @@
                     </a>
                 </li>
 
-                <li v-if="getLimitPages[0] > 1">
+                <li v-if="(getLimitPages[0] ?? 1) > 1">
                     <a class="flex items-center justify-center px-2 h-8 text-gray-400 cursor-not-allowed">...</a>
                 </li>
 

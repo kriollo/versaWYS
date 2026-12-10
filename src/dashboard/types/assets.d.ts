@@ -1,5 +1,5 @@
 // Imports de assets que resuelve versacompiler (static-assets): sin bundler, cada uno se copia a public/ junto a un
-// módulo <archivo>.js. El .css inyecta su <link> una sola vez; todos exportan la URL absoluta del archivo.
+// Módulo <archivo>.js. El .css inyecta su <link> una sola vez; todos exportan la URL absoluta del archivo.
 // Los .json no necesitan declaración: TypeScript los tipa con su contenido.
 declare module '*.css' {
     const href: string;

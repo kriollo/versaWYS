@@ -10,9 +10,10 @@
         icon: string;
         link: string;
     }
+    // title e iconSVG tienen valor por defecto: opcionales para quien usa el componente
     interface BreadCrumbType {
-        title: string;
-        iconSVG: string;
+        title?: string;
+        iconSVG?: string;
         items: Item[];
     }
     const props = withDefaults(defineProps<BreadCrumbType>(), {

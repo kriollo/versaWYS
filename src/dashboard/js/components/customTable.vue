@@ -109,6 +109,8 @@
         export?: boolean; // Para exportación Excel
         config?: any; // Configuración adicional (ej. decimales)
         valueAditional?: string; // Valor adicional (ej. % o MB)
+        moneda?: string; // Campo de la fila con el código de moneda (currency/money)
+        action?: string; // Acción al hacer clic (qr)
     }
 
     interface ColspanColumn {
@@ -1243,7 +1245,7 @@
                                     v-else-if="col.type === 'currency' || col.type === 'money'"
                                     class="font-mono font-bold"
                                     :class="configTabla.montosDerecha ? 'text-right' : ''">
-                                    {{ formatCurrency(row[col.field], row[col.moneda] || 'CLP') }}
+                                    {{ formatCurrency(row[col.field], (col.moneda && row[col.moneda]) || 'CLP') }}
                                 </div>
                                 <!--date: DD-MM-AAAA / number: miles con punto-->
                                 <div v-else-if="col.type === 'date'" class="whitespace-nowrap">
@@ -1458,7 +1460,7 @@
                                 </div>
                                 <!--actions-->
                                 <div v-else-if="col.type === 'actions'" class="flex justify-start items-center gap-2">
-                                    <template v-for="action in col.buttons.filter(b => !b.menu)">
+                                    <template v-for="action in (col.buttons ?? []).filter(b => !b.menu)">
                                         <!-- Loader condition -->
                                         <div
                                             v-if="action.loader && row[action.loader]"
@@ -1481,7 +1483,7 @@
                                             <i :class="action.icon"></i>
                                         </button>
                                     </template>
-                                    <template v-if="gruposMenu(col.buttons, row).length > 0">
+                                    <template v-if="gruposMenu(col.buttons ?? [], row).length > 0">
                                         <button
                                             type="button"
                                             title="Más acciones"
@@ -1493,7 +1495,7 @@
                                             :id="`acciones-${uidMenu}-${index}`"
                                             popover
                                             class="w-64 p-1 rounded-xl border border-gray-200 bg-white text-gray-700 shadow-xl dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200">
-                                            <div v-for="grupo in gruposMenu(col.buttons, row)" :key="grupo.nombre">
+                                            <div v-for="grupo in gruposMenu(col.buttons ?? [], row)" :key="grupo.nombre">
                                                 <p
                                                     class="px-3 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wide text-gray-400">
                                                     {{ grupo.nombre }}
@@ -1582,7 +1584,7 @@
                                             </template>
                                             <template v-else-if="col.type === 'currency' || col.type === 'money'">
                                                 <span class="font-mono font-bold">
-                                                    {{ formatCurrency(row[col.field], row[col.moneda] || 'CLP') }}
+                                                    {{ formatCurrency(row[col.field], (col.moneda && row[col.moneda]) || 'CLP') }}
                                                 </span>
                                             </template>
                                             <template v-else-if="col.type === 'date'">
@@ -1752,7 +1754,7 @@
                             <i class="bi bi-chevron-left"></i>
                         </a>
                     </li>
-                    <li v-if="safeLimitPages.length > 1 && safeLimitPages[0] > 1">
+                    <li v-if="safeLimitPages.length > 1 && (safeLimitPages[0] ?? 1) > 1">
                         <a
                             class="flex items-center justify-center px-3 py-2 mx-0.5 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-800 cursor-pointer transition-colors"
                             @click="changePage(1)">
@@ -1760,7 +1762,7 @@
                         </a>
                     </li>
 
-                    <li v-if="safeLimitPages.length > 1 && safeLimitPages[0] > 1">
+                    <li v-if="safeLimitPages.length > 1 && (safeLimitPages[0] ?? 1) > 1">
                         <span class="px-2 text-gray-400">...</span>
                     </li>
 

@@ -150,7 +150,7 @@
         </template>
         <template #modalBody>
             <form id="formChangePass" class="space-y-4">
-                <input type="hidden" :value="csrf_token.value" name="csrf_token" />
+                <input type="hidden" :value="csrf_token" name="csrf_token" />
                 <input type="hidden" :value="tokenId" name="tokenid" />
                 <div class="relative">
                     <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white" for="new_password">
