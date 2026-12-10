@@ -6,7 +6,6 @@ namespace app\middleware;
 
 use app\models\Users;
 use VersaORM\VersaORMException;
-use versaWYS\kernel\GlobalMiddleware;
 use versaWYS\kernel\helpers\Functions;
 use versaWYS\kernel\Output;
 use versaWYS\kernel\Request;
@@ -15,11 +14,10 @@ use versaWYS\kernel\SecurityUtils;
 use versaWYS\kernel\Session;
 
 /**
- * Class AuthMiddleware.
- *
- * This class represents a middleware for authentication.
+ * Autenticación del panel, común a todos los proyectos: login, intentos, correo, reseteo y confirmación de clave.
+ * Lo propio de cada producto (checkSession extendido, permisos por rol…) vive en AuthProducto, que esta clase extiende.
  */
-class AuthMiddleware extends GlobalMiddleware
+class AuthMiddleware extends AuthProducto
 {
     /**
      * Validates the parameters for the login request.
@@ -34,7 +32,8 @@ class AuthMiddleware extends GlobalMiddleware
 
         $result = Functions::validateParams($params, [
             'email' => 'required|email',
-            'password' => 'required|min:8',
+            // La política de largo se exige al crear la clave, no al entrar: una clave antigua más corta no queda bloqueada
+            'password' => 'required|string',
         ]);
 
         if ($result !== []) {
@@ -65,18 +64,22 @@ class AuthMiddleware extends GlobalMiddleware
     /**
      * Validates the number of login attempts and returns an error message if the maximum number of attempts has been exceeded.
      *
-     * @return array|null an array with the error message and code if the maximum number of attempts has been exceeded, or null if the validation passes
+     * @return true|array true if the validation passes, or an array with the error message and code if the maximum number of attempts has been exceeded
      */
     public function validateAttemps(): true|array
     {
+        /**
+         * @var Session $session
+         * @var Request $request
+         */
         global $session, $request;
 
         $attemps = $session->setAttempts();
 
-        $attemps = $session->setAttemptsSession($attemps, $request->get('email'));
+        $attemps = $session->setAttemptsSession($attemps, $request->string('email'));
 
-        if (!$session->maximumAttempts($attemps, $request->get('email'))) {
-            $attemps = $session->getAttempts($request->get('email'));
+        if (!$session->maximumAttempts($attemps, $request->string('email'))) {
+            $attemps = $session->getAttempts($request->string('email'));
 
             $timestampFuturo = $attemps['time'];
             $tiempoActual = time();
@@ -128,10 +131,14 @@ class AuthMiddleware extends GlobalMiddleware
     /**
      * Validates the parameters for applying a password reset.
      *
-     * @return array|null returns an array with error details if the parameters are invalid, or null if the parameters are valid
+     * @return true|array true if the parameters are valid, or an array with error details if they are invalid
      */
     public function validateParamsApplyResetPassword(): true|array
     {
+        /**
+         * @var Request $request
+         * @var array<string, mixed> $config
+         */
         global $request, $config;
 
         $params = $request->getAllParams();
@@ -157,7 +164,7 @@ class AuthMiddleware extends GlobalMiddleware
             ];
         }
 
-        if (!$this->validatePolicyPassword($params['new_password'])) {
+        if (!$this->validatePolicyPassword($params['new_password'] ?? null)) {
             return [
                 'success' => 0,
                 'message' => 'La contraseña no cumple con las politicas de seguridad',
