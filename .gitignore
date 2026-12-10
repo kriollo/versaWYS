@@ -38,3 +38,8 @@ skills-lock.json
 # scripts/vendor.mjs (postinstall), también en el despliegue. No se versionan.
 /public/vendor/
 /public/vendor-dev/
+
+# Copias de la config con sufijo (config.json.bak-fecha): llevan los mismos secretos
+/versaWYS/kernel/config/*.bak*
+# Copias de respaldo de archivos (*.bak-fecha) que dejan los scripts de migración
+*.bak-*
