@@ -1,0 +1,18 @@
+{# Logo y nombre del producto en la barra superior (lo incluye nav.twig) #}
+<a href="{{ getPanelUrl('dashboard') }}" data-spa class="flex shrink-0 mx-1 sm:mx-2 md:mr-4 group" title="{{ config.build.name }}">
+                    <img
+                        src="{{ getAssets('dashboard', 'img', '/favicon.png') }}"
+                        class="h-12 mr-3 transition-transform group-hover:scale-105"
+                        alt="{{ config.build.name }}" />
+                    <span
+                        class="hidden md:flex self-center text-xl font-bold sm:text-2xl whitespace-nowrap dark:text-white tracking-tight">
+                        {% set _app_name_parts = config.build.name|split(' ') %}
+                        {% for _part in _app_name_parts %}
+                            {% if loop.last %}
+                                <span class="text-brand">{{ _part }}</span>
+                            {% else %}
+                                {{ _part }}
+                            {% endif %}
+                        {% endfor %}
+                    </span>
+                </a>

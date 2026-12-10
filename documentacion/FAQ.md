@@ -1,7 +1,7 @@
 # Preguntas Frecuentes (FAQ) - versaWYS-PHP
 
 ## ¿Qué versión de PHP necesito?
-**PHP 8.3 o superior**, con las extensiones `pdo` (y el driver de tu base), `mbstring`, `intl`, `openssl`, `fileinfo`, `curl`, `zip`, `xml` y `dom`. `versaCLI status` dice cuáles faltan y cómo instalarlas; el asistente de `/install` no avanza sin ellas.
+**PHP 8.4 o superior**, con las extensiones `pdo` (y el driver de tu base), `mbstring`, `intl`, `openssl`, `fileinfo`, `curl`, `zip`, `xml` y `dom`. `versaCLI status` dice cuáles faltan y cómo instalarlas; el asistente de `/install` no avanza sin ellas.
 
 ## ¿Cómo creo el archivo de configuración inicial?
 Ejecuta en la terminal:

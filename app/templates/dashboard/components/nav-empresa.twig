@@ -1,0 +1,5 @@
+{# Empresa del usuario en la barra superior (lo incluye nav.twig) #}
+<span class="text-sm font-medium text-gray-500 dark:text-gray-400">
+    {{ current_user.empresa }}
+    <input type="hidden" id="selectEmpresa" value="{{ current_user.token_empresa }}" />
+</span>

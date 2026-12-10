@@ -2,7 +2,7 @@
 
 ## Requisitos
 
-- **PHP 8.3 o superior** con las extensiones `pdo`, `json`, `mbstring`, `intl`, `openssl`, `fileinfo`, `curl`, `zip`, `xml`, `dom` y el driver de tu base de datos (`pdo_mysql` o `pdo_pgsql`). Más las que pidan las dependencias de producción: `versaCLI status` y el asistente de `/install` las calculan a partir de `composer.lock`.
+- **PHP 8.4 o superior** con las extensiones `pdo`, `json`, `mbstring`, `intl`, `openssl`, `fileinfo`, `curl`, `zip`, `xml`, `dom` y el driver de tu base de datos (`pdo_mysql` o `pdo_pgsql`). Más las que pidan las dependencias de producción: `versaCLI status` y el asistente de `/install` las calculan a partir de `composer.lock`.
 - **Composer**.
 - **MySQL 8 / MariaDB 10.5+** o **PostgreSQL 13+**.
 - **Apache 2.4+** (con `mod_rewrite`) o **NGINX**. Para desarrollo basta `php versaCLI serve`.
