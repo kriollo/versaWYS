@@ -16,10 +16,14 @@ interface PublicProvider {
     ws_url: string;
 }
 
+interface VueHostElement extends HTMLElement {
+    __vue_app__?: { unmount: () => void };
+}
+
 const debug = ref(Boolean($dom('#debug'))); // Default to false if the element is not found
 
 const loadModule = async (): Promise<void> => {
-    const $contenedor = $dom('#main-content') as HTMLElement;
+    const $contenedor = $dom('#main-content') as VueHostElement;
     const $csrfToken = $dom('#csrf_token') as HTMLInputElement;
     const $current_user = $dom('#current_user') as HTMLInputElement;
     const $empresaSelected = $dom('#selectEmpresa') as HTMLSelectElement;
@@ -27,7 +31,7 @@ const loadModule = async (): Promise<void> => {
     const $ws_url = $dom('#ws_url') as HTMLInputElement;
 
     // Inicializar el store reactivo con el valor del DOM y obtener la referencia compartida
-    initCsrfToken($csrfToken.value ?? '');
+    initCsrfToken($csrfToken?.value ?? '');
     const csrfTokenRef = getCsrfTokenRef();
 
     const url = new URL(import.meta.url);
@@ -75,6 +79,9 @@ const loadModule = async (): Promise<void> => {
             return;
         }
         if (moduleResponse) {
+            // Evita advertencia de Vue al remount en navegación SPA del mismo host.
+            $contenedor.__vue_app__?.unmount();
+
             // Montar el módulo en el contenedor
             // Fuera de setup(): render() también lo usa
             const componentKey = ref(Date.now());

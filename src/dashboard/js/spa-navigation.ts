@@ -756,6 +756,12 @@ class SPANavigation {
 
             // Script inline
             const content = script.textContent || script.innerHTML;
+            // El loader Vue se inyecta explícitamente en loadVueModule();
+            // Evitar ejecutar aquí el bootstrap inline para no duplicar la instancia.
+            if (this.isVueLoaderBootstrapScript(content)) {
+                script.remove();
+                return;
+            }
             const isModule = script.type === 'module' || this.isModuleScript(content);
 
             scriptContents.push({ content, isModule, src: script.src || undefined });
@@ -775,6 +781,10 @@ class SPANavigation {
                 this.executeInlineScriptSafe(content, isModule);
             });
         });
+    }
+
+    private isVueLoaderBootstrapScript(content: string): boolean {
+        return /vue-loader(?:-mobile)?\.js/i.test(content);
     }
 
     /**
@@ -916,8 +926,12 @@ class SPANavigation {
     private async loadScripts(
         scripts: { type: 'external' | 'inline'; src?: string; content?: string; priority?: number }[],
     ): Promise<void> {
-        const externalScripts = scripts.filter(script => script.type === 'external' && script.src);
-        const inlineScripts = scripts.filter(script => script.type === 'inline' && script.content);
+        const externalScripts = scripts.filter(
+            script => script.type === 'external' && script.src && !/vue-loader(?:-mobile)?\.js/i.test(script.src),
+        );
+        const inlineScripts = scripts.filter(
+            script => script.type === 'inline' && script.content && !this.isVueLoaderBootstrapScript(script.content),
+        );
 
         // Separar scripts por prioridad para evitar race conditions
         const highPriorityScripts = externalScripts.filter(script => (script.priority ?? 0) > 0);

@@ -76,6 +76,7 @@
             ref="txtInput"
             :type="type"
             :id="'txtInput_' + idProps + '_' + field"
+            :aria-label="String(field)"
             :placeholder="placeholder"
             v-model="newData"
             class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-l-lg border-s-gray-50 border-s-2 border border-gray-300 focus:ring-brand focus:border-brand dark:bg-gray-700 dark:border-s-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:border-brand"

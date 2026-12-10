@@ -1,6 +1,10 @@
 import { $dom, $domAll } from '@/dashboard/js/composables/dom';
 import { type ThemeValue, useSidebar, useTheme } from '@/dashboard/js/composables/storage';
+import { abrirArchivo } from '@/dashboard/js/comun/visor';
 import { UI_BREAKPOINTS } from '@/dashboard/js/constants';
+
+// La tabla abre los archivos de sus filas con este visor
+(globalThis as { versaAbrirArchivo?: typeof abrirArchivo }).versaAbrirArchivo = abrirArchivo;
 
 // Declarar tipos para Flowbite
 declare global {

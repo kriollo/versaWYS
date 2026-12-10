@@ -163,7 +163,7 @@
 </script>
 
 <template>
-    <div class="bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800 p-4 select-none">
+    <div class="bg-white dark:bg-[#0a0a0a] rounded-2xl border border-gray-100 dark:border-gray-800 p-4 select-none">
         <!-- Header: nav mes -->
         <div class="flex items-center justify-between mb-4">
             <button

@@ -82,3 +82,11 @@ document.addEventListener('change', event => {
     const field = (event.target as Element | null)?.closest<HTMLSelectElement | HTMLInputElement>('[data-auto-submit]');
     field?.form?.submit();
 });
+
+// Instalar como app (PWA): Chrome avisa una sola vez y temprano, a veces antes de que la página monte su componente.
+// Se guarda el aviso para que instalarApp.vue ofrezca el botón cuando aparezca
+window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    (window as Window & { avisoInstalar?: Event }).avisoInstalar = event;
+    window.dispatchEvent(new Event('versa:instalable'));
+});

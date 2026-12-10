@@ -33,13 +33,15 @@
         colspan: number;
     }
 
+    // Una columna es el título (la celda sale de la fila por posición) o { field, title } (por nombre)
+    type Columna = string | { field: string; title: string };
     interface Props {
         id?: string;
         tablaTitle?: string;
-        columns: string[];
+        columns: Columna[];
         dataInput: any[];
         fieldOrder?: string;
-        perPage: number;
+        perPage?: number;
         showPerPage?: boolean;
         showExportExcel?: boolean;
         showSearch?: boolean;
@@ -93,7 +95,7 @@
 
     interface Data {
         data: any[];
-        columns: string[];
+        columns: Columna[];
         colspan: string[];
         meta: {
             total: number;
@@ -109,7 +111,7 @@
 
     const data = reactive<Data>({
         data: [] as any[],
-        columns: [] as string[],
+        columns: [] as Columna[],
         colspan: [] as string[],
         meta: {
             total: 0,
@@ -354,7 +356,7 @@
                             :key="index + '_col'"
                             :class="[smallLine ? 'py-2 px-3' : 'py-4 px-6', 'font-bold tracking-wider']"
                             scope="col">
-                            {{ col }}
+                            {{ typeof col === 'string' ? col : col.title }}
                         </th>
                     </tr>
                 </thead>
@@ -374,7 +376,7 @@
                             :class="smallLine ? 'py-2 px-3' : 'py-4 px-6'">
                             <div v-if="col === 'acciones'" class="flex justify-end gap-2" v-html="row[key]"></div>
                             <div v-else>
-                                {{ row[key] }}
+                                {{ typeof col === 'string' ? row[key] : row[col.field] }}
                             </div>
                         </td>
                     </tr>

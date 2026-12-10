@@ -11,13 +11,14 @@
  * @property {boolean} [resizable=false] - (optional): Enables resizing functionality for the modal.
  * @property {number} [minWidth=300] - (optional): Minimum width in pixels when resizable.
  * @property {number} [minHeight=200] - (optional): Minimum height in pixels when resizable.
+ * @property {boolean} [compacto=false] - (optional): Pegado arriba, sin centrar ni margen superior (editores a pantalla completa).
  *
  * Emits:
  * @event {Object} accion - Emits an object with the action to be performed.
  */
 </docs>
 <script setup lang="ts">
-    import { computed, onMounted, onUnmounted, ref, toRefs, watch } from 'vue';
+    import { computed, nextTick, onMounted, onUnmounted, ref, toRefs, watch } from 'vue';
 
     import { GLOBAL_CONSTANTS } from '@/dashboard/js/constants';
 
@@ -32,6 +33,7 @@
         resizable?: boolean;
         minWidth?: number;
         minHeight?: number;
+        compacto?: boolean;
     }
 
     const props = withDefaults(defineProps<Props>(), {
@@ -44,6 +46,7 @@
         resizable: false,
         minWidth: 300,
         minHeight: 200,
+        compacto: false,
     });
 
     const emit = defineEmits(['accion']);
@@ -59,7 +62,7 @@
     const minWidthValue = computed(() => minWidth.value ?? 300);
     const minHeightValue = computed(() => minHeight.value ?? 200);
 
-    const modal = ref(undefined);
+    const modal = ref<HTMLElement | null>(null);
     const modalContent = ref<HTMLElement | null>(null);
     const modalHeader = ref<HTMLElement | null>(null);
     const resizeHandle = ref<HTMLElement | null>(null);
@@ -323,6 +326,34 @@
         }
     });
 
+    // Foco: entra al abrir, no sale con Tab y vuelve a donde estaba al cerrar
+    let focoPrevio: HTMLElement | null = null;
+    const ciclarFoco = (e: KeyboardEvent): void => {
+        const lista = [
+            ...(modal.value?.querySelectorAll<HTMLElement>(
+                'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]',
+            ) ?? []),
+        ].filter(el => el.offsetParent !== null);
+        const borde = e.shiftKey ? lista[0] : lista.at(-1);
+        if (lista.length === 0 || document.activeElement === borde || document.activeElement === modal.value) {
+            e.preventDefault();
+            (e.shiftKey ? lista.at(-1) : lista[0])?.focus();
+        }
+    };
+    watch(
+        showModal,
+        async abierto => {
+            if (abierto) {
+                focoPrevio = document.activeElement as HTMLElement | null;
+                await nextTick();
+                modal.value?.focus();
+            } else {
+                focoPrevio?.focus?.();
+            }
+        },
+        { immediate: true },
+    );
+
     onMounted(() => {
         if (drag.value) {
             initDrag();
@@ -341,9 +372,10 @@
     <Transition mode="in-out">
         <div
             v-if="showModal"
-            class="flex overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 justify-center items-start w-full md:inset-0 h-full max-h-full drop-shadow-versaWYS pt-16"
+            class="flex overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 justify-center items-start w-full md:inset-0 h-full max-h-full drop-shadow-versaWYS"
             :class="[
                 zIndexClass,
+                compacto ? 'pt-2' : 'pt-16',
                 {
                     'backdrop-blur-sm': blurBackground,
                 },
@@ -354,8 +386,12 @@
             :aria-labelledby="`${idModal}-titulo`"
             aria-modal="true"
             tabindex="-1"
-            @keydown.esc.stop="emit('accion', { accion: 'closeModal' })">
-            <div class="relative p-4 w-full max-h-full my-auto" :class="size" ref="modalContent">
+            @keydown.esc.stop="emit('accion', { accion: 'closeModal' })"
+            @keydown.tab="ciclarFoco">
+            <div
+                class="relative w-full max-h-full"
+                :class="[size, compacto ? 'px-2 pb-2' : 'p-4 my-auto']"
+                ref="modalContent">
                 <!-- Modal content -->
                 <div class="relative bg-white rounded-lg shadow-sm dark:bg-[#050505]">
                     <!-- Modal header -->

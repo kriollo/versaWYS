@@ -10,7 +10,7 @@
         icon: string;
         link: string;
     }
-    // title e iconSVG tienen valor por defecto: opcionales para quien usa el componente
+    // Title e iconSVG tienen valor por defecto: opcionales para quien usa el componente
     interface BreadCrumbType {
         title?: string;
         iconSVG?: string;
@@ -24,15 +24,15 @@
     const items = computed(() => props.items);
 </script>
 <template>
-    <div class="mx-4 my-4 lg:flex lg:justify-between max-sm:flex-col max-sm:flex-wrap">
+    <div class="mx-2 my-2 sm:mx-4 sm:my-4 lg:flex lg:justify-between max-sm:flex-col max-sm:flex-wrap">
         <div class="flex gap-2 items-center">
             <div v-html="sanitizeSvgContent(props.iconSVG)"></div>
-            <h1 class="text-2xl font-semibold text-gray-900 dark:text-white">
+            <h1 class="text-xl sm:text-2xl font-semibold text-gray-900 dark:text-white">
                 {{ props.title }}
             </h1>
         </div>
         <nav class="flex" aria-label="Breadcrumb">
-            <ol class="inline-flex items-center space-x-1 md:space-x-2 rtl:space-x-reverse">
+            <ol class="flex flex-wrap items-center space-x-1 md:space-x-2 rtl:space-x-reverse">
                 <li v-for="(item, index) in items" :key="index">
                     <div class="flex items-center" v-if="item.type === 'link'">
                         <div v-html="sanitizeSvgContent(item.icon)"></div>

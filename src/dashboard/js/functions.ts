@@ -146,14 +146,21 @@ export const versaFetch = async (params: VersaParamsFetch): Promise<VersaFetchRe
     }
 
     // Un caller puede pasar valores que son Ref (inject('csrf_token') es Ref<string> en el provider):
-    // se desenrollan, y un token CSRF que no sea texto nunca pisa el vigente del DOM (viajaba como
+    // Se desenrollan, y un token CSRF que no sea texto nunca pisa el vigente del DOM (viajaba como
     // "[object Object]" y el servidor respondía 403)
     const callerHeaders: Record<string, unknown> = {};
     for (const [clave, valor] of Object.entries(headers ?? {})) {
         callerHeaders[clave] = (valor as { value?: unknown } | null)?.value ?? valor;
     }
 
-    const finalHeaders: Record<string, unknown> = { ...defaultHeaders, ...callerHeaders };
+    const finalHeaders: Record<string, string> = { ...defaultHeaders };
+    for (const [clave, valor] of Object.entries(callerHeaders)) {
+        if (typeof valor === 'string') {
+            finalHeaders[clave] = valor;
+        } else if (valor !== null && valor !== undefined) {
+            finalHeaders[clave] = String(valor);
+        }
+    }
     if (typeof finalHeaders['X-CSRF-Token'] !== 'string' || finalHeaders['X-CSRF-Token'] === '') {
         if (defaultHeaders['X-CSRF-Token']) {
             finalHeaders['X-CSRF-Token'] = defaultHeaders['X-CSRF-Token'];
@@ -164,8 +171,7 @@ export const versaFetch = async (params: VersaParamsFetch): Promise<VersaFetchRe
 
     const init: RequestInit = {
         method,
-        // fetch convierte cada valor a texto; los valores ya vienen desenrollados de sus Ref
-        headers: finalHeaders as Record<string, string>,
+        headers: finalHeaders,
         credentials,
         body: null,
     };
@@ -463,6 +469,25 @@ export const versaAlert = async (Params: VersaAlertParams): Promise<void> => {
             callback();
         }
     }
+};
+
+/**
+ * Diálogo de confirmación (Sí/Cancelar) con SweetAlert2.
+ * Reemplaza a window.confirm: mismo contrato booleano, sin bloquear el hilo.
+ */
+export const versaConfirm = async (mensaje: string, titulo = '¿Confirmar?'): Promise<boolean> => {
+    const result = await Swal.fire({
+        title: titulo,
+        text: mensaje,
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'Sí, continuar',
+        cancelButtonText: 'Cancelar',
+        allowOutsideClick: false,
+        allowEscapeKey: true,
+    });
+
+    return result.isConfirmed;
 };
 
 export const log = console.log.bind(console);

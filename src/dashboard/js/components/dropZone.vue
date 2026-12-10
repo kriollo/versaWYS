@@ -2,8 +2,6 @@
     import { html } from 'code-tag';
     import { computed, type Ref, ref } from 'vue';
 
-    import loader from '@/dashboard/js/components/loader.vue';
-    import { $dom } from '@/dashboard/js/composables/dom';
     import { useFileZise, useValidFile } from '@/dashboard/js/composables/useValidFile';
     import Swal from '@/dashboard/js/comun/swal';
 
@@ -61,11 +59,7 @@
 
     const mensaje = ref('Arrastra y Suelta Archivos');
     const classActive = ref(false);
-    const loading = ref(false);
-
-    const btn_SelectFile = () => {
-        loading.value = true;
-    };
+    const fileInput = ref<HTMLInputElement | null>(null);
 
     const showError = async () => {
         const htmlInner = html`
@@ -111,7 +105,7 @@
         if (!useFileZise(file, maxSizeFile.value)) {
             return {
                 name: file.name,
-                error_msg: 'Archivo no debe ser mayor a 10MB',
+                error_msg: `El archivo no debe superar ${maxSizeFile.value} MB`,
                 isValid: false,
             };
         }
@@ -139,20 +133,18 @@
     const setFilesLocal = (filesInput: FileList | null) => {
         ArrayFilesErrors.value = [];
         if (!filesInput || filesInput.length === 0) {
-            loading.value = false;
             return;
         }
 
         if (filesInput.length > nfilesMultiple.value) {
             ArrayFilesErrors.value.push({
                 name: 'Multiples Archivos',
-                error_msg: `Solo se permiten ${nfilesMultiple.value} archivo a la vez`,
+                error_msg: `Se permiten hasta ${nfilesMultiple.value} archivo(s) a la vez`,
             });
         }
 
         if (ArrayFilesErrors.value.length > 0) {
             showError();
-            loading.value = false;
             return;
         }
 
@@ -169,12 +161,9 @@
                 ArrayFilesErrors.value.push(result);
             }
         }
-        const inputFile = $dom('#file');
-        if (inputFile && inputFile instanceof HTMLInputElement) {
-            inputFile.value = '';
+        if (fileInput.value) {
+            fileInput.value.value = '';
         }
-
-        loading.value = false;
 
         if (ArrayFilesErrors.value.length > 0) {
             showError();
@@ -198,7 +187,6 @@
         mensaje.value = 'Suelta para Subir';
     };
     const drop = (e: DragEvent) => {
-        loading.value = true;
         e.preventDefault();
         classActive.value = false;
         mensaje.value = 'Arrastra y Suelta Archivos';
@@ -215,9 +203,8 @@
 <template>
     <div class="w-full h-full flex items-center justify-center">
         <label
-            class="relative flex flex-col items-center justify-center w-full h-64 border-4 border-dashed rounded-xl transition-all duration-300 cursor-pointer bg-gray-50 dark:bg-gray-900 border-gray-300 dark:border-gray-700 hover:border-brand hover:bg-brand-50 dark:hover:bg-brand-900/30"
+            class="relative flex flex-col items-center justify-center w-full h-48 sm:h-64 border-4 focus-within:ring-4 focus-within:ring-brand/40 border-dashed rounded-xl transition-all duration-300 cursor-pointer bg-gray-50 dark:bg-gray-900 border-gray-300 dark:border-gray-700 hover:border-brand hover:bg-brand-50 dark:hover:bg-brand-900/30"
             :class="classActive ? 'border-brand bg-brand-100 dark:bg-brand-700/40' : ''"
-            @click="btn_SelectFile"
             @dragleave="dragleave"
             @dragover="drag"
             @drop="drop"
@@ -225,23 +212,22 @@
             title="Puedes dar click o arrastrar los archivos">
             <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none p-4">
                 <div class="mb-2">
-                    <i class="bi bi-cloud-upload text-6xl text-brand-400 dark:text-brand-300 animate-bounce" aria-hidden="true"></i>
+                    <i class="bi bi-cloud-upload text-6xl text-brand-400 dark:text-brand-300" aria-hidden="true"></i>
                 </div>
                 <h4 class="text-lg font-semibold text-gray-700 dark:text-white text-center mb-1">
                     {{ mensaje }}
-                    <loader v-if="loading" class="inline-block ml-2"></loader>
                 </h4>
                 <span class="font-medium text-xs text-gray-500 dark:text-gray-400 text-center">
                     {{ msgTiposArchivos }}
                 </span>
             </div>
             <input
-                id="file"
                 type="file"
                 :multiple="multiple"
                 @change="DesdeInputChange"
-                hidden
-                name="file"
+                class="sr-only"
+                :accept="fileTypeValid.map(t => `.${t}`).join(',')"
+                :aria-label="mensaje"
                 ref="fileInput" />
         </label>
     </div>

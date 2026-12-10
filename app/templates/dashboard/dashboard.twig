@@ -25,6 +25,7 @@
             {% include 'dashboard/components/footer.twig' %}
         </div>
     </div>
+    <script nonce="{{ csp_nonce() }}" type="module" src="{{ getAssets('dashboard', 'js', '/comun/montarBarra.js') }}?v={{ config.build.debug ? 'now'|date('U') : config.build.version }}"></script>
 {% endblock %}
 
 {% block appScript %}

@@ -15,10 +15,18 @@ export interface VersaFetchResponse {
     id?: number;
     urls?: any;
     redirect?: string;
+    turnos?: any;
+    urlZip?: string;
     acciones?: any;
+    marca?: any;
     disabled?: boolean;
     total?: number;
     page?: number;
+    credenciales?: {
+        email: string;
+        password: string;
+        nombre_empresa: string;
+    } | null;
 }
 
 export interface SwalResult {
@@ -38,6 +46,7 @@ export interface AccionData {
     primeraLinea?: boolean;
     from?: string;
     hoja?: string;
+    campanaId?: number;
 }
 
 // Alias recomendado usando Record para mapear acciones por clave
