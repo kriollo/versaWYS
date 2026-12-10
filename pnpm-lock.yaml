@@ -72,8 +72,8 @@ importers:
         specifier: 4.3.5
         version: 4.3.5
       versacompiler:
-        specifier: 3.1.2
-        version: 3.1.2
+        specifier: 3.1.3
+        version: 3.1.3
 
 packages:
 
@@ -1621,8 +1621,8 @@ packages:
     resolution: {integrity: sha512-BNGbWLfd0eUPabhkXUVm0j8uuvREyTh5ovRa/dyow/BqAbZJyC+5fU+IzQOzmAKzYqYRAISoRhdQr3eIZ/PXqg==}
     engines: {node: '>= 0.8'}
 
-  versacompiler@3.1.2:
-    resolution: {integrity: sha512-F2aeTj9v4wpw6d0YiAtw5/ETp0eZ1jgzlzpfkTeiB8SjxaG3aGtckpzxSLnPEMR1FMHxgO4BB6jq581Ikrtggg==}
+  versacompiler@3.1.3:
+    resolution: {integrity: sha512-LfSxSKMmNhuSJ6ou7yiPShfeHyWCYjYWrkk8dSvnxOK/pFdkP5gca+LnCjkNVzxTDDGHxiqer72KcUQJvGARPA==}
     engines: {node: '>=22.22'}
     hasBin: true
 
@@ -3104,7 +3104,7 @@ snapshots:
 
   vary@1.1.2: {}
 
-  versacompiler@3.1.2:
+  versacompiler@3.1.3:
     dependencies:
       '@volar/typescript': 2.4.33(typescript@6.0.3)
       '@vue/language-core': 3.4.1
