@@ -211,7 +211,8 @@
     const expandedRows = reactive<Record<string | number, boolean>>({});
     const tableContainer = ref<HTMLElement | null>(null);
     const maxVisibleColumns = ref(10);
-    const viewMode = ref<'auto' | 'compact' | 'normal'>('normal');
+    // auto: compacta sola en pantallas angostas (teléfono); el botón la fija en compacta o normal
+    const viewMode = ref<'auto' | 'compact' | 'normal'>('auto');
 
     let resizeObserver: ResizeObserver | null = null;
 
@@ -535,12 +536,8 @@
                     const calculatedCols = Math.floor((width - 150) / 200);
                     maxVisibleColumns.value = Math.max(calculatedCols, 1);
 
-                    // Si hay desbordamiento o el ancho es pequeño, activar modo responsive
-                    const isOverflowing = tableContainer.value?.scrollWidth
-                        ? tableContainer.value.scrollWidth > width
-                        : false;
-                    isSmallScreen.value =
-                        width < 1024 || isOverflowing || maxVisibleColumns.value < data.columns.length - 1;
+                    // Solo en contenedores angostos (teléfono): en escritorio la tabla queda completa con scroll
+                    isSmallScreen.value = width < 640;
                 }
             });
             resizeObserver.observe(tableContainer.value);

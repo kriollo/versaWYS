@@ -462,7 +462,11 @@ function initSidebarDropdowns(): void {
             boton.dataset.acordeon = '1';
             boton.setAttribute('aria-expanded', 'false');
             boton.addEventListener('click', () => {
+                // Escritorio: el clic (o Enter con el teclado) abre el flyout; el hover lo sigue manejando el mouse
                 if (!esMovil()) {
+                    cancelHideDropdown();
+                    showDropdown(dropdown, item);
+                    boton.setAttribute('aria-expanded', 'true');
                     return;
                 }
                 const abrir = dropdown.style.visibility !== 'visible';
@@ -476,6 +480,18 @@ function initSidebarDropdowns(): void {
                     _currentParentItem = item;
                     boton.setAttribute('aria-expanded', 'true');
                     boton.scrollIntoView({ block: 'nearest' });
+                }
+            });
+        }
+
+        // Con el teclado: si el foco sale del ítem y de su submenú, se cierra (escritorio)
+        if (item.dataset.focoFuera !== '1') {
+            item.dataset.focoFuera = '1';
+            item.addEventListener('focusout', event => {
+                const destino = (event as FocusEvent).relatedTarget as Node | null;
+                if (!esMovil() && (!destino || !item.contains(destino))) {
+                    hideDropdown(dropdown, item);
+                    item.querySelector('.sidebar-item-button')?.setAttribute('aria-expanded', 'false');
                 }
             });
         }
@@ -570,6 +586,16 @@ document.addEventListener('click', event => {
     if (sidebar && !sidebar.contains(target)) {
         hideAllDropdowns();
     }
+});
+
+// Escritorio: Escape cierra el submenú abierto y devuelve el foco a su botón
+document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || esMovil() || !currentOpenDropdown) {
+        return;
+    }
+    const boton = currentOpenDropdown.closest('.sidebar-item')?.querySelector<HTMLElement>('.sidebar-item-button');
+    hideAllDropdowns();
+    boton?.focus();
 });
 
 // Escape cierra el drawer móvil y devuelve el foco al botón que lo abrió
