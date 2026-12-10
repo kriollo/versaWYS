@@ -1,11 +1,11 @@
 <aside
     id="sidebar"
-    class="fixed top-0 left-0 z-20 w-56 h-full pt-16 font-normal duration-75 transition-width bg-white dark:bg-gray-950 border-r border-gray-100 dark:border-gray-800 hidden lg:flex lg:flex-col lg:shrink-0"
+    class="fixed top-0 left-0 z-20 w-56 h-full pt-16 font-normal duration-75 transition-width bg-white dark:bg-[#0a0a0a] border-r border-gray-100 dark:border-gray-800 hidden lg:flex lg:flex-col lg:shrink-0"
     aria-label="Menú principal">
     <div
-        class="relative flex flex-col flex-1 min-h-0 pt-0 bg-white border-gray-200 dark:bg-gray-950 dark:border-gray-700 ease-in-out duration-500">
+        class="relative flex flex-col flex-1 min-h-0 pt-0 bg-white border-gray-200 dark:bg-[#0a0a0a] dark:border-gray-700 ease-in-out duration-500">
         <div class="flex flex-col flex-1 min-h-0 pb-4">
-            <div class="flex-1 min-h-0 overflow-y-auto sidebar-scroll space-y-1 bg-white divide-y divide-gray-200 dark:bg-gray-950 dark:divide-gray-800 pt-5">
+            <div class="flex-1 min-h-0 overflow-y-auto sidebar-scroll space-y-1 bg-white divide-y divide-gray-200 dark:bg-[#0a0a0a] dark:divide-gray-800 pt-5">
                 <ul class="pb-2">
                     <li
                         id="liDropDownHome"
@@ -39,11 +39,11 @@
                                         clip-rule="evenodd" />
                                 </svg>
                             </div>
-                            <span class="ml-3 lg:block hidden" sidebar-toggle-item>Home</span>
+                            <span class="ml-3 text-left lg:block hidden" sidebar-toggle-item>Inicio</span>
                         </versa-link>
                         <span
                             class="hidden! text-dark dark:text-white left-full absolute bg-gray-200 dark:bg-gray-800 bg-gray rounded-lg space-y-2 p-2 tooltip-sidebar shadow-xl border border-gray-100 dark:border-gray-700 ml-2 z-50">
-                            Home
+                            Inicio
                         </span>
                     </li>
                 </ul>
@@ -86,14 +86,14 @@
                                             class="sidebar-section-toggle flex w-full items-center justify-between gap-2 rounded-lg p-2 text-left uppercase tracking-widest transition-colors hover:text-brand focus:outline-hidden focus:ring-2 focus:ring-brand/30"
                                             data-section-toggle="{{ sectionKey }}"
                                             aria-expanded="true">
-                                            <span>{{ sectionLabel }}</span>
+                                            <span>{{ include('dashboard/components/aside-etiqueta.twig', {seccion: sectionLabel}, ignore_missing = true)|trim ?: sectionLabel|replace({'_': ' '}) }}</span>
                                             <i
                                                 class="bi bi-caret-down-fill text-[0.625rem] transition-transform duration-200"
                                                 data-section-caret
                                                 aria-hidden="true"></i>
                                         </button>
                                     {% else %}
-                                        <span class="p-2">{{ sectionLabel }}</span>
+                                        <span class="p-2">{{ include('dashboard/components/aside-etiqueta.twig', {seccion: sectionLabel}, ignore_missing = true)|trim ?: sectionLabel|replace({'_': ' '}) }}</span>
                                     {% endif %}
                                 </li>
                                 {% set seccion = sectionLabel %}
@@ -141,7 +141,7 @@
                                                 {{ m.ico_menu|sanitizeSvg|raw }}
                                             </svg>
                                         </div>
-                                        <span class="ml-3 lg:block hidden" sidebar-toggle-item>
+                                        <span class="ml-3 text-left lg:block hidden" sidebar-toggle-item>
                                             {{ m.desc_menu|capitalize }}
                                         </span>
                                         <span
@@ -186,7 +186,7 @@
                                                     {{ m.ico_menu|sanitizeSvg|raw }}
                                                 </svg>
                                             </div>
-                                            <span class="ml-3 lg:block hidden" sidebar-toggle-item>
+                                            <span class="ml-3 text-left lg:block hidden" sidebar-toggle-item>
                                                 {{ m.desc_menu|capitalize }}
                                             </span>
                                             <span
@@ -208,7 +208,7 @@
                                     <!-- Preserving the absolute positioning logic from original file -->
                                     <ul
                                         id="dropdown-{{ uniqueId }}"
-                                        class="flex flex-col rounded-lg space-y-2 absolute left-full top-0 z-30 bg-white dark:bg-gray-950 border border-gray-200 dark:border-gray-700 shadow-2xl min-w-max hidden group-hover:flex"
+                                        class="flex flex-col rounded-lg space-y-2 absolute left-full top-0 z-30 bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-gray-700 shadow-2xl min-w-max hidden group-hover:flex"
                                         style="max-height: calc(100dvh - 1rem); overflow-y: auto; overscroll-behavior: contain;">
                                         {% for submenu in menu_user %}
                                             {% if submenu.desc_menu == m.desc_menu and submenu.desc_submenu != '' %}
@@ -246,9 +246,23 @@
                 <div class="pt-2">
                     {% if current_user.role == 'admin' or current_user.role == 'superadmin' %}
                         <ul>
+                            {# Lo que administra cada empresa (su admin) y el superadmin #}
+                            <li
+                                class="items-center rounded-lg group dark:text-gray-200 hidden lg:flex font-bold uppercase text-xs tracking-widest text-gray-500 pt-3"
+                                sidebar-toggle-item>
+                                <button
+                                    type="button"
+                                    class="sidebar-section-toggle flex w-full items-center justify-between gap-2 rounded-lg p-2 text-left uppercase tracking-widest transition-colors hover:text-brand focus:outline-hidden focus:ring-2 focus:ring-brand/30"
+                                    data-section-toggle="administracion-empresa"
+                                    aria-expanded="true">
+                                    <span>Administración de la empresa</span>
+                                    <i class="bi bi-caret-down-fill text-[0.625rem] transition-transform duration-200" data-section-caret aria-hidden="true"></i>
+                                </button>
+                            </li>
                             <!-- Usuarios -->
                             <li
                                 id="liDropDownUser"
+                                data-sidebar-section="administracion-empresa"
                                 class="group/liDropDownUser hover:ml-4 hover:bg-gray-100 text-gray-900 dark:text-gray-200 dark:hover:bg-[#1a1a1a] dark:hover:text-brand rounded-lg w-full ease-in-out duration-300 flex">
                                 <versa-link
                                     href="{{ getPanelUrl('usuarios') }}"
@@ -279,7 +293,7 @@
                                                 clip-rule="evenodd" />
                                         </svg>
                                     </div>
-                                    <span class="ml-3 lg:block hidden" sidebar-toggle-item>Usuarios</span>
+                                    <span class="ml-3 text-left lg:block hidden" sidebar-toggle-item>Usuarios</span>
                                 </versa-link>
                                 <span
                                     class="hidden! text-dark dark:text-white left-full absolute bg-gray-200 dark:bg-gray-800 rounded-lg space-y-2 p-2 tooltip-sidebar shadow-xl border border-gray-100 dark:border-gray-700 ml-2 z-50">
@@ -289,6 +303,7 @@
                             <!-- Perfiles -->
                             <li
                                 id="liDropDownPerfiles"
+                                data-sidebar-section="administracion-empresa"
                                 class="group/liDropDownPerfiles hover:ml-4 hover:bg-gray-100 text-gray-900 dark:text-gray-200 dark:hover:bg-[#1a1a1a] dark:hover:text-brand rounded-lg w-full ease-in-out duration-300 flex">
                                 <versa-link
                                     href="{{ getPanelUrl('perfiles') }}"
@@ -317,45 +332,33 @@
                                                 d="M10.83 5a3.001 3.001 0 0 0-5.66 0H4a1 1 0 1 0 0 2h1.17a3.001 3.001 0 0 0 5.66 0H20a1 1 0 1 0 0-2h-9.17ZM4 11h9.17a3.001 3.001 0 0 1 5.66 0H20a1 1 0 1 1 0 2h-1.17a3.001 3.001 0 0 1-5.66 0H4a1 1 0 1 1 0-2Zm1.17 6H4a1 1 0 1 0 0 2h1.17a3.001 3.001 0 0 0 5.66 0H20a1 1 0 1 0 0-2h-9.17a3.001 3.001 0 0 0-5.66 0Z" />
                                         </svg>
                                     </div>
-                                    <span class="ml-3 lg:block hidden" sidebar-toggle-item>Perfiles</span>
+                                    <span class="ml-3 text-left lg:block hidden" sidebar-toggle-item>Perfiles</span>
                                 </versa-link>
                                 <span
                                     class="hidden! text-dark dark:text-white left-full absolute bg-gray-200 dark:bg-gray-800 rounded-lg space-y-2 p-2 tooltip-sidebar shadow-xl border border-gray-100 dark:border-gray-700 ml-2 z-50">
                                     Perfiles
                                 </span>
                             </li>
-                            <!-- Correo de envío -->
-                            <li
-                                id="liDropDownCorreoEnvio"
-                                data-sidebar-section="administracion-empresa"
-                                class="group/liDropDownCorreoEnvio hover:ml-4 hover:bg-gray-100 text-gray-900 dark:text-gray-200 dark:hover:bg-[#1a1a1a] dark:hover:text-brand rounded-lg w-full ease-in-out duration-300 flex">
-                                <versa-link
-                                    href="{{ getPanelUrl('correo-envio') }}"
-                                    data-spa
-                                    class="flex p-2 w-full {{
-                                    url_actual == getPanelUrl('correo-envio')
-                                        ? 'bg-gray-100 dark:bg-[#1a1a1a] dark:text-brand font-bold'
-                                        : ''
-                                    }}">
-                                    <div
-                                        class="shrink-0 w-6 h-6 flex items-center justify-center transition duration-75 {{
-                                        url_actual == 'correo-envio'
-                                            ? 'text-black dark:text-brand'
-                                            : 'text-gray-500 dark:text-gray-400 group-hover:text-black dark:group-hover:text-brand'
-                                        }}">
-                                        <i class="bi bi-envelope-at-fill text-lg" aria-hidden="true"></i>
-                                    </div>
-                                    <span class="ml-3 lg:block hidden" sidebar-toggle-item>Correo de envío</span>
-                                </versa-link>
-                                <span
-                                    class="hidden! text-dark dark:text-white left-full absolute bg-gray-200 dark:bg-gray-800 rounded-lg space-y-2 p-2 tooltip-sidebar shadow-xl border border-gray-100 dark:border-gray-700 ml-2 z-50">
-                                    Correo de envío
-                                </span>
-                            </li>
+                            {# Lo que agrega cada producto a la administración de la empresa (p. ej. Correo de envío) #}
+                            {% include 'dashboard/components/aside-empresa.twig' ignore missing %}
                             {% if current_user.role == 'superadmin' %}
+                                {# Lo del proveedor del servicio (toda la plataforma): solo el superadmin #}
+                                <li
+                                class="items-center rounded-lg group dark:text-gray-200 hidden lg:flex font-bold uppercase text-xs tracking-widest text-gray-500 pt-3"
+                                sidebar-toggle-item>
+                                <button
+                                    type="button"
+                                    class="sidebar-section-toggle flex w-full items-center justify-between gap-2 rounded-lg p-2 text-left uppercase tracking-widest transition-colors hover:text-brand focus:outline-hidden focus:ring-2 focus:ring-brand/30"
+                                    data-section-toggle="proveedor"
+                                    aria-expanded="true">
+                                    <span>Proveedor del servicio</span>
+                                    <i class="bi bi-caret-down-fill text-[0.625rem] transition-transform duration-200" data-section-caret aria-hidden="true"></i>
+                                </button>
+                            </li>
                                 <!-- Empresas -->
                                 <li
                                     id="liDropDownEmpresas"
+                                data-sidebar-section="proveedor"
                                     class="group/liDropDownEmpresas hover:ml-4 hover:bg-gray-100 text-gray-900 dark:text-gray-200 dark:hover:bg-[#1a1a1a] dark:hover:text-brand rounded-lg w-full ease-in-out duration-300 flex">
                                     <versa-link
                                         href="{{ getPanelUrl('empresas') }}"
@@ -387,7 +390,7 @@
                                                     d="M7 6H5m2 3H5m2 3H5m2 3H5m2 3H5m11-1a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2M7 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm8 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z" />
                                             </svg>
                                         </div>
-                                        <span class="ml-3 lg:block hidden" sidebar-toggle-item>Empresas</span>
+                                        <span class="ml-3 text-left lg:block hidden" sidebar-toggle-item>Empresas</span>
                                     </versa-link>
                                     <span
                                         class="hidden! text-dark dark:text-white left-full absolute bg-gray-200 dark:bg-gray-800 rounded-lg space-y-2 p-2 tooltip-sidebar shadow-xl border border-gray-100 dark:border-gray-700 ml-2 z-50">
@@ -396,9 +399,77 @@
                                 </li>
 
 
+                                {# Lo propio de cada producto (cobros, soporte, plataforma…): parcial opcional del proyecto #}
+                                {% include 'dashboard/components/aside-proveedor.twig' ignore missing %}
+                                {# Lo del framework (logs, correos, módulos, configuración): solo el superadmin #}
+                                <li
+                                    class="items-center rounded-lg group dark:text-gray-200 hidden lg:flex font-bold uppercase text-xs tracking-widest text-gray-500 pt-3"
+                                    sidebar-toggle-item>
+                                    <button
+                                        type="button"
+                                        class="sidebar-section-toggle flex w-full items-center justify-between gap-2 rounded-lg p-2 text-left uppercase tracking-widest transition-colors hover:text-brand focus:outline-hidden focus:ring-2 focus:ring-brand/30"
+                                        data-section-toggle="framework"
+                                        aria-expanded="true">
+                                        <span>Framework</span>
+                                        <i class="bi bi-caret-down-fill text-[0.625rem] transition-transform duration-200" data-section-caret aria-hidden="true"></i>
+                                    </button>
+                                </li>
+                                <!-- Logs -->
+                                <li
+                                    id="liDropDownLogs"
+                                    data-sidebar-section="framework"
+                                    class="group/liDropDownLogs hover:ml-4 hover:bg-gray-100 text-gray-900 dark:text-gray-200 dark:hover:bg-[#1a1a1a] dark:hover:text-brand rounded-lg w-full ease-in-out duration-300 flex">
+                                    <versa-link
+                                        href="{{ getPanelUrl('framework/logs') }}"
+                                        data-spa
+                                        class="flex p-2 w-full {{
+                                        url_actual == 'framework/logs'
+                                            ? 'bg-gray-100 dark:bg-[#1a1a1a] dark:text-brand font-bold'
+                                            : ''
+                                        }}">
+                                        <div class="shrink-0 w-6 h-6 flex items-center justify-center text-gray-500 dark:text-gray-400 group-hover:text-black dark:group-hover:text-brand">
+                                            <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewbox="0 0 24 24">
+                                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 8h10M9 12h10M9 16h10M5 8h.01M5 12h.01M5 16h.01" />
+                                            </svg>
+                                        </div>
+                                        <span class="ml-3 text-left lg:block hidden" sidebar-toggle-item>Logs</span>
+                                    </versa-link>
+                                    <span
+                                        class="hidden! text-dark dark:text-white left-full absolute bg-gray-200 dark:bg-gray-800 rounded-lg space-y-2 p-2 tooltip-sidebar shadow-xl border border-gray-100 dark:border-gray-700 ml-2 z-50">
+                                        Logs
+                                    </span>
+                                </li>
+                                <!-- Redis -->
+                                <li
+                                    id="liDropDownRedis"
+                                    data-sidebar-section="framework"
+                                    class="group/liDropDownRedis hover:ml-4 hover:bg-gray-100 text-gray-900 dark:text-gray-200 dark:hover:bg-[#1a1a1a] dark:hover:text-brand rounded-lg w-full ease-in-out duration-300 flex">
+                                    <versa-link
+                                        href="{{ getPanelUrl('framework/redis') }}"
+                                        data-spa
+                                        class="flex p-2 w-full {{
+                                        url_actual == 'framework/redis'
+                                            ? 'bg-gray-100 dark:bg-[#1a1a1a] dark:text-brand font-bold'
+                                            : ''
+                                        }}">
+                                        <div class="shrink-0 w-6 h-6 flex items-center justify-center text-gray-500 dark:text-gray-400 group-hover:text-black dark:group-hover:text-brand">
+                                            <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24">
+                                                <ellipse cx="12" cy="5" rx="8" ry="3" stroke="currentColor" stroke-width="2" />
+                                                <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
+                                                <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3" />
+                                            </svg>
+                                        </div>
+                                        <span class="ml-3 text-left lg:block hidden" sidebar-toggle-item>Redis</span>
+                                    </versa-link>
+                                    <span
+                                        class="hidden! text-dark dark:text-white left-full absolute bg-gray-200 dark:bg-gray-800 rounded-lg space-y-2 p-2 tooltip-sidebar shadow-xl border border-gray-100 dark:border-gray-700 ml-2 z-50">
+                                        Redis
+                                    </span>
+                                </li>
                                 <!-- Módulos -->
                                 <li
                                     id="liDropDownModulos"
+                                data-sidebar-section="framework"
                                     class="group/liDropDownModulos hover:ml-4 hover:bg-gray-100 text-gray-900 dark:text-gray-200 dark:hover:bg-[#1a1a1a] dark:hover:text-brand rounded-lg w-full ease-in-out duration-300 flex">
                                     <versa-link
                                         href="{{ getPanelUrl('modulesRoutes') }}"
@@ -429,7 +500,7 @@
                                                     clip-rule="evenodd" />
                                             </svg>
                                         </div>
-                                        <span class="ml-3 lg:block hidden" sidebar-toggle-item>Módulos</span>
+                                        <span class="ml-3 text-left lg:block hidden" sidebar-toggle-item>Módulos</span>
                                     </versa-link>
                                     <span
                                         class="hidden! text-dark dark:text-white left-full absolute bg-gray-200 dark:bg-gray-800 rounded-lg space-y-2 p-2 tooltip-sidebar shadow-xl border border-gray-100 dark:border-gray-700 ml-2 z-50">
@@ -439,6 +510,7 @@
                                 <!-- Configuración -->
                                 <li
                                     id="liDropDownConfiguracion"
+                                data-sidebar-section="framework"
                                     class="group/liDropDownConfiguracion hover:ml-4 hover:bg-gray-100 text-gray-900 dark:text-gray-200 dark:hover:bg-[#1a1a1a] dark:hover:text-brand rounded-lg w-full ease-in-out duration-300 flex">
                                     <versa-link
                                         href="{{ getPanelUrl('configuracionRoutes') }}"
@@ -477,7 +549,7 @@
                                                     d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                                             </svg>
                                         </div>
-                                        <span class="ml-3 lg:block hidden" sidebar-toggle-item>Configuración</span>
+                                        <span class="ml-3 text-left lg:block hidden" sidebar-toggle-item>Configuración</span>
                                     </versa-link>
                                     <span
                                         class="hidden! text-dark dark:text-white left-full absolute bg-gray-200 dark:bg-gray-800 rounded-lg space-y-2 p-2 tooltip-sidebar shadow-xl border border-gray-100 dark:border-gray-700 ml-2 z-50">
@@ -489,6 +561,7 @@
                                     <!-- Documentación -->
                                     <li
                                         id="liDropDownDocumentacion"
+                                data-sidebar-section="framework"
                                         class="group/liDropDownDocumentacion hover:ml-4 hover:bg-gray-100 text-gray-900 dark:text-gray-200 dark:hover:bg-[#1a1a1a] dark:hover:text-brand rounded-lg w-full ease-in-out duration-300 flex">
                                         <versa-link href="/doc" data-spa class="flex p-2 w-full">
                                             <div
@@ -510,7 +583,7 @@
                                                         d="M12 6.03v13m0-13c-2.819-.831-4.715-1.076-8.029-1.023A.99.99 0 0 0 3 6v11c0 .563.466 1.014 1.03 1.007 3.122-.043 5.018.212 7.97 1.023m0-13c2.819-.831 4.715-1.076 8.029-1.023A.99.99 0 0 1 21 6v11c0 .563-.466 1.014-1.03 1.007-3.122-.043-5.018.212-7.97 1.023" />
                                                 </svg>
                                             </div>
-                                            <span class="ml-3 lg:block hidden" sidebar-toggle-item>Documentación</span>
+                                            <span class="ml-3 text-left lg:block hidden" sidebar-toggle-item>Documentación</span>
                                         </versa-link>
                                         <span
                                             class="hidden! text-dark dark:text-white left-full absolute bg-gray-200 dark:bg-gray-800 rounded-lg space-y-2 p-2 tooltip-sidebar shadow-xl border border-gray-100 dark:border-gray-700 ml-2 z-50">
