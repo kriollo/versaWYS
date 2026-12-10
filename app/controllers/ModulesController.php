@@ -8,6 +8,9 @@ use app\models as Models;
 use versaWYS\kernel\CacheUsers;
 use versaWYS\kernel\GlobalControllers;
 use versaWYS\kernel\helpers\Functions;
+use versaWYS\kernel\Request;
+use versaWYS\kernel\Session;
+use versaWYS\kernel\versaTwig;
 
 class ModulesController extends GlobalControllers
 {
@@ -15,6 +18,10 @@ class ModulesController extends GlobalControllers
 
     public function __construct()
     {
+        /**
+         * @var versaTwig $twig
+         * @var Session $session
+         */
         global $twig, $session;
         parent::__construct($twig, $session);
     }
@@ -33,11 +40,10 @@ class ModulesController extends GlobalControllers
 
     /**
      * Retrieves paginated modules.
-     *
-     * @return void
      */
     public function getModulesPaginated(): array
     {
+        /** @var Request $request */
         global $request;
 
         $params = $this->getParamsPaginate(
@@ -62,7 +68,7 @@ class ModulesController extends GlobalControllers
 
         $count = (int) $result['total'];
 
-        $total_pages = ceil($count / $params['per_page']);
+        $total_pages = (int) ceil($count / $params['per_page']);
         if ($total_pages === 1 || $total_pages === 0) {
             $total_pages = 1;
             if ($params['page'] >= 1) {
@@ -162,11 +168,10 @@ class ModulesController extends GlobalControllers
 
     /**
      * Saves a module.
-     *
-     * @return void
      */
     public function saveModule(): array
     {
+        /** @var Request $request */
         global $request;
 
         $params = $request->getAllParams();
@@ -194,11 +199,10 @@ class ModulesController extends GlobalControllers
      * Change the status of a module.
      *
      * This method is responsible for changing the status of a module based on the provided parameters.
-     *
-     * @return void
      */
     public function changeStatus(): array
     {
+        /** @var Request $request */
         global $request;
 
         $params = $request->getAllParams();
@@ -214,6 +218,7 @@ class ModulesController extends GlobalControllers
 
     public function movePosition(): array
     {
+        /** @var Request $request */
         global $request;
 
         $params = $request->getAllParams();
@@ -226,6 +231,7 @@ class ModulesController extends GlobalControllers
     // submodules
     public function getSubModules(): array
     {
+        /** @var Request $request */
         global $request;
 
         $params = $this->getParamsPaginate($request, ['nombre', 'descripcion'], true, 'posicion,asc', ['id_menu']);
@@ -244,7 +250,7 @@ class ModulesController extends GlobalControllers
 
         $count = (int) $result['total'];
 
-        $total_pages = ceil($count / $params['per_page']);
+        $total_pages = (int) ceil($count / $params['per_page']);
         if ($total_pages === 1 || $total_pages === 0) {
             $total_pages = 1;
             if ($params['page'] >= 1) {
@@ -329,6 +335,7 @@ class ModulesController extends GlobalControllers
 
     public function saveSubModule(): array
     {
+        /** @var Request $request */
         global $request;
 
         $params = $request->getAllParams();
@@ -345,6 +352,7 @@ class ModulesController extends GlobalControllers
 
     public function changeStatusSubModule(): array
     {
+        /** @var Request $request */
         global $request;
 
         $params = $request->getAllParams();
@@ -360,6 +368,7 @@ class ModulesController extends GlobalControllers
 
     public function movePositionSubModule(): array
     {
+        /** @var Request $request */
         global $request;
 
         $params = $request->getAllParams();

@@ -153,9 +153,9 @@ describe('consola SQL', function (): void {
         $filas = $super->postJson('/admin/configuracion/database/query', ['query' => "SELECT 'hola' AS saludo"])->assertOk();
         expect($filas->json('data.rows'))->toBe([['saludo' => 'hola']]);
 
+        // La consola solo lee: lo que escribe se rechaza (los cambios van por migraciones)
         $super->postJson('/admin/configuracion/database/query', ['query' => 'CREATE TABLE consola_prueba (id INTEGER)'])
-            ->assertOk()->assertJsonPath('data.type', 'ack');
-        $super->postJson('/admin/configuracion/database/query', ['query' => 'DROP TABLE consola_prueba'])->assertOk();
+            ->assertOk()->assertJsonPath('data.type', 'error');
 
         $error = $super->postJson('/admin/configuracion/database/query', ['query' => 'SELECT * FROM no_existe'])->assertOk();
         expect($error->json('data.type'))->toBe('error');
