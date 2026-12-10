@@ -25,11 +25,15 @@ use versaWYS\kernel\versaTwig;
  *         'images_embed' => [['path' => $ruta, 'id' => 'logo', 'mime' => 'image/png']],
  *         'adjuntos' => [$rutaArchivo],     // archivos temporales: se borran al enviarse bien
  *         'baja' => $urlBaja,               // opcional, con type=twig: List-Unsubscribe en un clic
+ *         'empresa_id' => $empresaId,       // opcional: correo de un módulo, sale con la cuenta de la empresa
  *     ]);
  *
  * Formato único: los fragmentos html/text se envuelven en mail/layout (cabecera con logo cid:logo,
  * pie estándar) y el job garantiza el logo embebido —trayéndolo si el caller no lo adjuntó— para que
  * ninguna plantilla llegue con la imagen rota. Los documentos HTML completos se envían tal cual.
+ *
+ * Con empresa_id y la empresa con su cuenta activa (pantalla «Correo de envío»), sale desde ella; si su
+ * servidor falla, MailService lo envía igual con la del framework.
  */
 final readonly class EnviarCorreo implements Job
 {
@@ -40,6 +44,23 @@ final readonly class EnviarCorreo implements Job
     /** @param array<array-key, mixed> $data */
     #[Override]
     public function handle(array $data): void
+    {
+        $mail = ($data['empresa_id'] ?? null) !== null ? MailService::deEmpresa((int) $data['empresa_id']) : $this->mail;
+        $sent = $this->enviar($mail, $data);
+
+        if (!$sent) {
+            // MailService ya registró el motivo; la excepción hace que la cola lo reintenga
+            throw new RuntimeException('No se pudo enviar el correo a ' . (string) (((array) ($data['to'] ?? []))['email'] ?? ''));
+        }
+
+        $adjuntos = array_values(array_filter((array) ($data['adjuntos'] ?? []), is_file(...)));
+        if ($adjuntos !== []) {
+            array_map(unlink(...), $adjuntos);
+        }
+    }
+
+    /** @param array<array-key, mixed> $data */
+    private function enviar(MailService $mail, array $data): bool
     {
         /** @var array<string, mixed> $config */
         global $config;
@@ -65,8 +86,8 @@ final readonly class EnviarCorreo implements Job
             $contexto = (array) ($data['data'] ?? []);
             $contexto['logo_cid'] = 'logo';
             $sent = $baja !== ''
-                ? $this->mail->enviarConBaja($to, $subject, (string) ($data['template'] ?? ''), $contexto, $baja)
-                : $this->mail->enviarTemplate(
+                ? $mail->enviarConBaja($to, $subject, (string) ($data['template'] ?? ''), $contexto, $baja)
+                : $mail->enviarTemplate(
                     $to,
                     $subject,
                     (string) ($data['template'] ?? ''),
@@ -76,11 +97,11 @@ final readonly class EnviarCorreo implements Job
                 );
         } elseif ($type === 'html' && $adjuntos !== [] && !$this->esDocumentoCompleto($body)) {
             // Con adjuntos temporales el cuerpo va tal cual (facturas): se borran solo si se envió bien
-            $sent = $this->mail->enviarConAdjuntos($to, $subject, $body, $adjuntos);
+            $sent = $mail->enviarConAdjuntos($to, $subject, $body, $adjuntos);
         } elseif ($type === 'html' && $this->esDocumentoCompleto($body)) {
             // Documento completo (pedidos, etc.): se respeta su formato y sus cids; solo se le agrega
             // la tabla fantasma MSO para que Outlook de escritorio centre y acote el ancho a 600px.
-            $sent = $this->mail->enviar(
+            $sent = $mail->enviar(
                 $to,
                 $subject,
                 $this->envolverParaOutlook($body),
@@ -97,7 +118,7 @@ final readonly class EnviarCorreo implements Job
             $contenido = $type === 'text'
                 ? '<p>' . nl2br(htmlspecialchars($body, ENT_QUOTES, 'UTF-8')) . '</p>'
                 : $body;
-            $sent = $this->mail->enviarTemplate(
+            $sent = $mail->enviarTemplate(
                 $to,
                 $subject,
                 'mail/layout',
@@ -111,14 +132,7 @@ final readonly class EnviarCorreo implements Job
             );
         }
 
-        if (!$sent) {
-            // MailService ya registró el motivo; la excepción hace que la cola lo reintenga
-            throw new RuntimeException('No se pudo enviar el correo a ' . (string) ($to['email'] ?? ''));
-        }
-
-        if ($adjuntos !== []) {
-            array_map(unlink(...), $adjuntos);
-        }
+        return $sent;
     }
 
     /**
@@ -131,9 +145,11 @@ final readonly class EnviarCorreo implements Job
     private function normalizarLogo(array $images): array
     {
         foreach ($images as $i => $img) {
-            if (str_contains(strtolower((string) ($img['id'] ?? '')), 'logo')) {
-                $images[$i]['id'] = 'logo';
+            if (!str_contains(strtolower((string) ($img['id'] ?? '')), 'logo')) {
+                continue;
             }
+
+            $images[$i]['id'] = 'logo';
         }
 
         return $images;

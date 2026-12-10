@@ -5,6 +5,10 @@ Los cambios del núcleo están en el CHANGELOG de `versawys/kernel`.
 
 ## [Unreleased]
 
+## [4.0.0] - 2026-12-09
+
+Versión mayor: `versawys/kernel` ^4.0 exige PHP 8.4 como mínimo.
+
 ### Cambiado
 - `versaorm/versaorm-php` 2.4.2 y `friendsoftwig/twigcs` 6.7: sin avisos de obsolescencia en PHP 8.5 y con instalación en 8.6.
 - Sin `curl_close()`, `finfo_close()`, `imagedestroy()` ni `setAccessible()`: no hacen nada desde PHP 8.0/8.1 y PHP 8.5 los declara obsoletos.
@@ -24,6 +28,17 @@ Los cambios del núcleo están en el CHANGELOG de `versawys/kernel`.
 - El perfil asignado a un usuario tiene que ser de su empresa.
 
 ### Añadido
+- **Correo de envío por empresa** (Administración de la empresa → Correo de envío, solo administradores): cada
+  empresa configura su cuenta SMTP (servidor, puerto, TLS/SSL, usuario, contraseña cifrada con `Crypt` y nombre del
+  remitente), con guías para Gmail y Microsoft 365 y un botón para enviarse una prueba. Los correos de los módulos
+  salen desde esa cuenta, así las respuestas le llegan a la empresa: `MailService::deEmpresa($idEmpresa)` para envíos
+  directos y `'empresa_id' => $idEmpresa` en el job `EnviarCorreo`. Si su servidor falla, el correo se envía igual con
+  la cuenta del framework (`config.json`), que sigue siendo la de los correos propios del sistema (cuenta, contraseña,
+  avisos). No usar con correos que llevan códigos o enlaces de acceso: quedarían en la carpeta de enviados de la
+  empresa. Requiere `php versaCLI migrate:up` (tabla `empresa_correo`).
+- `MailService::renderLayout()`: envuelve un fragmento HTML en `mail/layout` (cabecera, pie y variables extra como
+  `btnhref`, `btnname` y `nota`) para los envíos directos que no pasan por la cola.
+- `mail/layout`: sin `copyright`, el pie muestra © año y `nombre_empresa` o el nombre de la app.
 - **Menú lateral en teléfono y tablet**: en el teléfono el submenú se abre bajo su opción, como acordeón, con áreas táctiles de 44 px. En tablet horizontal (menos de 1280 px) el menú parte contraído si no hay una preferencia guardada. El botón del menú tiene nombre accesible y `aria-expanded` refleja si está abierto.
 - **Accesibilidad base para todas las pantallas**: contraste de texto 4.5:1 (WCAG 1.4.3) en ambos temas, foco visible en todo control (2.4.7), controles de las filas de al menos 24 px (2.5.8) y 36 px con el dedo, formularios que no se salen en el teléfono (con texto de 16 px, sin el zoom de iOS) y respeto a `prefers-reduced-motion`.
 

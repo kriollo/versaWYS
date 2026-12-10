@@ -46,26 +46,26 @@ afterAll(fn() => exec('rm -rf ' . escapeshellarg(consolaDir())));
 
 it('migraciones: up, status, rollback, down y refresh con seeders', function (): void {
     [$code, $out] = consola('migrate:up');
-    expect($code)->toBe(0, $out)->and(consolaTablas())->toContain('versa_users')->toContain('versa_jobs');
+    expect($code)->toBe(0, $out)->and(consolaTablas())->toContain('versa_users')->toContain('empresa_correo');
 
     [, $estado] = consola('migrate:status');
-    expect($estado)->toContain('ejecutada m20261015120000_versa_jobs')->not->toContain('• pendiente');
+    expect($estado)->toContain('ejecutada m20261209160000_empresa_correo')->not->toContain('• pendiente');
 
     // rollback revierte solo la última
     expect(consola('migrate:rollback')[0])->toBe(0);
-    expect(consolaTablas())->not->toContain('versa_jobs')->toContain('versa_users');
-    expect(consola('migrate:status')[1])->toContain('pendiente m20261015120000_versa_jobs');
+    expect(consolaTablas())->not->toContain('empresa_correo')->toContain('versa_users');
+    expect(consola('migrate:status')[1])->toContain('pendiente m20261209160000_empresa_correo');
 
     expect(consola('migrate:up')[0])->toBe(0);
-    expect(consola('migrate:down:m20261015120000_versa_jobs')[0])->toBe(0);
-    expect(consolaTablas())->not->toContain('versa_jobs');
+    expect(consola('migrate:down:m20261209160000_empresa_correo')[0])->toBe(0);
+    expect(consolaTablas())->not->toContain('empresa_correo');
 
     // Lo destructivo no corre sin confirmar (-n responde «no»)…
     [$code, $out] = consola('migrate:refresh:seeder');
     expect($code)->toBe(1)->and($out)->toContain('--force');
     // …y con --force deja todo migrado y sembrado
     [$code, $out] = consola('migrate:refresh:seeder --force');
-    expect($code)->toBe(0, $out)->and(consolaTablas())->toContain('versa_jobs');
+    expect($code)->toBe(0, $out)->and(consolaTablas())->toContain('empresa_correo');
     $pdo = new PDO('sqlite:' . consolaDir() . '/test.sqlite');
     expect((int) $pdo->query('SELECT COUNT(*) FROM empresas')->fetchColumn())->toBeGreaterThan(0);
 });

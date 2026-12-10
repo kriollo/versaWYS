@@ -2,7 +2,8 @@
   Diseño común de los correos (app\services\Correos). Compatible con Gmail (web y app) y Outlook (escritorio con motor
   Word, web y app): todo en tablas, estilos en línea (inline_css), ancho fijo para Outlook con una tabla fantasma, botón
   VML para Outlook escritorio y el logo como imagen embebida (cid:logo, la adjunta MailService).
-  Variables: title, content (HTML), btnhref, btnname, nota (HTML, bajo el botón), copyright (HTML), url_logo, preheader.
+  Variables: title, content (HTML), btnhref, btnname, nota (HTML, bajo el botón), copyright (HTML; sin él, © año y
+  nombre_empresa o el nombre de la app), url_logo, preheader.
   Colores: los de la marca del panel (src/dashboard/css/dashboard.css, --color-brand-*): cabecera brand-900 con la
   franja brand, botón y enlaces brand-700 (texto blanco con contraste 6,2:1) y fondo brand-50.
 #}
@@ -77,7 +78,7 @@
                         </tr>
                     {% endif %}
                     <tr>
-                        <td align="center" class="pie relleno" bgcolor="#fafafa" style="background-color:#fafafa;border-top:1px solid #e4e4e7;padding:20px 40px;">{{ copyright|default('')|raw }}</td>
+                        <td align="center" class="pie relleno" bgcolor="#fafafa" style="background-color:#fafafa;border-top:1px solid #e4e4e7;padding:20px 40px;">{% if copyright|default('') %}{{ copyright|raw }}{% else %}&copy; {{ 'now'|date('Y') }} {{ nombre_empresa|default(config.build.name|default('')) }}{% endif %}</td>
                     </tr>
                 </table>
                 <!--[if mso]></td></tr></table><![endif]-->

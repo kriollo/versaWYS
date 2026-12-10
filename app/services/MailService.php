@@ -9,6 +9,7 @@ use Symfony\Component\Mailer\Mailer;
 use Symfony\Component\Mime\Address;
 use Symfony\Component\Mime\Email;
 use Throwable;
+use app\models\EmpresaCorreo;
 use versaWYS\kernel\ContentType;
 use versaWYS\kernel\Loggin;
 use versaWYS\kernel\MailSender;
@@ -36,9 +37,101 @@ class MailService
 {
     private readonly MailSender $sender;
 
-    public function __construct()
+    /** @param array<string, mixed>|null $cuenta SMTP propia con la forma de $config['mail']; null = la del framework */
+    public function __construct(
+        private readonly ?array $cuenta = null,
+    ) {
+        $this->sender = $this->conCuenta(static fn(): MailSender => new MailSender());
+    }
+
+    /**
+     * Para los correos de los módulos de una empresa: salen con su cuenta (pantalla «Correo de envío») si la tiene
+     * activa; si no, con la del framework. Nunca para correos con códigos o enlaces de acceso: quedarían en la
+     * carpeta de enviados de la empresa.
+     */
+    public static function deEmpresa(int $empresaId): self
     {
-        $this->sender = new MailSender();
+        return new self($empresaId > 0 ? EmpresaCorreo::smtp($empresaId) : null);
+    }
+
+    /** Correo de prueba con la cuenta propia, sin caer a la del framework: true si su servidor lo aceptó. */
+    public function probar(array $to): bool
+    {
+        if ($this->cuenta === null) {
+            return false;
+        }
+        $html = self::renderLayout(
+            '<p>Si te llegó este correo, la cuenta de envío está bien configurada: los correos de tus módulos '
+            . 'saldrán desde <strong>'
+            . htmlspecialchars((string) $this->cuenta['username'], ENT_QUOTES, 'UTF-8')
+            . '</strong> y las respuestas llegarán a esa casilla.</p>',
+            'Prueba de tu correo de envío',
+        );
+        try {
+            return $this->conCuenta(fn(): bool => $this->sender->send(
+                $to,
+                'Prueba de tu correo de envío',
+                $html,
+                ContentType::HTML,
+                [],
+                self::logo(),
+            ));
+        } catch (Throwable) {
+            return false;
+        }
+    }
+
+    private ?MailSender $respaldo = null;
+
+    /**
+     * Envía con la cuenta propia y, si su servidor falla, con la del framework: el aviso le llega igual al
+     * destinatario (aunque sus respuestas no vayan a la casilla de la empresa).
+     *
+     * @param Closure(MailSender): bool $envio
+     */
+    private function intentar(Closure $envio): bool
+    {
+        try {
+            if ($this->conCuenta(fn(): bool => $envio($this->sender))) {
+                return true;
+            }
+        } catch (Throwable $throwable) {
+            if ($this->cuenta === null) {
+                throw $throwable;
+            }
+        }
+        if ($this->cuenta === null) {
+            return false;
+        }
+        Loggin::warning('Falló la cuenta de correo de la empresa; se envía con la del framework', 'MailService', [
+            'cuenta' => (string) ($this->cuenta['username'] ?? ''),
+        ]);
+
+        return $envio($this->respaldo ??= new MailSender());
+    }
+
+    /**
+     * MailSender (kernel) lee $config['mail'] al conectar y al armar el remitente: con una cuenta propia se
+     * reemplaza solo mientras dura la llamada.
+     *
+     * @template T
+     * @param callable(): T $fn
+     * @return T
+     */
+    private function conCuenta(callable $fn): mixed
+    {
+        if ($this->cuenta === null) {
+            return $fn();
+        }
+        /** @var array<string, mixed> $config */
+        global $config;
+        $antes = $config['mail'] ?? [];
+        $config['mail'] = $this->cuenta;
+        try {
+            return $fn();
+        } finally {
+            $config['mail'] = $antes;
+        }
     }
 
     /**
@@ -60,7 +153,7 @@ class MailService
         array $adjuntos = [],
     ): bool {
         try {
-            return $this->sender->send(
+            return $this->intentar(static fn(MailSender $sender): bool => $sender->send(
                 $to,
                 $asunto,
                 $cuerpo,
@@ -68,7 +161,7 @@ class MailService
                 [],
                 self::conLogo($cuerpo, $imagenesEmbed),
                 $adjuntos,
-            );
+            ));
         } catch (Throwable $throwable) {
             Loggin::error('Error enviando correo: ' . $throwable->getMessage(), 'MailService', [
                 'to' => $to['email'] ?? '',
@@ -88,7 +181,15 @@ class MailService
     public function enviarConAdjuntos(array $to, string $asunto, string $html, array $adjuntos): bool
     {
         try {
-            return $this->sender->send($to, $asunto, $html, ContentType::HTML, [], self::conLogo($html, []), $adjuntos);
+            return $this->intentar(static fn(MailSender $sender): bool => $sender->send(
+                $to,
+                $asunto,
+                $html,
+                ContentType::HTML,
+                [],
+                self::conLogo($html, []),
+                $adjuntos,
+            ));
         } catch (Throwable $throwable) {
             Loggin::error('Error enviando correo con adjuntos: ' . $throwable->getMessage(), 'MailService', [
                 'to' => $to['email'] ?? '',
@@ -101,7 +202,7 @@ class MailService
 
     /**
      * El logo de la cabecera de mail/layout (src="cid:logo") como imagen embebida; [] si no está en disco.
-     * Prefiere el logo-horizontal del correo (correo-logo.png) y cae al favicon del panel.
+     * correo-logo.png es el logo oficial para la cabecera oscura del correo; cae al favicon del panel.
      *
      * @return list<array{path: string, id: string, mime: string}>
      */
@@ -116,6 +217,38 @@ class MailService
         }
 
         return [];
+    }
+
+    /**
+     * Envuelve un fragmento HTML en el layout común de correo (cabecera con logo, pie estándar).
+     * Para envíos directos por enviar() que no pasan por el job EnviarCorreo; el logo se embebe aparte.
+     * $extra: otras variables del layout (btnhref, btnname, nota).
+     */
+    public static function renderLayout(
+        string $contenido,
+        string $titulo,
+        string $copyright = '',
+        string $urlLogo = '',
+        array $extra = [],
+    ): string {
+        /** @var array<string, mixed> $config */
+        global $config;
+
+        /** @var versaTwig|null $twig */
+        global $twig;
+        $twig ??= new versaTwig($config);
+
+        /** @var array{build?: array{name?: string}} $config */
+        $marca = (string) ($config['build']['name'] ?? '');
+
+        return (string) $twig->renderDirect('mail/layout', [
+            'title' => $titulo,
+            'content' => $contenido,
+            'copyright' => $copyright !== ''
+                ? $copyright
+                : '&copy; ' . date('Y') . ' ' . htmlspecialchars($marca, ENT_QUOTES, 'UTF-8'),
+            'url_logo' => $urlLogo,
+        ] + $extra);
     }
 
     /**
@@ -169,7 +302,7 @@ class MailService
         array $adjuntos = [],
     ): bool {
         try {
-            return $this->sender->send(
+            return $this->intentar(static fn(MailSender $sender): bool => $sender->send(
                 $to,
                 $asunto,
                 $template,
@@ -177,7 +310,7 @@ class MailService
                 $contexto,
                 self::conLogo('cid:logo', $imagenesEmbed),
                 $adjuntos,
-            );
+            ));
         } catch (Throwable $throwable) {
             Loggin::error('Error enviando correo con plantilla: ' . $throwable->getMessage(), 'MailService', [
                 'to' => $to['email'] ?? '',
@@ -204,7 +337,10 @@ class MailService
         try {
             $correo = self::conBaja(
                 (new Email())
-                    ->from(new Address((string) $config['mail']['username'], (string) $config['mail']['name_from']))
+                    ->from(new Address(
+                        (string) ($this->cuenta ?? $config['mail'])['username'],
+                        (string) ($this->cuenta ?? $config['mail'])['name_from'],
+                    ))
                     ->to(new Address((string) $to['email'], (string) ($to['name'] ?? '')))
                     ->subject($asunto)
                     ->html($twig->render($template, $contexto)),
