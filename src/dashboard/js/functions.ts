@@ -1,4 +1,4 @@
-import Swal from 'sweetalert2';
+import Swal from '@/dashboard/js/comun/swal';
 
 import { $dom } from '@/dashboard/js/composables/dom';
 import {
@@ -84,14 +84,6 @@ export const convertDataTypes = <T = unknown>(data: unknown, conversions: FieldC
     return result as T;
 };
 
-const loadSwallCss = () => {
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = 'P@/vendor/sweetalert2/sweetalert2.dark.min.css';
-    document.head.append(link);
-};
-loadSwallCss();
-
 const errorMap = new Map<number, string>([
     // [400, 'El Servidor no pudo procesar la solicitud'],
     // [401, 'No está autorizado para acceder a este recurso'],
@@ -173,7 +165,8 @@ export const versaFetch = async (params: VersaParamsFetch): Promise<VersaFetchRe
 
     const init: RequestInit = {
         method,
-        headers: finalHeaders,
+        // fetch convierte cada valor a texto; los valores ya vienen desenrollados de sus Ref
+        headers: finalHeaders as Record<string, string>,
         credentials,
         body: null,
     };

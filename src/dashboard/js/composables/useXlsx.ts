@@ -1,6 +1,11 @@
-import { read, utils, writeFile } from 'P@/vendor/xlsx/xlsx.full.min.esm.js';
+import * as cptable from 'xlsx/dist/cpexcel.full';
+import { read, set_cptable, utils, writeFile } from 'xlsx';
 
 import { GLOBAL_CONSTANTS } from '@/dashboard/js/constants';
+
+// SheetJS desde pnpm (CDN oficial: en npm «xlsx» quedó en 0.18.5). Las codificaciones de los .xls antiguos no
+// vienen en xlsx.mjs: se cargan aparte, como las traía el build «full» que se usaba antes.
+set_cptable(cptable);
 
 /**
  * @preserve
@@ -30,7 +35,11 @@ export const readXlsx = async (file: File, hoja: number = GLOBAL_CONSTANTS.ZERO)
 
     const workbook = await read(w, { type: 'array' });
 
-    const sheet = workbook.Sheets[workbook.SheetNames[hoja]];
+    const nombre = workbook.SheetNames[hoja];
+    const sheet = nombre === undefined ? undefined : workbook.Sheets[nombre];
+    if (sheet === undefined) {
+        return [];
+    }
 
     return utils.sheet_to_json(sheet, { header: 1 });
 };

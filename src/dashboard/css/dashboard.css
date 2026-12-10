@@ -1,5 +1,5 @@
 /*
-  Orden de las capas. 'flowbite' es la de menor prioridad: public/vendor/flowbite/flowbite.min.css pone ahí su
+  Orden de las capas. 'flowbite' es la de menor prioridad: public/css/flowbite.min.css pone ahí su
   base y componentes (en las páginas que lo cargan) y todo lo de este archivo la sobrescribe.
 */
 @layer properties, flowbite, theme, base, components, utilities;

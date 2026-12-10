@@ -1,6 +1,6 @@
 <script setup lang="ts">
     import type { Perfil } from 'perfilTypes';
-    import Swal from 'sweetalert2';
+    import Swal from '@/dashboard/js/comun/swal';
     import { inject, type Ref, ref, watch } from 'vue';
 
     import check from '@/dashboard/js/components/check.vue';

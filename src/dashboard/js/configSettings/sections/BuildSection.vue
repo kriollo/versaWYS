@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    import Swal from 'sweetalert2';
+    import Swal from '@/dashboard/js/comun/swal';
     import { type Ref, watch } from 'vue';
 
     import switchToggle from '@/dashboard/js/components/switchToggle.vue';

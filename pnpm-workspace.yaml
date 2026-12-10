@@ -5,3 +5,9 @@ allowBuilds:
 # pnpm 11 rechaza versiones con menos de 24 h publicadas; versacompiler es nuestro y se publica junto con sus cambios
 minimumReleaseAgeExclude:
   - versacompiler
+overrides:
+  # GHSA-9wmg-23wv-h297: html-minifier-next vía minify-literals (versacompiler); GHSA-37g9-w4hg-h9qr: ws vía browser-sync
+  html-minifier-next: ^9.1.2
+  ws: ^8.23.0
+  # GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff: css-what vía versacompiler > minify-literals > svgo
+  css-what: ^8.1.0

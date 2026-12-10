@@ -1,5 +1,6 @@
 <script setup lang="ts">
-    import Swal, { type SweetAlertOptions } from 'sweetalert2';
+    import type { SweetAlertOptions } from 'sweetalert2';
+    import Swal from '@/dashboard/js/comun/swal';
     // Importar tipos
     import { inject, ref, watch } from 'vue';
 

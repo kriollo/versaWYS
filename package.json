@@ -6,6 +6,7 @@
     "author": "Jorge Jara H.(jjara@wys.cl)",
     "license": "MIT",
     "scripts": {
+        "postinstall": "node scripts/vendor.mjs",
         "watch": "versacompiler -w --tailwind --verbose",
         "vlint": "versacompiler --linter -t",
         "vtlint": "versacompiler --all -t",
@@ -20,8 +21,11 @@
         "format:check": "prettier --check \"src/**/*.{js,ts,vue,css,json}\""
     },
     "dependencies": {
+        "bootstrap-icons": "^1.13.2",
+        "flowbite": "2.2.1",
         "sweetalert2": "^11.26.26",
-        "vue": "^3.5.47"
+        "vue": "^3.5.47",
+        "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
     },
     "devDependencies": {
         "@prettier/plugin-php": "^0.26.0",
@@ -38,6 +42,6 @@
         "oxlint": "1.97.0",
         "prettier": "3.10.2",
         "tailwindcss": "4.3.5",
-        "versacompiler": "3.0.5"
+        "versacompiler": "3.0.7"
     }
 }

@@ -1,6 +1,6 @@
 <script setup lang="ts">
     import { html } from 'code-tag';
-    import Swal from 'sweetalert2';
+    import Swal from '@/dashboard/js/comun/swal';
     import { inject, onWatcherCleanup, ref, type Ref, watchEffect } from 'vue';
 
     import modal from '@/dashboard/js/components/modal.vue';

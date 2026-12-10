@@ -1,7 +1,7 @@
 <script setup lang="ts">
     import { html } from 'code-tag';
     import type { Perfil } from 'perfilTypes';
-    import Swal from 'sweetalert2';
+    import Swal from '@/dashboard/js/comun/swal';
     import { inject, onMounted, provide, ref } from 'vue';
 
     import breadcrumb from '@/dashboard/js/components/breadcrumb.vue';

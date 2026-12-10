@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    import Swal from 'sweetalert2';
+    import Swal from '@/dashboard/js/comun/swal';
     import type { VersaFetchResponse } from 'versaTypes';
     import { computed, inject, nextTick, onMounted, ref, type Ref, watch } from 'vue';
 

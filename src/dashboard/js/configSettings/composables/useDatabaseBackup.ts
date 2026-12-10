@@ -1,4 +1,4 @@
-import Swal from 'sweetalert2';
+import Swal from '@/dashboard/js/comun/swal';
 import { inject, ref, type Ref } from 'vue';
 
 import { API_RESPONSE_CODES } from '@/dashboard/js/constants';

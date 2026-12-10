@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    import Swal from 'sweetalert2';
+    import Swal from '@/dashboard/js/comun/swal';
     import { ref } from 'vue';
 
     import { type QueryResult, useDatabaseBackup } from '@/dashboard/js/configSettings/composables/useDatabaseBackup';

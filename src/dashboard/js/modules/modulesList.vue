@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    import Swal from 'sweetalert2';
+    import Swal from '@/dashboard/js/comun/swal';
     import { inject, ref, type Ref } from 'vue';
 
     import customTable from '@/dashboard/js/components/customTable.vue';
