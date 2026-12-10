@@ -225,7 +225,7 @@
             title="Puedes dar click o arrastrar los archivos">
             <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none p-4">
                 <div class="mb-2">
-                    <i class="bi bi-cloud-upload text-6xl text-brand-400 dark:text-brand-300 animate-bounce"></i>
+                    <i class="bi bi-cloud-upload text-6xl text-brand-400 dark:text-brand-300 animate-bounce" aria-hidden="true"></i>
                 </div>
                 <h4 class="text-lg font-semibold text-gray-700 dark:text-white text-center mb-1">
                     {{ mensaje }}

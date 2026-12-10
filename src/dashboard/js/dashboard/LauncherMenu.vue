@@ -147,9 +147,12 @@
         <button
             @click="openLauncher"
             type="button"
-            class="raycast-trigger group flex items-center gap-3 w-full max-w-xl mx-auto px-4 py-3 bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl border border-gray-200 dark:border-gray-700 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 ease-out hover:border-brand-400 dark:hover:border-brand hover:bg-white dark:hover:bg-gray-800">
+            aria-label="Buscar opciones de menú"
+            aria-keyshortcuts="Control+K Meta+K"
+            class="raycast-trigger group flex items-center gap-3 w-auto lg:w-full max-w-xl mx-auto p-2.5 lg:px-4 lg:py-3 bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl border border-gray-200 dark:border-gray-700 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 ease-out hover:border-brand-400 dark:hover:border-brand hover:bg-white dark:hover:bg-gray-800">
             <svg
                 class="w-5 h-5 text-gray-400 dark:text-gray-500 group-hover:text-brand transition-colors"
+                aria-hidden="true"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24">
@@ -159,9 +162,10 @@
                     stroke-width="2"
                     d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
             </svg>
-            <span class="flex-1 text-left text-gray-500 dark:text-gray-400 text-sm">Buscar opciones de menú...</span>
+            <span class="hidden lg:inline flex-1 text-left text-gray-500 dark:text-gray-400 text-sm" aria-hidden="true">Buscar opciones de menú...</span>
             <kbd
-                class="hidden sm:inline-flex items-center gap-1 px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 text-xs font-medium rounded-lg border border-gray-200 dark:border-gray-600"
+                aria-hidden="true"
+                class="hidden lg:inline-flex items-center gap-1 px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 text-xs font-medium rounded-lg border border-gray-200 dark:border-gray-600"
                 title="Control (o Comando en Mac) + K">
                 <span class="text-xs">⌘/Ctrl</span>
                 + K

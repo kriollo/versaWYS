@@ -151,7 +151,7 @@
                                 <span>{{ index }}</span>
                                 <ul class="ml-2">
                                     <li v-for="(submenu, i) in menu.submenu" :key="i" class="flex gap-2">
-                                        <i class="bi bi-circle"></i>
+                                        <i class="bi bi-circle" aria-hidden="true"></i>
                                         <div class="flex justify-between gap-2 w-full">
                                             <label
                                                 class="block text-sm font-medium text-gray-900 dark:text-white"

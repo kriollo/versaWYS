@@ -332,7 +332,7 @@
         @accion="closeModal">
         <template #modalTitle>
             <div class="flex items-center gap-2">
-                <i class="bi bi-images text-brand"></i>
+                <i class="bi bi-images text-brand" aria-hidden="true"></i>
                 <h3 class="text-lg font-bold text-gray-900 dark:text-white">Biblioteca de Archivos</h3>
             </div>
         </template>
@@ -352,7 +352,7 @@
                                 ? 'bg-white dark:bg-gray-700 text-brand shadow-xs ring-1 ring-black/5 dark:ring-white/10'
                                 : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'
                         ">
-                        <i :class="['bi', type.icon]"></i>
+                        <i :class="['bi', type.icon]" aria-hidden="true"></i>
                         {{ type.label }}
                     </button>
                 </div>
@@ -370,8 +370,8 @@
                                 :key="index"
                                 class="flex items-center gap-2 px-3 py-1 bg-brand/10 text-brand border border-brand/20 rounded-full text-[0.625rem]">
                                 <span class="max-w-[120px] truncate">{{ file.name }}</span>
-                                <button @click="removeSelectedFile(index)" class="hover:text-red-500 transition-colors">
-                                    <i class="bi bi-x-lg"></i>
+                                <button aria-label="Quitar archivo" @click="removeSelectedFile(index)" class="hover:text-red-500 transition-colors">
+                                    <i class="bi bi-x-lg" aria-hidden="true"></i>
                                 </button>
                             </div>
                         </div>
@@ -386,7 +386,7 @@
                             <label
                                 for="modal-upload-input"
                                 class="flex items-center gap-2 px-4 py-2.5 text-sm bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl cursor-pointer hover:border-brand transition-colors truncate">
-                                <i class="bi bi-cloud-arrow-up text-brand"></i>
+                                <i class="bi bi-cloud-arrow-up text-brand" aria-hidden="true"></i>
                                 <span class="text-gray-600 dark:text-gray-300">
                                     {{
                                         selectedFiles.length > 0
@@ -412,11 +412,11 @@
                         <button
                             class="flex items-center gap-1 hover:text-brand transition-colors font-medium"
                             @click="navigateToBreadcrumb(-1)">
-                            <i class="bi bi-house-fill text-xs"></i>
+                            <i class="bi bi-house-fill text-xs" aria-hidden="true"></i>
                             Inicio
                         </button>
                         <template v-for="(crumb, idx) in folderPath" :key="crumb.id">
-                            <i class="bi bi-chevron-right text-[0.625rem] text-gray-300 dark:text-gray-600"></i>
+                            <i class="bi bi-chevron-right text-[0.625rem] text-gray-300 dark:text-gray-600" aria-hidden="true"></i>
                             <button
                                 class="hover:text-brand transition-colors"
                                 :class="
@@ -441,23 +441,25 @@
                             @keyup.esc="showNewFolderInput = false"
                             autofocus />
                         <button
+                            aria-label="Crear carpeta"
                             @click="createFolder"
                             :disabled="creatingFolder || !newFolderName.trim()"
                             class="text-xs px-2 py-1 rounded-lg bg-brand text-white disabled:opacity-50">
                             <span v-if="creatingFolder" class="spinner-border spinner-border-sm w-3 h-3"></span>
-                            <i v-else class="bi bi-check"></i>
+                            <i v-else class="bi bi-check" aria-hidden="true"></i>
                         </button>
                         <button
+                            aria-label="Cancelar"
                             @click="showNewFolderInput = false"
                             class="text-xs px-2 py-1 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300">
-                            <i class="bi bi-x"></i>
+                            <i class="bi bi-x" aria-hidden="true"></i>
                         </button>
                     </div>
                     <button
                         v-else
                         @click="showNewFolderInput = true"
                         class="flex items-center gap-1 text-xs px-2 py-1.5 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors whitespace-nowrap">
-                        <i class="bi bi-folder-plus"></i>
+                        <i class="bi bi-folder-plus" aria-hidden="true"></i>
                         Nueva carpeta
                     </button>
                 </div>
@@ -472,7 +474,7 @@
                     <div
                         v-else-if="folders.length === 0 && assets.length === 0"
                         class="flex flex-col items-center justify-center py-12 bg-gray-50/50 dark:bg-gray-800/30 rounded-2xl border border-dashed border-gray-200 dark:border-gray-700">
-                        <i class="bi bi-folder2-open text-3xl text-gray-300 mb-2"></i>
+                        <i class="bi bi-folder2-open text-3xl text-gray-300 mb-2" aria-hidden="true"></i>
                         <p class="text-sm text-gray-500">No hay archivos disponibles</p>
                     </div>
 
@@ -486,7 +488,7 @@
                             class="group relative bg-yellow-50 dark:bg-yellow-900/10 rounded-xl border border-yellow-100 dark:border-yellow-800/30 shadow-xs hover:shadow-md transition-all overflow-hidden cursor-pointer"
                             @click="navigateToFolder(folder)">
                             <div class="aspect-square flex flex-col items-center justify-center gap-2 p-3">
-                                <i class="bi bi-folder-fill text-3xl text-yellow-400"></i>
+                                <i class="bi bi-folder-fill text-3xl text-yellow-400" aria-hidden="true"></i>
                             </div>
                             <div class="p-2 border-t border-yellow-100/50 dark:border-yellow-800/20">
                                 <p
@@ -528,11 +530,12 @@
                             </div>
 
                             <button
+                                aria-label="Eliminar"
                                 @click.stop="deleteAsset(asset.id)"
                                 class="absolute top-1 right-1 w-6 h-6 flex items-center justify-center rounded-lg bg-red-500/80 text-white opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-500"
                                 :disabled="deletingId === asset.id">
                                 <i v-if="deletingId === asset.id" class="spinner-border spinner-border-sm w-3 h-3"></i>
-                                <i v-else class="bi bi-trash text-xs"></i>
+                                <i v-else class="bi bi-trash text-xs" aria-hidden="true"></i>
                             </button>
                         </div>
                     </div>

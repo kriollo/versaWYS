@@ -75,7 +75,7 @@
     <div class="max-w-3xl mx-auto p-4 space-y-4">
         <div>
             <h2 class="text-lg font-bold text-gray-900 dark:text-white">
-                <i class="bi bi-envelope-at-fill text-brand mr-1.5"></i>
+                <i class="bi bi-envelope-at-fill text-brand mr-1.5" aria-hidden="true"></i>
                 Correo de envío
             </h2>
             <p class="text-sm text-gray-500 dark:text-gray-400">
@@ -107,7 +107,7 @@
             <div class="space-y-2 text-sm">
                 <details class="rounded-lg border border-gray-200 dark:border-gray-700 p-3">
                     <summary class="cursor-pointer font-medium text-gray-900 dark:text-white">
-                        <i class="bi bi-google mr-1"></i>
+                        <i class="bi bi-google mr-1" aria-hidden="true"></i>
                         Cómo usar Gmail o Google Workspace
                     </summary>
                     <ol class="mt-2 ml-5 list-decimal space-y-1 text-gray-600 dark:text-gray-300">
@@ -140,7 +140,7 @@
                 </details>
                 <details class="rounded-lg border border-gray-200 dark:border-gray-700 p-3">
                     <summary class="cursor-pointer font-medium text-gray-900 dark:text-white">
-                        <i class="bi bi-microsoft mr-1"></i>
+                        <i class="bi bi-microsoft mr-1" aria-hidden="true"></i>
                         Cómo usar Outlook o Microsoft 365
                     </summary>
                     <ol class="mt-2 ml-5 list-decimal space-y-1 text-gray-600 dark:text-gray-300">

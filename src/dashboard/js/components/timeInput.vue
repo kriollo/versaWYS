@@ -96,7 +96,7 @@
         <div
             class="flex items-center gap-1 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2 focus-within:ring-2 focus-within:ring-brand focus-within:border-brand transition-all"
             :class="{ 'opacity-50 pointer-events-none': disabled }">
-            <i class="bi bi-clock text-brand text-sm"></i>
+            <i class="bi bi-clock text-brand text-sm" aria-hidden="true"></i>
             <select
                 :value="currentHour"
                 @change="onHourChange(($event.target as HTMLSelectElement).value)"

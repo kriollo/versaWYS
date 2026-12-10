@@ -167,19 +167,21 @@
         <!-- Header: nav mes -->
         <div class="flex items-center justify-between mb-4">
             <button
+                aria-label="Mes anterior"
                 type="button"
                 @click="prevMonth"
                 class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-500 dark:text-gray-400">
-                <i class="bi bi-chevron-left text-sm"></i>
+                <i class="bi bi-chevron-left text-sm" aria-hidden="true"></i>
             </button>
             <span class="text-sm font-bold text-gray-900 dark:text-white">
                 {{ MONTH_NAMES[viewMonth] }} {{ viewYear }}
             </span>
             <button
+                aria-label="Mes siguiente"
                 type="button"
                 @click="nextMonth"
                 class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-500 dark:text-gray-400">
-                <i class="bi bi-chevron-right text-sm"></i>
+                <i class="bi bi-chevron-right text-sm" aria-hidden="true"></i>
             </button>
         </div>
 

@@ -699,6 +699,34 @@ html {
     padding-top: env(safe-area-inset-top, 0px);
 }
 
+/* Menú de usuario (popover nativo): bajo el avatar, alineado a su borde derecho y volteado si no cabe */
+.menu-usuario {
+    margin: 0;
+}
+
+@supports (position-area: block-end) {
+    .menu-usuario {
+        inset: auto;
+        margin-block-start: 0.5rem;
+        position-area: block-end span-inline-start;
+        position-try-fallbacks: flip-block, flip-inline;
+    }
+}
+
+/* Sin anchor positioning: fijo bajo la barra, a la derecha (no centrado lejos del avatar) */
+@supports not (position-area: block-end) {
+    .menu-usuario {
+        position: fixed;
+        inset: calc(4.5rem + env(safe-area-inset-top, 0px)) 0.75rem auto auto;
+    }
+}
+
+/* Foco visible y consistente en la barra, el menú lateral y el menú de usuario (solo teclado) */
+:is(.site-nav, #sidebar, .menu-usuario) :is(a, button, select, versa-link, [tabindex]):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
 /* Evitar huérfanos tipográficos */
 h1,
 h2,

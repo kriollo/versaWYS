@@ -965,7 +965,7 @@
                             ? 'Pasar a vista compacta (columnas adaptables)'
                             : 'Pasar a vista normal (todas las columnas)'
                     ">
-                    <i :class="shouldUseResponsiveMode ? 'bi bi-grid-fill' : 'bi bi-grid-3x3-gap'"></i>
+                    <i :class="shouldUseResponsiveMode ? 'bi bi-grid-fill' : 'bi bi-grid-3x3-gap'" aria-hidden="true"></i>
                     <span class="hidden sm:inline">
                         {{ shouldUseResponsiveMode ? 'Vista Normal' : 'Vista Compacta' }}
                     </span>
@@ -995,7 +995,7 @@
                         @click="clearFiler"
                         title="Limpiar búsqueda (Esc)"
                         aria-label="Limpiar búsqueda">
-                        <i class="bi bi-x-lg text-sm"></i>
+                        <i class="bi bi-x-lg text-sm" aria-hidden="true"></i>
                     </button>
                     <button
                         type="button"
@@ -1012,7 +1012,7 @@
                         <span
                             v-if="loadingData"
                             class="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin"></span>
-                        <i v-else class="bi bi-search text-sm"></i>
+                        <i v-else class="bi bi-search text-sm" aria-hidden="true"></i>
                     </button>
                 </div>
             </div>
@@ -1075,7 +1075,7 @@
                         <th
                             v-if="shouldUseResponsiveMode && getHiddenColumns.length > 0"
                             class="w-12 text-center py-4 px-2 select-none">
-                            <i class="bi bi-plus-square text-brand/60"></i>
+                            <i class="bi bi-plus-square text-brand/60" aria-hidden="true"></i>
                         </th>
 
                         <!--TODO: descartar columnas atributo visible: false-->
@@ -1102,13 +1102,13 @@
                                         :class="{
                                             'text-brand opacity-100':
                                                 data.meta.order[0] === col.field && data.meta.order[1] === 'asc',
-                                        }"></i>
+                                        }" aria-hidden="true"></i>
                                     <i
                                         class="bi bi-caret-down-fill text-[0.5rem] leading-none"
                                         :class="{
                                             'text-brand opacity-100':
                                                 data.meta.order[0] === col.field && data.meta.order[1] === 'desc',
-                                        }"></i>
+                                        }" aria-hidden="true"></i>
                                 </div>
                             </div>
                         </th>
@@ -1124,7 +1124,7 @@
                             "
                             class="py-12">
                             <div class="flex flex-col items-center justify-center text-gray-400 dark:text-gray-600">
-                                <i class="bi bi-inbox text-4xl mb-2 opacity-50"></i>
+                                <i class="bi bi-inbox text-4xl mb-2 opacity-50" aria-hidden="true"></i>
                                 <span class="text-base font-medium" v-html="msg"></span>
                             </div>
                         </td>
@@ -1155,7 +1155,7 @@
                                             : `bg-brand ${textoMarca} hover:scale-110 active:scale-95`
                                     "
                                     :title="expandedRows[row.id ?? index] ? 'Contraer fila' : 'Ver más detalles'">
-                                    <i :class="expandedRows[row.id ?? index] ? 'bi bi-dash' : 'bi bi-plus'"></i>
+                                    <i :class="expandedRows[row.id ?? index] ? 'bi bi-dash' : 'bi bi-plus'" aria-hidden="true"></i>
                                 </button>
                             </td>
 
@@ -1192,7 +1192,7 @@
                                                 row[col.field] == 1
                                                     ? 'bi-check-circle-fill'
                                                     : 'bi-dash-circle'
-                                            "></i>
+                                            " aria-hidden="true"></i>
                                         {{
                                             row[col.field] == '1' ||
                                             row[col.field] == 'activo' ||
@@ -1209,7 +1209,7 @@
                                     <span
                                         class="inline-flex items-center justify-center px-3 py-1 text-xs font-bold leading-none rounded-full"
                                         :class="estadoBadge(col.type, row[col.field]).clase">
-                                        <i class="bi mr-1" :class="estadoBadge(col.type, row[col.field]).icono"></i>
+                                        <i class="bi mr-1" :class="estadoBadge(col.type, row[col.field]).icono" aria-hidden="true"></i>
                                         {{ estadoBadge(col.type, row[col.field]).texto }}
                                     </span>
                                 </div>
@@ -1261,7 +1261,7 @@
                                 <div v-else-if="col.type === 'file'" class="flex items-center gap-3">
                                     <div
                                         class="w-10 h-10 rounded-xl bg-gray-50 dark:bg-white/5 flex items-center justify-center border border-black/5 dark:border-white/5">
-                                        <i :class="['bi text-xl', getFileTypeIcon(row[col.field])]"></i>
+                                        <i :class="['bi text-xl', getFileTypeIcon(row[col.field])]" aria-hidden="true"></i>
                                     </div>
                                     <div class="flex flex-col">
                                         <a
@@ -1386,10 +1386,11 @@
                                 <div v-else-if="col.type === 'copy'" class="flex items-center gap-2 group/copy">
                                     <span class="font-mono text-xs truncate max-w-[120px]">{{ row[col.field] }}</span>
                                     <button
+                                        aria-label="Copiar"
                                         @click="copyText(row[col.field])"
                                         class="p-1.5 rounded-lg bg-gray-50 dark:bg-white/5 opacity-0 group-hover/copy:opacity-100 transition-all hover:bg-brand"
                                         :class="hoverMarca">
-                                        <i class="bi bi-clipboard text-xs"></i>
+                                        <i class="bi bi-clipboard text-xs" aria-hidden="true"></i>
                                     </button>
                                 </div>
                                 <!--color-->
@@ -1407,7 +1408,7 @@
                                         v-for="i in 5"
                                         :key="i"
                                         class="bi"
-                                        :class="i <= Number(row[col.field]) ? 'bi-star-fill' : 'bi-star'"></i>
+                                        :class="i <= Number(row[col.field]) ? 'bi-star-fill' : 'bi-star'" aria-hidden="true"></i>
                                 </div>
                                 <!--qr-->
                                 <div v-else-if="col.type === 'qr'" class="flex justify-start">
@@ -1465,7 +1466,7 @@
                                         <div
                                             v-if="action.loader && row[action.loader]"
                                             class="w-8 h-8 flex items-center justify-center">
-                                            <i class="bi bi-arrow-repeat animate-spin text-brand"></i>
+                                            <i class="bi bi-arrow-repeat animate-spin text-brand" aria-hidden="true"></i>
                                         </div>
                                         <button
                                             v-else
@@ -1489,7 +1490,7 @@
                                             title="Más acciones"
                                             class="w-8 h-8 flex items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:hover:bg-gray-800 dark:hover:text-white"
                                             @click="abrirMenu($event, `acciones-${uidMenu}-${index}`)">
-                                            <i class="bi bi-three-dots-vertical text-xl"></i>
+                                            <i class="bi bi-three-dots-vertical text-xl" aria-hidden="true"></i>
                                         </button>
                                         <div
                                             :id="`acciones-${uidMenu}-${index}`"
@@ -1602,7 +1603,7 @@
                                             </template>
                                             <template v-else-if="col.type === 'file'">
                                                 <div class="flex items-center gap-2">
-                                                    <i :class="['bi', getFileTypeIcon(row[col.field])]"></i>
+                                                    <i :class="['bi', getFileTypeIcon(row[col.field])]" aria-hidden="true"></i>
                                                     <a
                                                         :href="row[col.field]"
                                                         target="_blank"
@@ -1671,8 +1672,8 @@
                                             <template v-else-if="col.type === 'copy'">
                                                 <div class="flex items-center gap-2">
                                                     <span class="font-mono text-sm">{{ row[col.field] }}</span>
-                                                    <button @click="copyText(row[col.field])" class="text-brand">
-                                                        <i class="bi bi-clipboard"></i>
+                                                    <button aria-label="Copiar" @click="copyText(row[col.field])" class="text-brand">
+                                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
                                                     </button>
                                                 </div>
                                             </template>
@@ -1692,7 +1693,7 @@
                                                         class="bi"
                                                         :class="
                                                             i <= Number(row[col.field]) ? 'bi-star-fill' : 'bi-star'
-                                                        "></i>
+                                                        " aria-hidden="true"></i>
                                                 </div>
                                             </template>
                                             <template v-else-if="col.type === 'qr'">
@@ -1758,7 +1759,7 @@
                                     : 'cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800'
                             "
                             @click="changePage('anterior')">
-                            <i class="bi bi-chevron-left"></i>
+                            <i class="bi bi-chevron-left" aria-hidden="true"></i>
                         </a>
                     </li>
                     <li v-if="safeLimitPages.length > 1 && (safeLimitPages[0] ?? 1) > 1">
@@ -1812,7 +1813,7 @@
                                     : 'cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800'
                             "
                             @click="changePage('siguiente')">
-                            <i class="bi bi-chevron-right"></i>
+                            <i class="bi bi-chevron-right" aria-hidden="true"></i>
                         </a>
                     </li>
                 </template>

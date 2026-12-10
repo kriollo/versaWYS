@@ -159,10 +159,11 @@
 
                 <div class="float-left">
                     <button
+                        aria-label="Cerrar"
                         type="button"
                         class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center dark:hover:bg-gray-600 dark:hover:text-white"
                         @click="accion({ accion: 'closeModal' })">
-                        <svg class="w-3 h-3" fill="none" viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg">
+                        <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg">
                             <path
                                 d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"
                                 stroke="currentColor"
@@ -234,13 +235,13 @@
                                 :src="logoPreviewUrl || logoActualUrl"
                                 alt="Logo empresa"
                                 class="w-full h-full object-contain" />
-                            <i v-else class="bi bi-image text-2xl text-gray-400"></i>
+                            <i v-else class="bi bi-image text-2xl text-gray-400" aria-hidden="true"></i>
                         </div>
                         <div class="flex-1">
                             <label
                                 for="logo_empresa_input"
                                 class="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-bold text-gray-700 dark:text-gray-200 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg cursor-pointer transition-colors">
-                                <i class="bi bi-upload"></i>
+                                <i class="bi bi-upload" aria-hidden="true"></i>
                                 Seleccionar imagen
                             </label>
                             <input
@@ -255,11 +256,11 @@
 
                     <!-- Estados: subiendo / éxito -->
                     <p v-if="subiendoLogo" class="text-xs text-brand flex items-center gap-1">
-                        <i class="bi bi-hourglass-split animate-spin"></i>
+                        <i class="bi bi-hourglass-split animate-spin" aria-hidden="true"></i>
                         Subiendo logo...
                     </p>
                     <p v-if="logoMsgExito" class="text-xs text-green-600 flex items-center gap-1">
-                        <i class="bi bi-check-circle-fill"></i>
+                        <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
                         Logo guardado correctamente
                     </p>
                 </div>

@@ -1057,7 +1057,7 @@
                                 ? 'bg-white dark:bg-gray-700 text-brand shadow-xs ring-1 ring-black/5 dark:ring-white/10'
                                 : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'
                         ">
-                        <i :class="['bi', type.icon]"></i>
+                        <i :class="['bi', type.icon]" aria-hidden="true"></i>
                         {{ type.label }}
                     </button>
                 </div>
@@ -1074,8 +1074,8 @@
                                 :key="index"
                                 class="flex items-center gap-2 px-3 py-1 bg-brand/10 text-brand border border-brand/20 rounded-full text-xs">
                                 <span class="max-w-[150px] truncate">{{ file.name }}</span>
-                                <button @click="removeSelectedFile(index)" class="hover:text-red-500 transition-colors">
-                                    <i class="bi bi-x-lg"></i>
+                                <button aria-label="Quitar archivo" @click="removeSelectedFile(index)" class="hover:text-red-500 transition-colors">
+                                    <i class="bi bi-x-lg" aria-hidden="true"></i>
                                 </button>
                             </div>
                         </div>
@@ -1090,7 +1090,7 @@
                             <label
                                 for="upload-input"
                                 class="flex items-center gap-2 px-4 py-2.5 text-sm bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-2xl cursor-pointer hover:border-brand transition-colors truncate">
-                                <i class="bi bi-cloud-arrow-up text-brand"></i>
+                                <i class="bi bi-cloud-arrow-up text-brand" aria-hidden="true"></i>
                                 <span class="text-gray-600 dark:text-gray-300">
                                     {{
                                         selectedFiles.length > 0
@@ -1118,7 +1118,7 @@
             <div class="flex items-center justify-between gap-2 px-2">
                 <div class="flex items-center gap-3">
                     <h2 class="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
-                        <i class="bi bi-grid-3x3-gap-fill text-brand"></i>
+                        <i class="bi bi-grid-3x3-gap-fill text-brand" aria-hidden="true"></i>
                         {{ currentLabel }}
                         <span
                             class="text-xs font-normal text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded-full ml-1">
@@ -1131,11 +1131,11 @@
                         <button
                             class="flex items-center gap-1 hover:text-brand transition-colors"
                             @click="navigateToBreadcrumb(-1)">
-                            <i class="bi bi-house-fill text-xs"></i>
+                            <i class="bi bi-house-fill text-xs" aria-hidden="true"></i>
                             Raíz
                         </button>
                         <template v-for="(crumb, idx) in folderPath" :key="crumb.id">
-                            <i class="bi bi-chevron-right text-[0.625rem] text-gray-300 dark:text-gray-600"></i>
+                            <i class="bi bi-chevron-right text-[0.625rem] text-gray-300 dark:text-gray-600" aria-hidden="true"></i>
                             <button
                                 class="hover:text-brand transition-colors"
                                 :class="
@@ -1161,23 +1161,25 @@
                         @keyup.esc="showNewFolderInput = false"
                         autofocus />
                     <button
+                        aria-label="Crear carpeta"
                         @click="createFolder"
                         :disabled="creatingFolder || !newFolderName.trim()"
                         class="px-3 py-1.5 rounded-xl bg-brand text-white text-sm disabled:opacity-50">
                         <span v-if="creatingFolder" class="spinner-border spinner-border-sm w-3 h-3"></span>
-                        <i v-else class="bi bi-check"></i>
+                        <i v-else class="bi bi-check" aria-hidden="true"></i>
                     </button>
                     <button
+                        aria-label="Cancelar"
                         @click="showNewFolderInput = false"
                         class="px-3 py-1.5 rounded-xl bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 text-sm">
-                        <i class="bi bi-x"></i>
+                        <i class="bi bi-x" aria-hidden="true"></i>
                     </button>
                 </div>
                 <button
                     v-else
                     @click="showNewFolderInput = true"
                     class="flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
-                    <i class="bi bi-folder-plus"></i>
+                    <i class="bi bi-folder-plus" aria-hidden="true"></i>
                     Nueva carpeta
                 </button>
             </div>
@@ -1186,17 +1188,18 @@
                 class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl px-4 py-3">
                 <div class="flex flex-col sm:flex-row sm:items-center gap-2 w-full lg:max-w-2xl">
                     <div class="relative flex-1">
-                        <i class="bi bi-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        <i class="bi bi-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden="true"></i>
                         <input
                             v-model="searchTerm"
                             type="text"
                             placeholder="Buscar por nombre de archivo..."
                             class="w-full pl-9 pr-9 py-2 text-sm rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-hidden focus:border-brand" />
                         <button
+                            aria-label="Limpiar búsqueda"
                             v-if="searchTerm"
                             @click="clearSearch"
                             class="absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-md text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700">
-                            <i class="bi bi-x"></i>
+                            <i class="bi bi-x" aria-hidden="true"></i>
                         </button>
                     </div>
 
@@ -1226,7 +1229,7 @@
                                     : 'text-gray-500 dark:text-gray-400 hover:text-brand'
                             "
                             class="px-3 py-1.5 text-xs rounded-lg transition-colors">
-                            <i class="bi bi-grid-3x3-gap mr-1"></i>
+                            <i class="bi bi-grid-3x3-gap mr-1" aria-hidden="true"></i>
                             Grilla
                         </button>
                         <button
@@ -1237,7 +1240,7 @@
                                     : 'text-gray-500 dark:text-gray-400 hover:text-brand'
                             "
                             class="px-3 py-1.5 text-xs rounded-lg transition-colors">
-                            <i class="bi bi-list-ul mr-1"></i>
+                            <i class="bi bi-list-ul mr-1" aria-hidden="true"></i>
                             Lista
                         </button>
                     </div>
@@ -1308,7 +1311,7 @@
                 v-else-if="folders.length === 0 && assets.length === 0"
                 class="flex flex-col items-center justify-center py-20 bg-white dark:bg-gray-900 rounded-2xl border border-dashed border-gray-200 dark:border-gray-800">
                 <div class="w-16 h-16 bg-gray-50 dark:bg-gray-800 rounded-full flex items-center justify-center mb-4">
-                    <i class="bi bi-folder2-open text-3xl text-gray-300"></i>
+                    <i class="bi bi-folder2-open text-3xl text-gray-300" aria-hidden="true"></i>
                 </div>
                 <h3 class="text-sm font-medium text-gray-900 dark:text-white">Sin elementos</h3>
                 <p class="text-xs text-gray-500 dark:text-gray-400">Sube tu primer archivo o crea una carpeta</p>
@@ -1326,7 +1329,7 @@
                         <div
                             class="aspect-square flex flex-col items-center justify-center gap-2 p-4 cursor-pointer"
                             @click="navigateToFolder(folder)">
-                            <i class="bi bi-folder-fill text-4xl text-yellow-400"></i>
+                            <i class="bi bi-folder-fill text-4xl text-yellow-400" aria-hidden="true"></i>
                         </div>
 
                         <div class="p-3 border-t border-yellow-100/50 dark:border-yellow-800/20">
@@ -1368,13 +1371,13 @@
                                 @click="navigateToFolder(folder)"
                                 title="Abrir"
                                 class="w-8 h-8 flex items-center justify-center rounded-lg bg-white/20 hover:bg-white/40 text-white backdrop-blur-md transition-all">
-                                <i class="bi bi-folder2-open"></i>
+                                <i class="bi bi-folder2-open" aria-hidden="true"></i>
                             </button>
                             <button
                                 @click="startRenamingFolder(folder)"
                                 title="Renombrar"
                                 class="w-8 h-8 flex items-center justify-center rounded-lg bg-white/20 hover:bg-white/40 text-white backdrop-blur-md transition-all">
-                                <i class="bi bi-pencil"></i>
+                                <i class="bi bi-pencil" aria-hidden="true"></i>
                             </button>
                             <button
                                 @click="deleteFolder(folder.id)"
@@ -1384,7 +1387,7 @@
                                 <span
                                     v-if="deletingFolderId === folder.id"
                                     class="spinner-border spinner-border-sm w-3 h-3"></span>
-                                <i v-else class="bi bi-trash"></i>
+                                <i v-else class="bi bi-trash" aria-hidden="true"></i>
                             </button>
                         </div>
                     </div>
@@ -1424,7 +1427,7 @@
                                     rel="noopener noreferrer"
                                     title="Abrir archivo"
                                     class="w-8 h-8 flex items-center justify-center rounded-lg bg-white/20 hover:bg-white/40 text-white backdrop-blur-md transition-all">
-                                    <i class="bi bi-eye"></i>
+                                    <i class="bi bi-eye" aria-hidden="true"></i>
                                 </a>
                                 <button
                                     v-else
@@ -1439,20 +1442,20 @@
                                     @click="startRenaming(asset)"
                                     title="Renombrar"
                                     class="w-8 h-8 flex items-center justify-center rounded-lg bg-white/20 hover:bg-white/40 text-white backdrop-blur-md transition-all">
-                                    <i class="bi bi-pencil"></i>
+                                    <i class="bi bi-pencil" aria-hidden="true"></i>
                                 </button>
                                 <button
                                     @click="startMoving(asset.id)"
                                     title="Mover a carpeta"
                                     class="w-8 h-8 flex items-center justify-center rounded-lg bg-white/20 hover:bg-white/40 text-white backdrop-blur-md transition-all">
-                                    <i class="bi bi-folder-symlink"></i>
+                                    <i class="bi bi-folder-symlink" aria-hidden="true"></i>
                                 </button>
                                 <button
                                     v-if="deletingId !== asset.id"
                                     @click="deleteAsset(asset.id)"
                                     title="Eliminar"
                                     class="w-8 h-8 flex items-center justify-center rounded-lg bg-red-500/80 hover:bg-red-500 text-white backdrop-blur-md transition-all">
-                                    <i class="bi bi-trash"></i>
+                                    <i class="bi bi-trash" aria-hidden="true"></i>
                                 </button>
                             </div>
                         </div>
@@ -1522,7 +1525,7 @@
                         class="flex items-center gap-3 bg-yellow-50 dark:bg-yellow-900/10 border border-yellow-100 dark:border-yellow-800/30 rounded-xl px-3 py-2">
                         <div
                             class="w-10 h-10 rounded-lg flex items-center justify-center bg-yellow-100 dark:bg-yellow-900/20">
-                            <i class="bi bi-folder-fill text-yellow-500 text-xl"></i>
+                            <i class="bi bi-folder-fill text-yellow-500 text-xl" aria-hidden="true"></i>
                         </div>
 
                         <div class="min-w-0 flex-1">
@@ -1548,20 +1551,23 @@
 
                         <div class="flex items-center gap-1">
                             <button
+                                aria-label="Abrir carpeta"
                                 @click="navigateToFolder(folder)"
                                 class="w-8 h-8 rounded-lg text-gray-500 dark:text-gray-300 hover:bg-white dark:hover:bg-gray-800">
-                                <i class="bi bi-folder2-open"></i>
+                                <i class="bi bi-folder2-open" aria-hidden="true"></i>
                             </button>
                             <button
+                                aria-label="Renombrar"
                                 @click="startRenamingFolder(folder)"
                                 class="w-8 h-8 rounded-lg text-gray-500 dark:text-gray-300 hover:bg-white dark:hover:bg-gray-800">
-                                <i class="bi bi-pencil"></i>
+                                <i class="bi bi-pencil" aria-hidden="true"></i>
                             </button>
                             <button
+                                aria-label="Eliminar"
                                 @click="deleteFolder(folder.id)"
                                 :disabled="deletingFolderId === folder.id"
                                 class="w-8 h-8 rounded-lg text-red-500 hover:bg-red-500/10 disabled:opacity-50">
-                                <i class="bi bi-trash"></i>
+                                <i class="bi bi-trash" aria-hidden="true"></i>
                             </button>
                         </div>
                     </div>
@@ -1633,7 +1639,7 @@
                             rel="noopener noreferrer"
                             aria-label="Abrir archivo"
                             class="w-8 h-8 rounded-lg text-gray-500 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 flex items-center justify-center">
-                            <i class="bi bi-eye"></i>
+                            <i class="bi bi-eye" aria-hidden="true"></i>
                         </a>
                         <button
                             v-else
@@ -1647,19 +1653,22 @@
 
                         <div class="flex items-center gap-1">
                             <button
+                                aria-label="Renombrar"
                                 @click="startRenaming(asset)"
                                 class="w-8 h-8 rounded-lg text-gray-500 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800">
-                                <i class="bi bi-pencil"></i>
+                                <i class="bi bi-pencil" aria-hidden="true"></i>
                             </button>
                             <button
+                                aria-label="Mover"
                                 @click="startMoving(asset.id)"
                                 class="w-8 h-8 rounded-lg text-gray-500 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800">
-                                <i class="bi bi-folder-symlink"></i>
+                                <i class="bi bi-folder-symlink" aria-hidden="true"></i>
                             </button>
                             <button
+                                aria-label="Eliminar"
                                 @click="deleteAsset(asset.id)"
                                 class="w-8 h-8 rounded-lg text-red-500 hover:bg-red-500/10">
-                                <i class="bi bi-trash"></i>
+                                <i class="bi bi-trash" aria-hidden="true"></i>
                             </button>
                         </div>
                     </div>

@@ -142,7 +142,7 @@
                     class="hidden md:block overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700"
                     tabindex="0"
                     role="region"
-                    aria-label="Tabla desplazable horizontalmente">
+                    aria-label="Tareas programadas">
                     <table class="w-full text-sm text-left text-gray-600 dark:text-gray-300">
                         <thead class="text-xs uppercase text-gray-700 bg-gray-50 dark:bg-gray-700 dark:text-gray-300">
                             <tr>

@@ -55,17 +55,17 @@
             <div class="w-full h-full relative">
                 <video :src="url" class="w-full h-full object-cover"></video>
                 <div class="absolute inset-0 flex items-center justify-center bg-black/20">
-                    <i class="bi bi-play-circle-fill text-white text-2xl drop-shadow-md"></i>
+                    <i class="bi bi-play-circle-fill text-white text-2xl drop-shadow-md" aria-hidden="true"></i>
                 </div>
             </div>
         </template>
 
         <template v-else-if="isAudio">
-            <i class="bi bi-music-note-beamed text-2xl text-brand group-hover:scale-110 transition-transform"></i>
+            <i class="bi bi-music-note-beamed text-2xl text-brand group-hover:scale-110 transition-transform" aria-hidden="true"></i>
         </template>
 
         <template v-else>
-            <i :class="['bi text-2xl text-gray-400 group-hover:scale-110 transition-transform', fileIcon]"></i>
+            <i :class="['bi text-2xl text-gray-400 group-hover:scale-110 transition-transform', fileIcon]" aria-hidden="true"></i>
         </template>
     </div>
 </template>
