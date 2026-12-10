@@ -50,10 +50,7 @@
         // "types": ["node"] // ⬅️ Comentado para permitir autodescubrimiento de tipos
     },
     "vueCompilerOptions": {
-        "target": 3.5,
-        "strictTemplates": true,
-        // id, required, name… que un componente pasa a su elemento raíz (como hace Vue en runtime)
-        "fallthroughAttributes": true
+        "target": 3.5
     },
     "exclude": ["./public/**/*", "node_modules", "coverage/**/*"], // ⬅️ Añadir node_modules
     "include": ["src/**/*", "src/dashboard/types/**/*.d.ts"],
