@@ -1,2 +1,13 @@
 {# Accesos propios del producto en la barra superior (lo incluye nav.twig) #}
-{# Este proyecto no agrega nada aquí #}
+{# Mesa de ayuda: el cliente conversa con soporte; el proveedor ve todas las incidencias #}
+<a
+    href="{{ current_user.role == 'superadmin' ? getPanelUrl('incidencias') : getPanelUrl('mesa-de-ayuda') }}"
+    data-spa
+    title="{{ current_user.role == 'superadmin' ? 'Incidencias de los clientes' : 'Mesa de ayuda: escribe a soporte' }}"
+    aria-label="{{ current_user.role == 'superadmin' ? 'Incidencias de los clientes' : 'Mesa de ayuda: escribe a soporte' }}"
+    class="hidden sm:block text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-[#1a1a1a] dark:hover:text-brand focus:outline-hidden focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg p-2.5 transition-all duration-200">
+    <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.529 9.988a2.502 2.502 0 1 1 5 .191A2.441 2.441 0 0 1 12 12.582V14m-.01 3.008H12M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+    </svg>
+</a>
+<div id="campanaNotificaciones" class="flex items-center"></div>

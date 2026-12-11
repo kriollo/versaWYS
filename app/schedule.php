@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use app\cron\LimpiarTemporales;
+use app\cron\SaludServidor;
 use versaWYS\kernel\Schedule;
 
 /*
@@ -21,4 +22,7 @@ return static function (Schedule $schedule): void {
 
     // La cola de trabajos (correos de recuperación de contraseña, app/jobs): cada minuto y sin solaparse
     $schedule->command('app:queue:work --stop-when-empty')->everyMinute()->withoutOverlapping();
+
+    // Sobrecarga del servidor (CPU, memoria, disco), cola atrasada y trabajos fallando → registro de incidencias
+    $schedule->cron(SaludServidor::class)->everyMinutes(10)->withoutOverlapping();
 };

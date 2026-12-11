@@ -2,9 +2,10 @@ import { type App, type Component, createApp, h } from 'vue';
 
 import LauncherMenu from '@/dashboard/js/dashboard/LauncherMenu.vue';
 import { getPanelUrl } from '@/dashboard/js/functions';
+import campana from '@/dashboard/js/notificaciones/campana.vue';
 
 /*
- * Lo que vive en la barra superior: el buscador de opciones del menú (Ctrl + K). El SPA
+ * Lo que vive en la barra superior: la campana de notificaciones y el buscador de opciones del menú (Ctrl + K). El SPA
  * reemplaza #content-general (y con él la barra) al navegar a páginas HTML: se vuelven a montar en la barra nueva.
  * El estado vive en window y no en el módulo: el SPA vuelve a cargar este script con otro ?v= en cada página, cada carga
  * es un módulo nuevo, y con variables del módulo cada copia dejaría su app montada (consultando o escuchando) para siempre.
@@ -43,6 +44,7 @@ const menuDe = (contenedor: Element): unknown[] => {
 };
 
 const montar = (): void => {
+    montarEn(estado.campana, '#campanaNotificaciones', () => createApp({ render: () => h(campana as Component) }));
     montarEn(estado.launcher, '#launcherNav', contenedor =>
         createApp({ render: () => h(LauncherMenu as Component) })
             .provide('menu_user', menuDe(contenedor))
