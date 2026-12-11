@@ -211,7 +211,7 @@
     const expandedRows = reactive<Record<string | number, boolean>>({});
     const tableContainer = ref<HTMLElement | null>(null);
     const maxVisibleColumns = ref(10);
-    // auto: compacta sola en pantallas angostas (teléfono); el botón la fija en compacta o normal
+    // Auto: compacta sola en pantallas angostas (teléfono); el botón la fija en compacta o normal
     const viewMode = ref<'auto' | 'compact' | 'normal'>('auto');
 
     let resizeObserver: ResizeObserver | null = null;
@@ -962,7 +962,9 @@
                             ? 'Pasar a vista compacta (columnas adaptables)'
                             : 'Pasar a vista normal (todas las columnas)'
                     ">
-                    <i :class="shouldUseResponsiveMode ? 'bi bi-grid-fill' : 'bi bi-grid-3x3-gap'" aria-hidden="true"></i>
+                    <i
+                        :class="shouldUseResponsiveMode ? 'bi bi-grid-fill' : 'bi bi-grid-3x3-gap'"
+                        aria-hidden="true"></i>
                     <span class="hidden sm:inline">
                         {{ shouldUseResponsiveMode ? 'Vista Normal' : 'Vista Compacta' }}
                     </span>
@@ -1099,13 +1101,15 @@
                                         :class="{
                                             'text-brand opacity-100':
                                                 data.meta.order[0] === col.field && data.meta.order[1] === 'asc',
-                                        }" aria-hidden="true"></i>
+                                        }"
+                                        aria-hidden="true"></i>
                                     <i
                                         class="bi bi-caret-down-fill text-[0.5rem] leading-none"
                                         :class="{
                                             'text-brand opacity-100':
                                                 data.meta.order[0] === col.field && data.meta.order[1] === 'desc',
-                                        }" aria-hidden="true"></i>
+                                        }"
+                                        aria-hidden="true"></i>
                                 </div>
                             </div>
                         </th>
@@ -1152,7 +1156,9 @@
                                             : `bg-brand ${textoMarca} hover:scale-110 active:scale-95`
                                     "
                                     :title="expandedRows[row.id ?? index] ? 'Contraer fila' : 'Ver más detalles'">
-                                    <i :class="expandedRows[row.id ?? index] ? 'bi bi-dash' : 'bi bi-plus'" aria-hidden="true"></i>
+                                    <i
+                                        :class="expandedRows[row.id ?? index] ? 'bi bi-dash' : 'bi bi-plus'"
+                                        aria-hidden="true"></i>
                                 </button>
                             </td>
 
@@ -1189,7 +1195,8 @@
                                                 row[col.field] == 1
                                                     ? 'bi-check-circle-fill'
                                                     : 'bi-dash-circle'
-                                            " aria-hidden="true"></i>
+                                            "
+                                            aria-hidden="true"></i>
                                         {{
                                             row[col.field] == '1' ||
                                             row[col.field] == 'activo' ||
@@ -1206,7 +1213,10 @@
                                     <span
                                         class="inline-flex items-center justify-center px-3 py-1 text-xs font-bold leading-none rounded-full"
                                         :class="estadoBadge(col.type, row[col.field]).clase">
-                                        <i class="bi mr-1" :class="estadoBadge(col.type, row[col.field]).icono" aria-hidden="true"></i>
+                                        <i
+                                            class="bi mr-1"
+                                            :class="estadoBadge(col.type, row[col.field]).icono"
+                                            aria-hidden="true"></i>
                                         {{ estadoBadge(col.type, row[col.field]).texto }}
                                     </span>
                                 </div>
@@ -1258,7 +1268,9 @@
                                 <div v-else-if="col.type === 'file'" class="flex items-center gap-3">
                                     <div
                                         class="w-10 h-10 rounded-xl bg-gray-50 dark:bg-white/5 flex items-center justify-center border border-black/5 dark:border-white/5">
-                                        <i :class="['bi text-xl', getFileTypeIcon(row[col.field])]" aria-hidden="true"></i>
+                                        <i
+                                            :class="['bi text-xl', getFileTypeIcon(row[col.field])]"
+                                            aria-hidden="true"></i>
                                     </div>
                                     <div class="flex flex-col">
                                         <a
@@ -1405,7 +1417,8 @@
                                         v-for="i in 5"
                                         :key="i"
                                         class="bi"
-                                        :class="i <= Number(row[col.field]) ? 'bi-star-fill' : 'bi-star'" aria-hidden="true"></i>
+                                        :class="i <= Number(row[col.field]) ? 'bi-star-fill' : 'bi-star'"
+                                        aria-hidden="true"></i>
                                 </div>
                                 <!--qr-->
                                 <div v-else-if="col.type === 'qr'" class="flex justify-start">
@@ -1463,7 +1476,9 @@
                                         <div
                                             v-if="action.loader && row[action.loader]"
                                             class="w-8 h-8 flex items-center justify-center">
-                                            <i class="bi bi-arrow-repeat animate-spin text-brand" aria-hidden="true"></i>
+                                            <i
+                                                class="bi bi-arrow-repeat animate-spin text-brand"
+                                                aria-hidden="true"></i>
                                         </div>
                                         <button
                                             v-else
@@ -1600,7 +1615,9 @@
                                             </template>
                                             <template v-else-if="col.type === 'file'">
                                                 <div class="flex items-center gap-2">
-                                                    <i :class="['bi', getFileTypeIcon(row[col.field])]" aria-hidden="true"></i>
+                                                    <i
+                                                        :class="['bi', getFileTypeIcon(row[col.field])]"
+                                                        aria-hidden="true"></i>
                                                     <a
                                                         :href="row[col.field]"
                                                         target="_blank"
@@ -1669,7 +1686,10 @@
                                             <template v-else-if="col.type === 'copy'">
                                                 <div class="flex items-center gap-2">
                                                     <span class="font-mono text-sm">{{ row[col.field] }}</span>
-                                                    <button aria-label="Copiar" @click="copyText(row[col.field])" class="text-brand">
+                                                    <button
+                                                        aria-label="Copiar"
+                                                        @click="copyText(row[col.field])"
+                                                        class="text-brand">
                                                         <i class="bi bi-clipboard" aria-hidden="true"></i>
                                                     </button>
                                                 </div>
@@ -1690,7 +1710,8 @@
                                                         class="bi"
                                                         :class="
                                                             i <= Number(row[col.field]) ? 'bi-star-fill' : 'bi-star'
-                                                        " aria-hidden="true"></i>
+                                                        "
+                                                        aria-hidden="true"></i>
                                                 </div>
                                             </template>
                                             <template v-else-if="col.type === 'qr'">

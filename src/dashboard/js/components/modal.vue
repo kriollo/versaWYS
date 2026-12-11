@@ -372,7 +372,7 @@
     <Transition mode="in-out">
         <div
             v-if="showModal"
-            class="flex overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 justify-center items-start w-full md:inset-0 h-full max-h-full drop-shadow-versaWYS"
+            class="versa-modal flex overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 justify-center items-start w-full md:inset-0 h-full max-h-full drop-shadow-versaWYS"
             :class="[
                 zIndexClass,
                 compacto ? 'pt-2' : 'pt-16',
@@ -449,5 +449,16 @@
     .v-enter-from,
     .v-leave-to {
         opacity: 0;
+    }
+</style>
+
+<style>
+    /* Mientras haya un modal abierto (también apilados) la página de fondo no hace scroll */
+    .versa-modal {
+        overscroll-behavior: contain;
+    }
+
+    body:has(.versa-modal) {
+        overflow: hidden;
     }
 </style>
