@@ -79,8 +79,9 @@
                 Correo de envío
             </h2>
             <p class="text-sm text-gray-500 dark:text-gray-400">
-                Los correos de tus módulos (los avisos que tus módulos envían a tus clientes) salen desde tu cuenta, y cuando tus clientes
-                responden, la respuesta llega a tu casilla. Mientras no la actives, salen desde la cuenta del servicio.
+                Los correos de tus módulos (los avisos que tus módulos envían a tus clientes) salen desde tu cuenta, y
+                cuando tus clientes responden, la respuesta llega a tu casilla. Mientras no la actives, salen desde la
+                cuenta del servicio.
             </p>
         </div>
 
@@ -127,9 +128,12 @@
                             (ponle el nombre que quieras). Google te muestra 16 letras: cópialas, se ven una sola vez.
                         </li>
                         <li>
-                            Aquí usa: servidor <code>smtp.gmail.com</code>, puerto <code>587</code>, seguridad TLS,
-                            tu correo completo como usuario y esas 16 letras (sin espacios) como contraseña. Tu
-                            contraseña normal de Gmail no funciona.
+                            Aquí usa: servidor
+                            <code>smtp.gmail.com</code>
+                            , puerto
+                            <code>587</code>
+                            , seguridad TLS, tu correo completo como usuario y esas 16 letras (sin espacios) como
+                            contraseña. Tu contraseña normal de Gmail no funciona.
                         </li>
                         <li>
                             Con Google Workspace, si no aparece la opción, pídele al administrador que permita la
@@ -155,8 +159,11 @@
                             Información de seguridad → Agregar método → Contraseña de aplicación) y úsala aquí.
                         </li>
                         <li>
-                            Aquí usa: servidor <code>smtp.office365.com</code>, puerto <code>587</code>, seguridad
-                            TLS, tu correo completo como usuario.
+                            Aquí usa: servidor
+                            <code>smtp.office365.com</code>
+                            , puerto
+                            <code>587</code>
+                            , seguridad TLS, tu correo completo como usuario.
                         </li>
                         <li>
                             Las cuentas personales (@outlook.com, @hotmail.com) ya no aceptan este tipo de acceso. Lo
@@ -167,19 +174,32 @@
                 </details>
                 <p class="text-xs text-gray-500 dark:text-gray-400">
                     ¿Tu correo es del hosting de tu dominio (cPanel, etc.)? Busca los datos «SMTP» o «correo saliente»
-                    en tu panel: normalmente el servidor es <code>mail.tudominio.cl</code>, puerto 465 con SSL o 587
-                    con TLS, y tu contraseña normal del correo.
+                    en tu panel: normalmente el servidor es
+                    <code>mail.tudominio.cl</code>
+                    , puerto 465 con SSL o 587 con TLS, y tu contraseña normal del correo.
                 </p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-6 gap-4">
                 <div class="sm:col-span-3">
                     <label :class="LABEL" for="smtp-host">Servidor SMTP</label>
-                    <input id="smtp-host" v-model.trim="form.host" :class="INPUT" placeholder="smtp.tudominio.cl" required />
+                    <input
+                        id="smtp-host"
+                        v-model.trim="form.host"
+                        :class="INPUT"
+                        placeholder="smtp.tudominio.cl"
+                        required />
                 </div>
                 <div class="sm:col-span-1">
                     <label :class="LABEL" for="smtp-puerto">Puerto</label>
-                    <input id="smtp-puerto" v-model.number="form.puerto" :class="INPUT" type="number" min="1" max="65535" required />
+                    <input
+                        id="smtp-puerto"
+                        v-model.number="form.puerto"
+                        :class="INPUT"
+                        type="number"
+                        min="1"
+                        max="65535"
+                        required />
                 </div>
                 <div class="sm:col-span-2">
                     <label :class="LABEL" for="smtp-seguridad">Seguridad</label>
@@ -191,7 +211,13 @@
                 </div>
                 <div class="sm:col-span-3">
                     <label :class="LABEL" for="smtp-usuario">Correo (usuario)</label>
-                    <input id="smtp-usuario" v-model.trim="form.usuario" :class="INPUT" type="email" placeholder="contacto@tudominio.cl" required />
+                    <input
+                        id="smtp-usuario"
+                        v-model.trim="form.usuario"
+                        :class="INPUT"
+                        type="email"
+                        placeholder="contacto@tudominio.cl"
+                        required />
                 </div>
                 <div class="sm:col-span-3">
                     <label :class="LABEL" for="smtp-password">Contraseña</label>
@@ -208,7 +234,12 @@
                 </div>
                 <div class="sm:col-span-6">
                     <label :class="LABEL" for="smtp-nombre">Nombre del remitente</label>
-                    <input id="smtp-nombre" v-model.trim="form.nombre" :class="INPUT" maxlength="100" placeholder="Nombre de tu empresa" />
+                    <input
+                        id="smtp-nombre"
+                        v-model.trim="form.nombre"
+                        :class="INPUT"
+                        maxlength="100"
+                        placeholder="Nombre de tu empresa" />
                 </div>
             </div>
 
@@ -219,8 +250,8 @@
                 </button>
             </div>
             <p class="text-xs text-gray-500 dark:text-gray-400">
-                La prueba usa la cuenta guardada. Si algún día tu servidor rechaza un envío, el aviso sale igual desde la
-                cuenta del servicio para que el destinatario no se quede sin él.
+                La prueba usa la cuenta guardada. Si algún día tu servidor rechaza un envío, el aviso sale igual desde
+                la cuenta del servicio para que el destinatario no se quede sin él.
             </p>
         </form>
     </div>

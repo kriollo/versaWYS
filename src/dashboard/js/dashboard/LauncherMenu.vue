@@ -162,7 +162,9 @@
                     stroke-width="2"
                     d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
             </svg>
-            <span class="hidden lg:inline flex-1 text-left text-gray-500 dark:text-gray-400 text-sm" aria-hidden="true">Buscar opciones de menú...</span>
+            <span class="hidden lg:inline flex-1 text-left text-gray-500 dark:text-gray-400 text-sm" aria-hidden="true">
+                Buscar opciones de menú...
+            </span>
             <kbd
                 aria-hidden="true"
                 class="hidden lg:inline-flex items-center gap-1 px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 text-xs font-medium rounded-lg border border-gray-200 dark:border-gray-600"

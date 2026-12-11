@@ -7,6 +7,4 @@ namespace app\middleware;
 /**
  * Validaciones de empresas: lo común está en EmpresasMiddlewareBase; aquí no se agrega nada.
  */
-class EmpresasMiddleware extends EmpresasMiddlewareBase
-{
-}
+class EmpresasMiddleware extends EmpresasMiddlewareBase {}

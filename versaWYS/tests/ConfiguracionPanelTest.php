@@ -181,17 +181,6 @@ describe('consola SQL', function (): void {
 });
 
 describe('respaldos', function (): void {
-    it('con SQLite lo dice en vez de intentar pg_dump', function (): void {
-        if (TestDatabase::pdo()->getAttribute(PDO::ATTR_DRIVER_NAME) !== 'sqlite') {
-            $this->markTestSkipped('Las pruebas corren en PostgreSQL (VERSA_TEST_DB): el respaldo real lo cubre RespaldoPostgresTest');
-        }
-
-        $super = consola_super();
-
-        $super->postJson('/admin/configuracion/database/export/prepare')->assertStatus(422)
-            ->assertJsonPath('message', 'Los respaldos desde el panel funcionan con MySQL/MariaDB y PostgreSQL.');
-    });
-
     it('un token de descarga inválido o inexistente responde 404', function (): void {
         $super = consola_super();
 

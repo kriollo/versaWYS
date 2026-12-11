@@ -1,2 +1,37 @@
 variant = "loose"
-issues = []
+
+[[issues]]
+file = "app/cron/SaludServidor.php"
+code = "prefer-early-continue"
+message = "Consider using early continue pattern to reduce nesting."
+count = 1
+
+[[issues]]
+file = "app/errors.php"
+code = "no-isset"
+message = "Use of the `isset` construct."
+count = 1
+
+[[issues]]
+file = "app/jobs/EnviarCorreo.php"
+code = "no-else-clause"
+message = "Avoid `else` clauses."
+count = 1
+
+[[issues]]
+file = "app/jobs/EnviarCorreo.php"
+code = "no-else-clause"
+message = "Avoid `elseif` clauses."
+count = 2
+
+[[issues]]
+file = "app/middleware/EmpresasMiddlewareBase.php"
+code = "no-shorthand-ternary"
+message = "Use of the shorthand ternary operator."
+count = 1
+
+[[issues]]
+file = "app/services/MailService.php"
+code = "excessive-parameter-list"
+message = "Parameter list is too long."
+count = 2

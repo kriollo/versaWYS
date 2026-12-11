@@ -45,12 +45,16 @@ final readonly class EnviarCorreo implements Job
     #[Override]
     public function handle(array $data): void
     {
-        $mail = ($data['empresa_id'] ?? null) !== null ? MailService::deEmpresa((int) $data['empresa_id']) : $this->mail;
+        $mail = ($data['empresa_id'] ?? null) !== null
+            ? MailService::deEmpresa((int) $data['empresa_id'])
+            : $this->mail;
         $sent = $this->enviar($mail, $data);
 
         if (!$sent) {
             // MailService ya registró el motivo; la excepción hace que la cola lo reintenga
-            throw new RuntimeException('No se pudo enviar el correo a ' . (string) (((array) ($data['to'] ?? []))['email'] ?? ''));
+            throw new RuntimeException(
+                'No se pudo enviar el correo a ' . (string) (((array) ($data['to'] ?? []))['email'] ?? ''),
+            );
         }
 
         $adjuntos = array_values(array_filter((array) ($data['adjuntos'] ?? []), is_file(...)));

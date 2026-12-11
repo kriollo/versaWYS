@@ -7,6 +7,4 @@ namespace app\models;
 /**
  * Perfiles y permisos: lo común está en PerfilBase; aquí no se agrega nada.
  */
-class Perfil extends PerfilBase
-{
-}
+class Perfil extends PerfilBase {}

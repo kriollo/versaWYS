@@ -11,12 +11,12 @@ use versaWYS\kernel\Testing\TestDatabase;
 /*
  * Pruebas de la aplicación con TestClient: la petición recorre el kernel completo (cabeceras, rutas,
  * middlewares, controlador, sesión, CSRF y base de datos) en el mismo proceso, sin servidor. Así se
- * prueban los módulos de un proyecto. La base es una SQLite desechable, como en HttpTest.
+ * prueban los módulos de un proyecto. La base es la PostgreSQL desechable de TestDatabase.
  */
 
 const APP_TEST_PASSWORD = TestDatabase::PASSWORD;
 
-// Una base SQLite desechable para toda la suite (TestDatabase): la comparten las pruebas de cada módulo
+// Una base PostgreSQL desechable para toda la suite (TestDatabase): la comparten las pruebas de cada módulo
 beforeAll(function (): void {
     TestDatabase::boot();
 

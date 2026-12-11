@@ -43,7 +43,8 @@ class NotificacionesController extends GlobalControllers
                     ->table('versa_users')
                     ->where('id', '=', $idUsuario)
                     ->update(['ultima_actividad' => date('Y-m-d H:i:s')]);
-            // @mago-expect lint:no-empty-catch-clause (sin la columna en esta instalación: la campana igual funciona)
+
+                // @mago-expect lint:no-empty-catch-clause (sin la columna en esta instalación: la campana igual funciona)
             } catch (Throwable) {
                 // Sin la columna en esta instalación: la campana igual funciona
             }

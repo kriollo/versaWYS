@@ -6,7 +6,7 @@ use versaWYS\kernel\cli\ConfigManager;
 
 /*
  * Los comandos de versaCLI que se usan en el día a día, cada uno en un proceso propio como desde la
- * terminal, contra una base SQLite y una configuración de esta prueba (VERSAWYS_CONFIG): migraciones,
+ * terminal, contra su propia base PostgreSQL desechable y una configuración de esta prueba (VERSAWYS_CONFIG): migraciones,
  * seeders, caché, logs, rutas, tareas cron, ajustes de config.json y los generadores con su borrado.
  */
 
@@ -25,7 +25,7 @@ function consolaDir(): string
         $dir = sys_get_temp_dir() . '/versawys_consola_' . getmypid();
         @mkdir($dir . '/logs', 0o700, true);
         $config = ConfigManager::defaults();
-        $config['database'] = ['driver' => 'sqlite', 'database' => $dir . '/test.sqlite', 'log_path' => $dir . '/orm/'] + $config['database'];
+        $config['database'] = consolaDb() + ['log_path' => $dir . '/orm/'] + $config['database'];
         $config['session']['key'] = bin2hex(random_bytes(32));
         $config['twig']['compiled_dir'] = $dir . '/twig';
         $config['logging']['dir'] = $dir . '/logs/';
@@ -35,44 +35,65 @@ function consolaDir(): string
     return $dir;
 }
 
+function consolaDb(): array
+{
+    static $db = null;
+
+    return $db ??= pruebaPostgres('consola');
+}
+
+function consolaPdo(): PDO
+{
+    return pruebaPdo(consolaDb());
+}
+
 function consolaTablas(): array
 {
-    $pdo = new PDO('sqlite:' . consolaDir() . '/test.sqlite');
-
-    return $pdo->query("SELECT name FROM sqlite_master WHERE type = 'table'")->fetchAll(PDO::FETCH_COLUMN);
+    return consolaPdo()
+        ->query("SELECT table_name FROM information_schema.tables WHERE table_schema = 'public'")
+        ->fetchAll(PDO::FETCH_COLUMN);
 }
 
 afterAll(fn() => exec('rm -rf ' . escapeshellarg(consolaDir())));
 
 it('migraciones: up, status, rollback, down y refresh con seeders', function (): void {
+    // La última migración del proyecto: rollback y down la revierten a ella sola
+    $migraciones = glob('app/migrations/m*.php');
+    sort($migraciones);
+    $ultima = basename((string) end($migraciones), '.php');
+
     [$code, $out] = consola('migrate:up');
-    expect($code)->toBe(0, $out)->and(consolaTablas())->toContain('versa_users')->toContain('empresa_correo');
+    expect($code)->toBe(0, $out)->and(consolaTablas())->toContain('versa_users')->toContain('versa_jobs');
 
     [, $estado] = consola('migrate:status');
-    expect($estado)->toContain('ejecutada m20261209160000_empresa_correo')->not->toContain('• pendiente');
+    expect($estado)->toContain("ejecutada {$ultima}")->not->toContain('• pendiente');
 
     // rollback revierte solo la última
     expect(consola('migrate:rollback')[0])->toBe(0);
-    expect(consolaTablas())->not->toContain('empresa_correo')->toContain('versa_users');
-    expect(consola('migrate:status')[1])->toContain('pendiente m20261209160000_empresa_correo');
+    [, $estado] = consola('migrate:status');
+    expect($estado)
+        ->toContain("pendiente {$ultima}")
+        ->toContain('ejecutada m20261015120000_versa_jobs')
+        ->and(consolaTablas())
+        ->toContain('versa_users');
 
     expect(consola('migrate:up')[0])->toBe(0);
-    expect(consola('migrate:down:m20261209160000_empresa_correo')[0])->toBe(0);
-    expect(consolaTablas())->not->toContain('empresa_correo');
+    expect(consola("migrate:down:{$ultima}")[0])->toBe(0);
+    expect(consola('migrate:status')[1])->toContain("pendiente {$ultima}");
 
     // Lo destructivo no corre sin confirmar (-n responde «no»)…
     [$code, $out] = consola('migrate:refresh:seeder');
     expect($code)->toBe(1)->and($out)->toContain('--force');
     // …y con --force deja todo migrado y sembrado
     [$code, $out] = consola('migrate:refresh:seeder --force');
-    expect($code)->toBe(0, $out)->and(consolaTablas())->toContain('empresa_correo');
-    $pdo = new PDO('sqlite:' . consolaDir() . '/test.sqlite');
+    expect($code)->toBe(0, $out)->and(consolaTablas())->toContain('versa_jobs');
+    $pdo = consolaPdo();
     expect((int) $pdo->query('SELECT COUNT(*) FROM empresas')->fetchColumn())->toBeGreaterThan(0);
 });
 
 it('app:user:load crea usuarios de carga con su CSV y --delete los borra', function (): void {
     $csv = consolaDir() . '/carga.csv';
-    $pdo = new PDO('sqlite:' . consolaDir() . '/test.sqlite');
+    $pdo = consolaPdo();
     $cuenta = static fn(): int => (int) $pdo->query("SELECT COUNT(*) FROM versa_users WHERE email LIKE '%@carga.test'")->fetchColumn();
 
     // Sin --yes y sin terminal (-n responde «no») no crea nada

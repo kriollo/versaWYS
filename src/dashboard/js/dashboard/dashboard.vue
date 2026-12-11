@@ -7,7 +7,8 @@
             Elige una opción del menú o búscala con
             <kbd class="px-1.5 py-0.5 rounded border border-gray-300 dark:border-gray-600 text-xs">Ctrl</kbd>
             +
-            <kbd class="px-1.5 py-0.5 rounded border border-gray-300 dark:border-gray-600 text-xs">K</kbd>.
+            <kbd class="px-1.5 py-0.5 rounded border border-gray-300 dark:border-gray-600 text-xs">K</kbd>
+            .
         </p>
     </section>
 </template>

@@ -259,549 +259,465 @@ message = "Parameter `$container` is never used."
 count = 1
 
 [[issues]]
-file = "app/controllers/ConfigSettingsController.php"
+file = "app/controllers/ConfigSettingsBase.php"
 code = "mixed-argument"
 message = 'Invalid argument type for argument #1 of `versaWYS\kernel\GlobalControllers::__construct`: expected `Twig\Environment`, but found `mixed`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/ConfigSettingsController.php"
+file = "app/controllers/ConfigSettingsBase.php"
 code = "mixed-argument"
 message = 'Invalid argument type for argument #1 of `versaWYS\kernel\Schedule::find`: expected `string`, but found `mixed`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/ConfigSettingsController.php"
+file = "app/controllers/ConfigSettingsBase.php"
 code = "mixed-array-access"
 message = "Unsafe array access on type `mixed`."
-count = 33
+count = 13
 
 [[issues]]
-file = "app/controllers/ConfigSettingsController.php"
+file = "app/controllers/ConfigSettingsBase.php"
 code = "mixed-array-assignment"
 message = "Unsafe array assignment on type `mixed`."
-count = 29
+count = 23
 
 [[issues]]
-file = "app/controllers/ConfigSettingsController.php"
+file = "app/controllers/ConfigSettingsBase.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
 count = 1
 
 [[issues]]
-file = "app/controllers/ConfigSettingsController.php"
+file = "app/controllers/ConfigSettingsBase.php"
 code = "mixed-method-access"
 message = "Attempting to call method `getAllParams()` on a non-object type (`mixed`)."
 count = 1
 
 [[issues]]
-file = "app/controllers/ConfigSettingsController.php"
+file = "app/controllers/ConfigSettingsBase.php"
 code = "mixed-method-access"
 message = "Attempting to call method `getRawParams()` on a non-object type (`mixed`)."
 count = 1
 
 [[issues]]
-file = "app/controllers/ConfigSettingsController.php"
+file = "app/controllers/ConfigSettingsBase.php"
 code = "mixed-method-access"
 message = "Attempting to call method `string()` on a non-object type (`mixed`)."
 count = 1
 
 [[issues]]
-file = "app/controllers/ConfigSettingsController.php"
+file = "app/controllers/ConfigSettingsBase.php"
 code = "mixed-operand"
 message = "Casting `mixed` to `bool`."
 count = 8
 
 [[issues]]
-file = "app/controllers/ConfigSettingsController.php"
+file = "app/controllers/ConfigSettingsBase.php"
 code = "mixed-operand"
 message = "Invalid right operand: type `mixed` cannot be reliably used in string concatenation."
 count = 1
 
 [[issues]]
-file = "app/controllers/ConfigSettingsController.php"
+file = "app/controllers/ConfigSettingsBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Twig\Error\LoaderError` in `app\controllers\ConfigSettingsController::index`.'
+message = 'Potentially unhandled exception `Twig\Error\LoaderError` in `app\controllers\ConfigSettingsBase::index`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/ConfigSettingsController.php"
+file = "app/controllers/ConfigSettingsBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Twig\Error\RuntimeError` in `app\controllers\ConfigSettingsController::index`.'
+message = 'Potentially unhandled exception `Twig\Error\RuntimeError` in `app\controllers\ConfigSettingsBase::index`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/ConfigSettingsController.php"
+file = "app/controllers/ConfigSettingsBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Twig\Error\SyntaxError` in `app\controllers\ConfigSettingsController::index`.'
+message = 'Potentially unhandled exception `Twig\Error\SyntaxError` in `app\controllers\ConfigSettingsBase::index`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
-code = "invalid-iterator"
-message = "The expression provided to `foreach` is not iterable. It resolved to type `mixed`, which is not iterable."
-count = 2
-
-[[issues]]
-file = "app/controllers/DashBoardController.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `app\controllers\DashBoardController::calculateNextHeartbeat`: expected `int`, but found `mixed`.'
-count = 1
-
-[[issues]]
-file = "app/controllers/DashBoardController.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `app\models\Empresas::getEmpresaByToken`: expected `string`, but found `mixed`.'
-count = 1
-
-[[issues]]
-file = "app/controllers/DashBoardController.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `app\models\Users::findUserByEmail`: expected `string`, but found `mixed`.'
-count = 2
-
-[[issues]]
-file = "app/controllers/DashBoardController.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `app\models\Users::findUserByToken`: expected `string`, but found `mixed`.'
-count = 1
-
-[[issues]]
-file = "app/controllers/DashBoardController.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `app\models\Users::saveTokenResetPass`: expected `string`, but found `mixed`.'
-count = 1
-
-[[issues]]
-file = "app/controllers/DashBoardController.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `app\models\Users::updateLastLogin`: expected `int`, but found `mixed`.'
-count = 1
-
-[[issues]]
-file = "app/controllers/DashBoardController.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `app\models\Users::updatePassword`: expected `string`, but found `mixed`.'
-count = 1
-
-[[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/CorreoEmpresaController.php"
 code = "mixed-argument"
 message = 'Invalid argument type for argument #1 of `versaWYS\kernel\GlobalControllers::__construct`: expected `Twig\Environment`, but found `mixed`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/CorreoEmpresaController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `Twig\Error\LoaderError` in `app\controllers\CorreoEmpresaController::index`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/CorreoEmpresaController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `Twig\Error\RuntimeError` in `app\controllers\CorreoEmpresaController::index`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/CorreoEmpresaController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `Twig\Error\SyntaxError` in `app\controllers\CorreoEmpresaController::index`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/DashBoardBase.php"
+code = "less-specific-argument"
+message = 'Argument type mismatch for argument #1 of `versaWYS\kernel\Cookie::delete`: expected `string`, but provided type `array-key` is less specific.'
+count = 1
+
+[[issues]]
+file = "app/controllers/DashBoardBase.php"
+code = "less-specific-argument"
+message = 'Argument type mismatch for argument #1 of `versaWYS\kernel\Session::delete`: expected `string`, but provided type `array-key` is less specific.'
+count = 1
+
+[[issues]]
+file = "app/controllers/DashBoardBase.php"
+code = "mixed-argument"
+message = 'Invalid argument type for argument #1 of `app\controllers\DashBoardBase::calculateNextHeartbeat`: expected `int`, but found `mixed`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/DashBoardBase.php"
+code = "mixed-argument"
+message = 'Invalid argument type for argument #1 of `app\models\EmpresasBase::getEmpresaByToken`: expected `string`, but found `nonnull`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/DashBoardBase.php"
+code = "mixed-argument"
+message = 'Invalid argument type for argument #1 of `app\models\UsersBase::findUserByEmail`: expected `string`, but found `mixed`.'
+count = 2
+
+[[issues]]
+file = "app/controllers/DashBoardBase.php"
+code = "mixed-argument"
+message = 'Invalid argument type for argument #1 of `app\models\UsersBase::findUserByToken`: expected `string`, but found `mixed`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/DashBoardBase.php"
+code = "mixed-argument"
+message = 'Invalid argument type for argument #1 of `app\models\UsersBase::saveTokenResetPass`: expected `string`, but found `mixed`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/DashBoardBase.php"
+code = "mixed-argument"
+message = 'Invalid argument type for argument #1 of `app\models\UsersBase::updateLastLogin`: expected `int`, but found `mixed`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/DashBoardBase.php"
+code = "mixed-argument"
+message = 'Invalid argument type for argument #1 of `app\models\UsersBase::updatePassword`: expected `string`, but found `mixed`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/DashBoardBase.php"
+code = "mixed-argument"
+message = 'Invalid argument type for argument #1 of `versaWYS\kernel\GlobalControllers::__construct`: expected `Twig\Environment`, but found `mixed`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/DashBoardBase.php"
 code = "mixed-argument"
 message = 'Invalid argument type for argument #1 of `versaWYS\kernel\GlobalMiddleware::blockedReason`: expected `array<string, mixed>`, but found `nonnull`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `versaWYS\kernel\Response::redirect`: expected `string`, but found `nonnull`.'
-count = 1
-
-[[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "mixed-argument"
 message = 'Invalid argument type for argument #1 of `versaWYS\kernel\helpers\Functions::needsRehash`: expected `string`, but found `mixed`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #2 of `app\models\Users::rehashPassword`: expected `string`, but found `mixed`.'
+message = 'Invalid argument type for argument #2 of `app\models\UsersBase::rehashPassword`: expected `string`, but found `mixed`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #2 of `app\models\Users::updatePassword`: expected `string`, but found `mixed`.'
+message = 'Invalid argument type for argument #2 of `app\models\UsersBase::updatePassword`: expected `string`, but found `mixed`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
-code = "mixed-argument"
-message = "Invalid argument type for argument #2 of `hash_equals`: expected `string`, but found `mixed`."
-count = 1
-
-[[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "mixed-argument"
 message = "Invalid argument type for argument #2 of `sprintf`: expected `Stringable|null|scalar`, but found `mixed`."
-count = 2
+count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "mixed-argument"
 message = 'Invalid argument type for argument #2 of `versaWYS\kernel\helpers\Functions::verifyHash`: expected `string`, but found `mixed`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "mixed-argument"
 message = "Invalid argument type for argument #3 of `sprintf`: expected `Stringable|null|scalar`, but found `mixed`."
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "mixed-array-access"
 message = "Unsafe array access on type `mixed`."
-count = 20
+count = 15
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 23
+count = 13
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "mixed-assignment"
 message = "Assigning `nonnull` type to a variable may lead to unexpected behavior."
-count = 3
-
-[[issues]]
-file = "app/controllers/DashBoardController.php"
-code = "mixed-method-access"
-message = "Attempting to call method `checkUserSession()` on a non-object type (`mixed`)."
-count = 1
-
-[[issues]]
-file = "app/controllers/DashBoardController.php"
-code = "mixed-method-access"
-message = "Attempting to call method `clear()` on a non-object type (`mixed`)."
-count = 1
-
-[[issues]]
-file = "app/controllers/DashBoardController.php"
-code = "mixed-method-access"
-message = "Attempting to call method `decodeJWT()` on a non-object type (`nonnull`)."
-count = 2
-
-[[issues]]
-file = "app/controllers/DashBoardController.php"
-code = "mixed-method-access"
-message = "Attempting to call method `delete()` on a non-object type (`mixed`)."
-count = 3
-
-[[issues]]
-file = "app/controllers/DashBoardController.php"
-code = "mixed-method-access"
-message = "Attempting to call method `destroy()` on a non-object type (`mixed`)."
-count = 1
-
-[[issues]]
-file = "app/controllers/DashBoardController.php"
-code = "mixed-method-access"
-message = "Attempting to call method `destroy()` on a non-object type (`nonnull`)."
-count = 1
-
-[[issues]]
-file = "app/controllers/DashBoardController.php"
-code = "mixed-method-access"
-message = "Attempting to call method `get()` on a non-object type (`mixed`)."
 count = 4
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
-code = "mixed-method-access"
-message = "Attempting to call method `get()` on a non-object type (`nonnull`)."
-count = 3
-
-[[issues]]
-file = "app/controllers/DashBoardController.php"
-code = "mixed-method-access"
-message = "Attempting to call method `getAll()` on a non-object type (`mixed`)."
-count = 2
-
-[[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "mixed-method-access"
 message = "Attempting to call method `getAllAttempts()` on a non-object type (`mixed`)."
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "mixed-method-access"
 message = "Attempting to call method `getAllParams()` on a non-object type (`mixed`)."
-count = 4
+count = 3
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
-code = "mixed-method-access"
-message = "Attempting to call method `getBaseUrl()` on a non-object type (`mixed`)."
-count = 1
-
-[[issues]]
-file = "app/controllers/DashBoardController.php"
-code = "mixed-method-access"
-message = "Attempting to call method `refreshUserSession()` on a non-object type (`mixed`)."
-count = 1
-
-[[issues]]
-file = "app/controllers/DashBoardController.php"
-code = "mixed-method-access"
-message = "Attempting to call method `refreshUserSession()` on a non-object type (`nonnull`)."
-count = 1
-
-[[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "mixed-method-access"
 message = "Attempting to call method `restoreAttempts()` on a non-object type (`mixed`)."
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
-code = "mixed-method-access"
-message = "Attempting to call method `revokeToken()` on a non-object type (`mixed`)."
-count = 1
-
-[[issues]]
-file = "app/controllers/DashBoardController.php"
-code = "mixed-method-access"
-message = "Attempting to call method `revokeToken()` on a non-object type (`nonnull`)."
-count = 1
-
-[[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "mixed-method-access"
 message = "Attempting to call method `set()` on a non-object type (`mixed`)."
-count = 4
+count = 3
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "mixed-method-access"
 message = "Attempting to call method `setUserSession()` on a non-object type (`mixed`)."
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "mixed-method-access"
 message = "Attempting to call method `string()` on a non-object type (`mixed`)."
-count = 4
+count = 3
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
-code = "mixed-method-access"
-message = "Attempting to call method `touchSessionActivity()` on a non-object type (`nonnull`)."
-count = 1
-
-[[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "mixed-operand"
 message = "Casting `mixed` to `bool`."
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
-code = "mixed-operand"
-message = "Invalid left operand: type `mixed` cannot be reliably used in string concatenation."
-count = 1
-
-[[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "mixed-operand"
 message = "Invalid middle operand: type `mixed` cannot be reliably used in string concatenation."
-count = 4
+count = 3
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "mixed-operand"
 message = "Invalid right operand: type `mixed` cannot be reliably used in string concatenation."
-count = 4
+count = 3
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "mixed-operand"
 message = "Left operand in `<=` comparison has `mixed` type."
 count = 2
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "mixed-operand"
 message = "Left operand in `<` comparison has `mixed` type."
 count = 2
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "mixed-operand"
 message = "Left operand in `>` comparison has `mixed` type."
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "mixed-operand"
 message = "Left operand in binary operation has type `mixed`."
 count = 3
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
-code = "mixed-operand"
-message = "Right operand in `&&` operation has `mixed` type."
-count = 1
-
-[[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "mixed-operand"
 message = "Right operand in `<` comparison has `mixed` type."
 count = 2
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "possibly-invalid-argument"
 message = 'Possible argument type mismatch for argument #2 of `versaWYS\kernel\Response::json`: expected `int`, but possibly received `int|string`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `InvalidArgumentException` in `app\controllers\DashBoardController::selectEmpresa`.'
+message = 'Potentially unhandled exception `InvalidArgumentException` in `app\controllers\DashBoardBase::selectEmpresa`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Twig\Error\LoaderError` in `app\controllers\DashBoardController::dashboard`.'
+message = 'Potentially unhandled exception `Twig\Error\LoaderError` in `app\controllers\DashBoardBase::dashboard`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Twig\Error\LoaderError` in `app\controllers\DashBoardController::login`.'
+message = 'Potentially unhandled exception `Twig\Error\LoaderError` in `app\controllers\DashBoardBase::login`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Twig\Error\LoaderError` in `app\controllers\DashBoardController::lostPassword`.'
+message = 'Potentially unhandled exception `Twig\Error\LoaderError` in `app\controllers\DashBoardBase::lostPassword`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Twig\Error\LoaderError` in `app\controllers\DashBoardController::perfilUser`.'
+message = 'Potentially unhandled exception `Twig\Error\LoaderError` in `app\controllers\DashBoardBase::perfilUser`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Twig\Error\LoaderError` in `app\controllers\DashBoardController::renderDataDeletion`.'
+message = 'Potentially unhandled exception `Twig\Error\LoaderError` in `app\controllers\DashBoardBase::renderDataDeletion`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Twig\Error\LoaderError` in `app\controllers\DashBoardController::renderPrivacyPolicy`.'
+message = 'Potentially unhandled exception `Twig\Error\LoaderError` in `app\controllers\DashBoardBase::renderPrivacyPolicy`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Twig\Error\LoaderError` in `app\controllers\DashBoardController::resetPassword`.'
+message = 'Potentially unhandled exception `Twig\Error\LoaderError` in `app\controllers\DashBoardBase::resetPassword`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Twig\Error\RuntimeError` in `app\controllers\DashBoardController::dashboard`.'
+message = 'Potentially unhandled exception `Twig\Error\RuntimeError` in `app\controllers\DashBoardBase::dashboard`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Twig\Error\RuntimeError` in `app\controllers\DashBoardController::login`.'
+message = 'Potentially unhandled exception `Twig\Error\RuntimeError` in `app\controllers\DashBoardBase::login`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Twig\Error\RuntimeError` in `app\controllers\DashBoardController::lostPassword`.'
+message = 'Potentially unhandled exception `Twig\Error\RuntimeError` in `app\controllers\DashBoardBase::lostPassword`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Twig\Error\RuntimeError` in `app\controllers\DashBoardController::perfilUser`.'
+message = 'Potentially unhandled exception `Twig\Error\RuntimeError` in `app\controllers\DashBoardBase::perfilUser`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Twig\Error\RuntimeError` in `app\controllers\DashBoardController::renderDataDeletion`.'
+message = 'Potentially unhandled exception `Twig\Error\RuntimeError` in `app\controllers\DashBoardBase::renderDataDeletion`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Twig\Error\RuntimeError` in `app\controllers\DashBoardController::renderPrivacyPolicy`.'
+message = 'Potentially unhandled exception `Twig\Error\RuntimeError` in `app\controllers\DashBoardBase::renderPrivacyPolicy`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Twig\Error\RuntimeError` in `app\controllers\DashBoardController::resetPassword`.'
+message = 'Potentially unhandled exception `Twig\Error\RuntimeError` in `app\controllers\DashBoardBase::resetPassword`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Twig\Error\SyntaxError` in `app\controllers\DashBoardController::dashboard`.'
+message = 'Potentially unhandled exception `Twig\Error\SyntaxError` in `app\controllers\DashBoardBase::dashboard`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Twig\Error\SyntaxError` in `app\controllers\DashBoardController::login`.'
+message = 'Potentially unhandled exception `Twig\Error\SyntaxError` in `app\controllers\DashBoardBase::login`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Twig\Error\SyntaxError` in `app\controllers\DashBoardController::lostPassword`.'
+message = 'Potentially unhandled exception `Twig\Error\SyntaxError` in `app\controllers\DashBoardBase::lostPassword`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Twig\Error\SyntaxError` in `app\controllers\DashBoardController::perfilUser`.'
+message = 'Potentially unhandled exception `Twig\Error\SyntaxError` in `app\controllers\DashBoardBase::perfilUser`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Twig\Error\SyntaxError` in `app\controllers\DashBoardController::renderDataDeletion`.'
+message = 'Potentially unhandled exception `Twig\Error\SyntaxError` in `app\controllers\DashBoardBase::renderDataDeletion`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Twig\Error\SyntaxError` in `app\controllers\DashBoardController::renderPrivacyPolicy`.'
+message = 'Potentially unhandled exception `Twig\Error\SyntaxError` in `app\controllers\DashBoardBase::renderPrivacyPolicy`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Twig\Error\SyntaxError` in `app\controllers\DashBoardController::resetPassword`.'
+message = 'Potentially unhandled exception `Twig\Error\SyntaxError` in `app\controllers\DashBoardBase::resetPassword`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\controllers\DashBoardController::resetPassword`.'
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\controllers\DashBoardBase::resetPassword`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\controllers\DashBoardController::selectEmpresa`.'
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\controllers\DashBoardBase::selectEmpresa`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/DashBoardController.php"
+file = "app/controllers/DashBoardBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `versaWYS\kernel\NotFound` in `app\controllers\DashBoardController::resetPassword`.'
+message = 'Potentially unhandled exception `versaWYS\kernel\NotFound` in `app\controllers\DashBoardBase::resetPassword`.'
 count = 1
 
 [[issues]]
@@ -853,213 +769,405 @@ message = 'Could not infer a precise return type for function `app\controllers\E
 count = 1
 
 [[issues]]
-file = "app/controllers/EmpresasController.php"
+file = "app/controllers/EmpresasBase.php"
 code = "impossible-condition"
 message = "This condition (type `false`) will always evaluate to false."
-count = 2
+count = 1
 
 [[issues]]
-file = "app/controllers/EmpresasController.php"
+file = "app/controllers/EmpresasBase.php"
 code = "mixed-argument"
 message = 'Invalid argument type for argument #1 of `app\models\Empresas::getEmpresaById`: expected `int`, but found `mixed`.'
-count = 2
-
-[[issues]]
-file = "app/controllers/EmpresasController.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `app\models\Empresas::getEmpresaByRut`: expected `string`, but found `mixed`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/EmpresasController.php"
+file = "app/controllers/EmpresasBase.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `app\models\Empresas::getModulesByEmpresa`: expected `int`, but found `mixed`.'
+message = 'Invalid argument type for argument #1 of `app\models\EmpresasBase::getEmpresaByRut`: expected `string`, but found `mixed`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/EmpresasController.php"
+file = "app/controllers/EmpresasBase.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `app\models\Empresas::saveModuloEmpresaAsociado`: expected `array<array-key, mixed>`, but found `mixed`.'
+message = 'Invalid argument type for argument #1 of `app\models\EmpresasBase::getModulesByEmpresa`: expected `int`, but found `mixed`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/EmpresasController.php"
+file = "app/controllers/EmpresasBase.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `app\models\Users::findUserByEmail`: expected `string`, but found `mixed`.'
+message = 'Invalid argument type for argument #1 of `app\models\EmpresasBase::saveModuloEmpresaAsociado`: expected `array<array-key, mixed>`, but found `mixed`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/EmpresasController.php"
+file = "app/controllers/EmpresasBase.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `app\models\Users::saveTokenResetPass`: expected `string`, but found `mixed`.'
+message = 'Invalid argument type for argument #1 of `app\models\UsersBase::findUserByEmail`: expected `string`, but found `mixed`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/EmpresasController.php"
+file = "app/controllers/EmpresasBase.php"
 code = "mixed-argument"
-message = "Invalid argument type for argument #1 of `array_key_exists`: expected `bool|float|int|string`, but found `mixed`."
+message = 'Invalid argument type for argument #1 of `app\models\UsersBase::saveTokenResetPass`: expected `string`, but found `mixed`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/EmpresasController.php"
+file = "app/controllers/EmpresasBase.php"
 code = "mixed-argument"
 message = "Invalid argument type for argument #1 of `count`: expected `Countable|array<array-key, mixed>`, but found `mixed`."
 count = 1
 
 [[issues]]
-file = "app/controllers/EmpresasController.php"
+file = "app/controllers/EmpresasBase.php"
 code = "mixed-argument"
 message = 'Invalid argument type for argument #1 of `versaWYS\kernel\GlobalControllers::__construct`: expected `Twig\Environment`, but found `mixed`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/EmpresasController.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `versaWYS\kernel\GlobalControllers::getParamsPaginate`: expected `versaWYS\kernel\Request`, but found `mixed`.'
-count = 1
-
-[[issues]]
-file = "app/controllers/EmpresasController.php"
+file = "app/controllers/EmpresasBase.php"
 code = "mixed-argument"
 message = "Invalid argument type for argument #2 of `sprintf`: expected `Stringable|null|scalar`, but found `mixed`."
 count = 1
 
 [[issues]]
-file = "app/controllers/EmpresasController.php"
+file = "app/controllers/EmpresasBase.php"
 code = "mixed-argument"
 message = "Invalid argument type for argument #3 of `sprintf`: expected `Stringable|null|scalar`, but found `mixed`."
 count = 1
 
 [[issues]]
-file = "app/controllers/EmpresasController.php"
+file = "app/controllers/EmpresasBase.php"
 code = "mixed-array-access"
 message = "Unsafe array access on type `mixed`."
 count = 9
 
 [[issues]]
-file = "app/controllers/EmpresasController.php"
+file = "app/controllers/EmpresasBase.php"
 code = "mixed-array-assignment"
 message = "Unsafe array assignment on type `mixed`."
 count = 6
 
 [[issues]]
-file = "app/controllers/EmpresasController.php"
+file = "app/controllers/EmpresasBase.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 5
+count = 3
 
 [[issues]]
-file = "app/controllers/EmpresasController.php"
-code = "mixed-method-access"
-message = "Attempting to call method `file()` on a non-object type (`mixed`)."
-count = 1
-
-[[issues]]
-file = "app/controllers/EmpresasController.php"
+file = "app/controllers/EmpresasBase.php"
 code = "mixed-method-access"
 message = "Attempting to call method `getAllParams()` on a non-object type (`mixed`)."
 count = 2
 
 [[issues]]
-file = "app/controllers/EmpresasController.php"
+file = "app/controllers/EmpresasBase.php"
 code = "mixed-method-access"
 message = "Attempting to call method `getBaseUrl()` on a non-object type (`mixed`)."
 count = 1
 
 [[issues]]
-file = "app/controllers/EmpresasController.php"
-code = "mixed-method-access"
-message = "Attempting to call method `getSize()` on a non-object type (`mixed`)."
-count = 1
-
-[[issues]]
-file = "app/controllers/EmpresasController.php"
-code = "mixed-method-access"
-message = "Attempting to call method `getType()` on a non-object type (`mixed`)."
-count = 2
-
-[[issues]]
-file = "app/controllers/EmpresasController.php"
+file = "app/controllers/EmpresasBase.php"
 code = "mixed-method-access"
 message = "Attempting to call method `integer()` on a non-object type (`mixed`)."
-count = 6
+count = 5
 
 [[issues]]
-file = "app/controllers/EmpresasController.php"
-code = "mixed-method-access"
-message = "Attempting to call method `moveToNewName()` on a non-object type (`mixed`)."
-count = 1
-
-[[issues]]
-file = "app/controllers/EmpresasController.php"
-code = "mixed-operand"
-message = "Invalid middle operand: type `mixed` cannot be reliably used in string concatenation."
-count = 3
-
-[[issues]]
-file = "app/controllers/EmpresasController.php"
+file = "app/controllers/EmpresasBase.php"
 code = "mixed-operand"
 message = "Invalid right operand: type `mixed` cannot be reliably used in string concatenation."
 count = 1
 
 [[issues]]
-file = "app/controllers/EmpresasController.php"
-code = "mixed-operand"
-message = "Left operand in `>` comparison has `mixed` type."
-count = 1
-
-[[issues]]
-file = "app/controllers/EmpresasController.php"
+file = "app/controllers/EmpresasBase.php"
 code = "possibly-false-argument"
 message = "Argument #2 of function `date` is possibly `false`, but parameter type `int|null` does not accept it."
 count = 1
 
 [[issues]]
-file = "app/controllers/EmpresasController.php"
+file = "app/controllers/EmpresasBase.php"
 code = "redundant-comparison"
 message = "Redundant `===` comparison: left-hand side is never identical to right-hand side."
-count = 3
-
-[[issues]]
-file = "app/controllers/EmpresasController.php"
-code = "redundant-logical-operation"
-message = "Redundant `||` operation: left operand is always falsy and right operand is always falsy."
 count = 1
 
 [[issues]]
-file = "app/controllers/EmpresasController.php"
+file = "app/controllers/EmpresasBase.php"
 code = "redundant-null-coalesce"
 message = "Redundant null coalesce: left-hand side can never be `null` or undefined."
 count = 2
 
 [[issues]]
-file = "app/controllers/EmpresasController.php"
+file = "app/controllers/EmpresasBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Twig\Error\LoaderError` in `app\controllers\EmpresasController::index`.'
+message = 'Potentially unhandled exception `Twig\Error\LoaderError` in `app\controllers\EmpresasBase::index`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/EmpresasController.php"
+file = "app/controllers/EmpresasBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Twig\Error\RuntimeError` in `app\controllers\EmpresasController::index`.'
+message = 'Potentially unhandled exception `Twig\Error\RuntimeError` in `app\controllers\EmpresasBase::index`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/EmpresasController.php"
+file = "app/controllers/EmpresasBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Twig\Error\SyntaxError` in `app\controllers\EmpresasController::index`.'
+message = 'Potentially unhandled exception `Twig\Error\SyntaxError` in `app\controllers\EmpresasBase::index`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/EmpresasController.php"
+file = "app/controllers/EmpresasBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\controllers\EmpresasController::getEmpresasPaginated`.'
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\controllers\EmpresasBase::getEmpresasPaginated`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/EmpresasController.php"
+file = "app/controllers/EmpresasBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\controllers\EmpresasController::getModulesEmpresa`.'
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\controllers\EmpresasBase::getModulesEmpresa`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/FrameworkController.php"
+code = "mixed-assignment"
+message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
+count = 1
+
+[[issues]]
+file = "app/controllers/FrameworkController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `Twig\Error\LoaderError` in `app\controllers\FrameworkController::correos`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/FrameworkController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `Twig\Error\LoaderError` in `app\controllers\FrameworkController::logs`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/FrameworkController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `Twig\Error\LoaderError` in `app\controllers\FrameworkController::redis`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/FrameworkController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `Twig\Error\RuntimeError` in `app\controllers\FrameworkController::correos`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/FrameworkController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `Twig\Error\RuntimeError` in `app\controllers\FrameworkController::logs`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/FrameworkController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `Twig\Error\RuntimeError` in `app\controllers\FrameworkController::redis`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/FrameworkController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `Twig\Error\SyntaxError` in `app\controllers\FrameworkController::correos`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/FrameworkController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `Twig\Error\SyntaxError` in `app\controllers\FrameworkController::logs`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/FrameworkController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `Twig\Error\SyntaxError` in `app\controllers\FrameworkController::redis`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/IncidenciasController.php"
+code = "invalid-argument"
+message = '''Invalid argument type for argument #1 of `app\models\Incidencias::listar`: expected `array{'estado'?: string, 'id_empresa'?: int, 'origen'?: string}`, but found `array<string('estado')|string('origen'), string>`.'''
+count = 1
+
+[[issues]]
+file = "app/controllers/IncidenciasController.php"
+code = "invalid-destructuring-source"
+message = "Invalid destructuring assignment: Cannot unpack type `mixed` into variables."
+count = 1
+
+[[issues]]
+file = "app/controllers/IncidenciasController.php"
+code = "invalid-return-statement"
+message = '''Invalid return type for function `app\controllers\IncidenciasController::usuario`: expected `array{'id'?: int, 'name'?: string}`, but found `array<array-key, mixed>`.'''
+count = 1
+
+[[issues]]
+file = "app/controllers/IncidenciasController.php"
+code = "invalid-type-cast"
+message = "Casting `mixed` to `array`."
+count = 1
+
+[[issues]]
+file = "app/controllers/IncidenciasController.php"
+code = "invalid-type-cast"
+message = "Casting type `null` to `array` will produce an empty array."
+count = 1
+
+[[issues]]
+file = "app/controllers/IncidenciasController.php"
+code = "mixed-argument"
+message = "Invalid argument type for argument #1 of `count`: expected `Countable|array<array-key, mixed>`, but found `nonnull`."
+count = 1
+
+[[issues]]
+file = "app/controllers/IncidenciasController.php"
+code = "mixed-argument"
+message = "Invalid argument type for argument #3 of `str_replace`: expected `array<('K.str_replace() extends array-key), Stringable|null|scalar>|string`, but found `mixed`."
+count = 1
+
+[[issues]]
+file = "app/controllers/IncidenciasController.php"
+code = "mixed-assignment"
+message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
+count = 3
+
+[[issues]]
+file = "app/controllers/IncidenciasController.php"
+code = "mixed-method-access"
+message = "Attempting to call method `getName()` on a non-object type (`mixed`)."
+count = 1
+
+[[issues]]
+file = "app/controllers/IncidenciasController.php"
+code = "mixed-method-access"
+message = "Attempting to call method `getTmpName()` on a non-object type (`mixed`)."
+count = 1
+
+[[issues]]
+file = "app/controllers/IncidenciasController.php"
+code = "mixed-operand"
+message = "Invalid right operand: type `mixed` cannot be reliably used in string concatenation."
+count = 1
+
+[[issues]]
+file = "app/controllers/IncidenciasController.php"
+code = "possibly-invalid-argument"
+message = "Possible argument type mismatch for argument #3 of `sprintf`: expected `Stringable|null|scalar`, but possibly received `array<array-key, string>|string`."
+count = 1
+
+[[issues]]
+file = "app/controllers/IncidenciasController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `Exception` in `app\controllers\IncidenciasController::adjuntar`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/IncidenciasController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `Random\RandomException` in `app\controllers\IncidenciasController::adjuntar`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/IncidenciasController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `Twig\Error\LoaderError` in `app\controllers\IncidenciasController::index`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/IncidenciasController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `Twig\Error\LoaderError` in `app\controllers\IncidenciasController::mesaAyuda`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/IncidenciasController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `Twig\Error\RuntimeError` in `app\controllers\IncidenciasController::index`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/IncidenciasController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `Twig\Error\RuntimeError` in `app\controllers\IncidenciasController::mesaAyuda`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/IncidenciasController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `Twig\Error\SyntaxError` in `app\controllers\IncidenciasController::index`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/IncidenciasController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `Twig\Error\SyntaxError` in `app\controllers\IncidenciasController::mesaAyuda`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/IncidenciasController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\controllers\IncidenciasController::__construct`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/IncidenciasController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `versaWYS\kernel\NotFound` in `app\controllers\IncidenciasController::adjuntarMia`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/IncidenciasController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `versaWYS\kernel\NotFound` in `app\controllers\IncidenciasController::adjuntarProveedor`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/IncidenciasController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `versaWYS\kernel\NotFound` in `app\controllers\IncidenciasController::adjuntoMio`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/IncidenciasController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `versaWYS\kernel\NotFound` in `app\controllers\IncidenciasController::entregar`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/IncidenciasController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `versaWYS\kernel\NotFound` in `app\controllers\IncidenciasController::estado`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/IncidenciasController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `versaWYS\kernel\NotFound` in `app\controllers\IncidenciasController::reintentar`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/IncidenciasController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `versaWYS\kernel\NotFound` in `app\controllers\IncidenciasController::responderMia`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/IncidenciasController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `versaWYS\kernel\NotFound` in `app\controllers\IncidenciasController::responderProveedor`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/IncidenciasController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `versaWYS\kernel\NotFound` in `app\controllers\IncidenciasController::verMia`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/IncidenciasController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `versaWYS\kernel\NotFound` in `app\controllers\IncidenciasController::ver`.'
 count = 1
 
 [[issues]]
@@ -1310,72 +1418,6 @@ count = 7
 
 [[issues]]
 file = "app/controllers/ModulesController.php"
-code = "docblock-type-mismatch"
-message = "Docblock return type `void` is incompatible with native return type `array<array-key, mixed>`."
-count = 3
-
-[[issues]]
-file = "app/controllers/ModulesController.php"
-code = "impossible-condition"
-message = "This condition (type `false`) will always evaluate to false."
-count = 2
-
-[[issues]]
-file = "app/controllers/ModulesController.php"
-code = "invalid-return-statement"
-message = '''Function `app\controllers\ModulesController::changeStatus` is declared to return 'void' but returns a value.'''
-count = 2
-
-[[issues]]
-file = "app/controllers/ModulesController.php"
-code = "invalid-return-statement"
-message = '''Function `app\controllers\ModulesController::getModulesPaginated` is declared to return 'void' but returns a value.'''
-count = 1
-
-[[issues]]
-file = "app/controllers/ModulesController.php"
-code = "invalid-return-statement"
-message = '''Function `app\controllers\ModulesController::saveModule` is declared to return 'void' but returns a value.'''
-count = 2
-
-[[issues]]
-file = "app/controllers/ModulesController.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `app\models\Modules::changeStatusSubModule`: expected `array<array-key, mixed>`, but found `mixed`.'
-count = 1
-
-[[issues]]
-file = "app/controllers/ModulesController.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `app\models\Modules::changeStatus`: expected `array<array-key, mixed>`, but found `mixed`.'
-count = 1
-
-[[issues]]
-file = "app/controllers/ModulesController.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `app\models\Modules::movePositionSubModule`: expected `array<array-key, mixed>`, but found `mixed`.'
-count = 1
-
-[[issues]]
-file = "app/controllers/ModulesController.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `app\models\Modules::movePosition`: expected `array<array-key, mixed>`, but found `mixed`.'
-count = 1
-
-[[issues]]
-file = "app/controllers/ModulesController.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `app\models\Modules::saveModule`: expected `array<array-key, mixed>`, but found `mixed`.'
-count = 1
-
-[[issues]]
-file = "app/controllers/ModulesController.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `app\models\Modules::saveSubModule`: expected `array<array-key, mixed>`, but found `mixed`.'
-count = 1
-
-[[issues]]
-file = "app/controllers/ModulesController.php"
 code = "mixed-argument"
 message = "Invalid argument type for argument #1 of `count`: expected `Countable|array<array-key, mixed>`, but found `mixed`."
 count = 2
@@ -1383,49 +1425,13 @@ count = 2
 [[issues]]
 file = "app/controllers/ModulesController.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `versaWYS\kernel\GlobalControllers::__construct`: expected `Twig\Environment`, but found `mixed`.'
+message = 'Invalid argument type for argument #1 of `versaWYS\kernel\helpers\Functions::sanitizeSvgContent`: expected `string`, but found `nonnull`.'
 count = 1
-
-[[issues]]
-file = "app/controllers/ModulesController.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `versaWYS\kernel\GlobalControllers::getParamsPaginate`: expected `versaWYS\kernel\Request`, but found `mixed`.'
-count = 2
-
-[[issues]]
-file = "app/controllers/ModulesController.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `versaWYS\kernel\helpers\Functions::sanitizeSvgContent`: expected `string`, but found `mixed`.'
-count = 1
-
-[[issues]]
-file = "app/controllers/ModulesController.php"
-code = "mixed-array-assignment"
-message = "Unsafe array assignment on type `mixed`."
-count = 3
 
 [[issues]]
 file = "app/controllers/ModulesController.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 8
-
-[[issues]]
-file = "app/controllers/ModulesController.php"
-code = "mixed-method-access"
-message = "Attempting to call method `getAllParams()` on a non-object type (`mixed`)."
-count = 6
-
-[[issues]]
-file = "app/controllers/ModulesController.php"
-code = "redundant-comparison"
-message = "Redundant `===` comparison: left-hand side is never identical to right-hand side."
-count = 4
-
-[[issues]]
-file = "app/controllers/ModulesController.php"
-code = "redundant-logical-operation"
-message = "Redundant `||` operation: left operand is always falsy and right operand is always falsy."
 count = 2
 
 [[issues]]
@@ -1501,6 +1507,36 @@ message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\
 count = 1
 
 [[issues]]
+file = "app/controllers/NotificacionesController.php"
+code = "invalid-type-cast"
+message = "Casting type `null` to `array` will produce an empty array."
+count = 1
+
+[[issues]]
+file = "app/controllers/NotificacionesController.php"
+code = "mixed-assignment"
+message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
+count = 1
+
+[[issues]]
+file = "app/controllers/NotificacionesController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `Twig\Error\LoaderError` in `app\controllers\NotificacionesController::index`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/NotificacionesController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `Twig\Error\RuntimeError` in `app\controllers\NotificacionesController::index`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/NotificacionesController.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `Twig\Error\SyntaxError` in `app\controllers\NotificacionesController::index`.'
+count = 1
+
+[[issues]]
 file = "app/controllers/PerfilController.php"
 code = "impossible-condition"
 message = "This condition (type `false`) will always evaluate to false."
@@ -1509,19 +1545,19 @@ count = 1
 [[issues]]
 file = "app/controllers/PerfilController.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `app\models\Perfil::changeState`: expected `array<array-key, mixed>`, but found `mixed`.'
+message = 'Invalid argument type for argument #1 of `app\models\PerfilBase::changeState`: expected `array<array-key, mixed>`, but found `mixed`.'
 count = 1
 
 [[issues]]
 file = "app/controllers/PerfilController.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `app\models\Perfil::savePerfilPermisos`: expected `array<array-key, mixed>`, but found `mixed`.'
+message = 'Invalid argument type for argument #1 of `app\models\PerfilBase::savePerfilPermisos`: expected `array<array-key, mixed>`, but found `mixed`.'
 count = 1
 
 [[issues]]
 file = "app/controllers/PerfilController.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `app\models\Perfil::savePerfil`: expected `array<array-key, mixed>`, but found `mixed`.'
+message = 'Invalid argument type for argument #1 of `app\models\PerfilBase::savePerfil`: expected `array<array-key, mixed>`, but found `mixed`.'
 count = 1
 
 [[issues]]
@@ -1621,273 +1657,237 @@ message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\
 count = 1
 
 [[issues]]
-file = "app/controllers/UsersController.php"
-code = "impossible-condition"
-message = "This condition (type `false`) will always evaluate to false."
+file = "app/controllers/UsersBase.php"
+code = "mixed-argument"
+message = 'Invalid argument type for argument #1 of `app\controllers\UsersBase::findManagedUser`: expected `string`, but found `mixed`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/UsersController.php"
+file = "app/controllers/UsersBase.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `app\controllers\UsersController::findManagedUser`: expected `string`, but found `mixed`.'
+message = 'Invalid argument type for argument #1 of `app\controllers\UsersBase::resolveRoleAndEmpresa`: expected `array<array-key, mixed>`, but found `mixed`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/UsersController.php"
+file = "app/controllers/UsersBase.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `app\controllers\UsersController::resolveRoleAndEmpresa`: expected `array<array-key, mixed>`, but found `mixed`.'
-count = 2
-
-[[issues]]
-file = "app/controllers/UsersController.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `app\models\Users::createUser`: expected `array<array-key, mixed>`, but found `mixed`.'
+message = 'Invalid argument type for argument #1 of `app\models\UsersBase::createUser`: expected `array<array-key, mixed>`, but found `mixed`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/UsersController.php"
+file = "app/controllers/UsersBase.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `app\models\Users::delete`: expected `string`, but found `mixed`.'
+message = 'Invalid argument type for argument #1 of `app\models\UsersBase::delete`: expected `string`, but found `mixed`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/UsersController.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `app\models\Users::findUserByEmail`: expected `string`, but found `mixed`.'
-count = 2
-
-[[issues]]
-file = "app/controllers/UsersController.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `app\models\Users::updatePasswordByTokenId`: expected `array<array-key, mixed>`, but found `mixed`.'
-count = 1
-
-[[issues]]
-file = "app/controllers/UsersController.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `app\models\Users::updateUser`: expected `array<array-key, mixed>`, but found `mixed`.'
-count = 1
-
-[[issues]]
-file = "app/controllers/UsersController.php"
+file = "app/controllers/UsersBase.php"
 code = "mixed-argument"
 message = "Invalid argument type for argument #1 of `count`: expected `Countable|array<array-key, mixed>`, but found `mixed`."
 count = 1
 
 [[issues]]
-file = "app/controllers/UsersController.php"
-code = "mixed-argument"
-message = "Invalid argument type for argument #1 of `finfo::file`: expected `string`, but found `mixed`."
-count = 1
-
-[[issues]]
-file = "app/controllers/UsersController.php"
+file = "app/controllers/UsersBase.php"
 code = "mixed-argument"
 message = 'Invalid argument type for argument #1 of `versaWYS\kernel\GlobalControllers::__construct`: expected `Twig\Environment`, but found `mixed`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/UsersController.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `versaWYS\kernel\GlobalControllers::getParamsPaginate`: expected `versaWYS\kernel\Request`, but found `mixed`.'
-count = 1
-
-[[issues]]
-file = "app/controllers/UsersController.php"
+file = "app/controllers/UsersBase.php"
 code = "mixed-argument"
 message = 'Invalid argument type for argument #1 of `versaWYS\kernel\helpers\Functions::hash`: expected `string`, but found `mixed`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/UsersController.php"
+file = "app/controllers/UsersBase.php"
 code = "mixed-argument"
 message = "Invalid argument type for argument #2 of `sprintf`: expected `Stringable|null|scalar`, but found `mixed`."
 count = 1
 
 [[issues]]
-file = "app/controllers/UsersController.php"
+file = "app/controllers/UsersBase.php"
 code = "mixed-argument"
 message = "Invalid argument type for argument #2 of `sprintf`: expected `Stringable|null|scalar`, but found `nonnull`."
 count = 1
 
 [[issues]]
-file = "app/controllers/UsersController.php"
+file = "app/controllers/UsersBase.php"
 code = "mixed-array-access"
 message = "Unsafe array access on type `mixed`."
-count = 10
+count = 4
 
 [[issues]]
-file = "app/controllers/UsersController.php"
+file = "app/controllers/UsersBase.php"
 code = "mixed-array-assignment"
 message = "Unsafe array assignment on type `mixed`."
-count = 7
+count = 5
 
 [[issues]]
-file = "app/controllers/UsersController.php"
+file = "app/controllers/UsersBase.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 6
+count = 3
 
 [[issues]]
-file = "app/controllers/UsersController.php"
+file = "app/controllers/UsersBase.php"
 code = "mixed-assignment"
 message = "Assigning `nonnull` type to a variable may lead to unexpected behavior."
 count = 2
 
 [[issues]]
-file = "app/controllers/UsersController.php"
-code = "mixed-method-access"
-message = "Attempting to call method `file()` on a non-object type (`mixed`)."
-count = 1
-
-[[issues]]
-file = "app/controllers/UsersController.php"
+file = "app/controllers/UsersBase.php"
 code = "mixed-method-access"
 message = "Attempting to call method `get()` on a non-object type (`mixed`)."
 count = 1
 
 [[issues]]
-file = "app/controllers/UsersController.php"
+file = "app/controllers/UsersBase.php"
 code = "mixed-method-access"
 message = "Attempting to call method `getAllParams()` on a non-object type (`mixed`)."
-count = 3
-
-[[issues]]
-file = "app/controllers/UsersController.php"
-code = "mixed-method-access"
-message = "Attempting to call method `getSize()` on a non-object type (`mixed`)."
 count = 1
 
 [[issues]]
-file = "app/controllers/UsersController.php"
-code = "mixed-method-access"
-message = "Attempting to call method `getTmpName()` on a non-object type (`mixed`)."
-count = 1
-
-[[issues]]
-file = "app/controllers/UsersController.php"
-code = "mixed-method-access"
-message = "Attempting to call method `moveToNewName()` on a non-object type (`mixed`)."
-count = 1
-
-[[issues]]
-file = "app/controllers/UsersController.php"
+file = "app/controllers/UsersBase.php"
 code = "mixed-method-access"
 message = "Attempting to call method `set()` on a non-object type (`mixed`)."
 count = 1
 
 [[issues]]
-file = "app/controllers/UsersController.php"
+file = "app/controllers/UsersBase.php"
 code = "mixed-method-access"
 message = "Attempting to call method `string()` on a non-object type (`mixed`)."
 count = 1
 
 [[issues]]
-file = "app/controllers/UsersController.php"
+file = "app/controllers/UsersBase.php"
+code = "mixed-operand"
+message = "Casting `mixed` to `bool`."
+count = 1
+
+[[issues]]
+file = "app/controllers/UsersBase.php"
 code = "mixed-operand"
 message = "Invalid left operand: type `mixed` cannot be reliably used in string concatenation."
 count = 1
 
 [[issues]]
-file = "app/controllers/UsersController.php"
-code = "mixed-operand"
-message = "Left operand in `>` comparison has `mixed` type."
-count = 1
-
-[[issues]]
-file = "app/controllers/UsersController.php"
-code = "possibly-false-argument"
-message = "Argument #2 of function `date` is possibly `false`, but parameter type `int|null` does not accept it."
-count = 1
-
-[[issues]]
-file = "app/controllers/UsersController.php"
-code = "redundant-comparison"
-message = "Redundant `===` comparison: left-hand side is never identical to right-hand side."
-count = 2
-
-[[issues]]
-file = "app/controllers/UsersController.php"
-code = "redundant-logical-operation"
-message = "Redundant `||` operation: left operand is always falsy and right operand is always falsy."
-count = 1
-
-[[issues]]
-file = "app/controllers/UsersController.php"
+file = "app/controllers/UsersBase.php"
 code = "redundant-null-coalesce"
 message = "Redundant null coalesce: left-hand side can never be `null` or undefined."
 count = 1
 
 [[issues]]
-file = "app/controllers/UsersController.php"
-code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Twig\Error\LoaderError` in `app\controllers\UsersController::editUserTemplate`.'
+file = "app/controllers/UsersBase.php"
+code = "too-many-arguments"
+message = 'Too many arguments provided for method `app\models\Users::findWithCompany`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/UsersController.php"
+file = "app/controllers/UsersBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Twig\Error\RuntimeError` in `app\controllers\UsersController::editUserTemplate`.'
+message = 'Potentially unhandled exception `Exception` in `app\controllers\UsersBase::updateAvatarById`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/UsersController.php"
+file = "app/controllers/UsersBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Twig\Error\SyntaxError` in `app\controllers\UsersController::editUserTemplate`.'
+message = 'Potentially unhandled exception `Twig\Error\LoaderError` in `app\controllers\UsersBase::editUserTemplate`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/UsersController.php"
+file = "app/controllers/UsersBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\controllers\UsersController::addUserTemplate`.'
+message = 'Potentially unhandled exception `Twig\Error\RuntimeError` in `app\controllers\UsersBase::editUserTemplate`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/UsersController.php"
+file = "app/controllers/UsersBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\controllers\UsersController::changePassword`.'
+message = 'Potentially unhandled exception `Twig\Error\SyntaxError` in `app\controllers\UsersBase::editUserTemplate`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/UsersController.php"
+file = "app/controllers/UsersBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\controllers\UsersController::deleteUser`.'
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\controllers\UsersBase::addUserTemplate`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/UsersController.php"
+file = "app/controllers/UsersBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\controllers\UsersController::editUserTemplate`.'
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\controllers\UsersBase::changePassword`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/UsersController.php"
+file = "app/controllers/UsersBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\controllers\UsersController::editUser`.'
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\controllers\UsersBase::correoEnUso`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/UsersController.php"
+file = "app/controllers/UsersBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\controllers\UsersController::findManagedUser`.'
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\controllers\UsersBase::deleteUser`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/UsersController.php"
+file = "app/controllers/UsersBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\controllers\UsersController::registerUser`.'
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\controllers\UsersBase::editUserTemplate`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/UsersController.php"
+file = "app/controllers/UsersBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\controllers\UsersController::updateAvatarById`.'
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\controllers\UsersBase::editUser`.'
 count = 1
 
 [[issues]]
-file = "app/controllers/UsersController.php"
+file = "app/controllers/UsersBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `versaWYS\kernel\NotFound` in `app\controllers\UsersController::editUserTemplate`.'
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\controllers\UsersBase::findManagedUser`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/UsersBase.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\controllers\UsersBase::registerUser`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/UsersBase.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\controllers\UsersBase::updateAvatarById`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/UsersBase.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `versaWYS\kernel\NotFound` in `app\controllers\UsersBase::editUserTemplate`.'
+count = 1
+
+[[issues]]
+file = "app/controllers/UsersBase.php"
+code = "unused-parameter"
+message = "Parameter `$clave` is never used."
+count = 1
+
+[[issues]]
+file = "app/controllers/UsersBase.php"
+code = "unused-parameter"
+message = "Parameter `$idEmpresa` is never used."
+count = 2
+
+[[issues]]
+file = "app/controllers/UsersBase.php"
+code = "unused-parameter"
+message = "Parameter `$idUsuario` is never used."
+count = 1
+
+[[issues]]
+file = "app/controllers/UsersBase.php"
+code = "unused-parameter"
+message = "Parameter `$propia` is never used."
 count = 1
 
 [[issues]]
@@ -1897,22 +1897,112 @@ message = "Left operand in `>` comparison might be `false` (type `false|int`)."
 count = 1
 
 [[issues]]
-file = "app/jobs/EnviarCorreo.php"
-code = "invalid-type-cast"
-message = "Casting `mixed` to `array`."
+file = "app/cron/SaludServidor.php"
+code = "less-specific-nested-return-statement"
+message = '''Returned type `array{'carga5': mixed, 'cola_atrasada': mixed, 'cola_atraso_s': int, 'cpus': positive-int, 'disco_libre_pct': float|null, 'fallos_1h': int, 'mem_disponible_kb': int|null, 'mem_total_kb': int|null}` is less specific than the declared return type `array<string, float|int|null|string>` for function `app\cron\SaludServidor::medir` due to nested 'mixed'.'''
+count = 1
+
+[[issues]]
+file = "app/cron/SaludServidor.php"
+code = "possibly-invalid-operand"
+message = "Possibly invalid type for left operand."
 count = 3
 
 [[issues]]
-file = "app/jobs/EnviarCorreo.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `versaWYS\kernel\versaTwig::__construct`: expected `array<string, mixed>`, but found `mixed`.'
+file = "app/cron/SaludServidor.php"
+code = "possibly-invalid-operand"
+message = "Possibly invalid type for right operand."
+count = 1
+
+[[issues]]
+file = "app/cron/SaludServidor.php"
+code = "possibly-null-operand"
+message = "Left operand in arithmetic operation might be `null` (type `float|int|null|string`)."
+count = 1
+
+[[issues]]
+file = "app/cron/SaludServidor.php"
+code = "possibly-null-operand"
+message = "Right operand in arithmetic operation might be `null` (type `float|int|null|string`)."
+count = 1
+
+[[issues]]
+file = "app/cron/SaludServidor.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `ArithmeticError` in `app\cron\SaludServidor::evaluar`.'
+count = 1
+
+[[issues]]
+file = "app/cron/SaludServidor.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `DivisionByZeroError` in `app\cron\SaludServidor::evaluar`.'
+count = 1
+
+[[issues]]
+file = "app/errors.php"
+code = "redundant-cast"
+message = "Redundant cast to `(array)`: the expression already has this type."
+count = 1
+
+[[issues]]
+file = "app/errors.php"
+code = "redundant-cast"
+message = "Redundant cast to `(string)`: the expression already has this type."
 count = 1
 
 [[issues]]
 file = "app/jobs/EnviarCorreo.php"
-code = "mixed-assignment"
-message = "Assigning `nonnull` type to a variable may lead to unexpected behavior."
+code = "invalid-type-cast"
+message = "Casting `mixed` to `array`."
+count = 6
+
+[[issues]]
+file = "app/jobs/EnviarCorreo.php"
+code = "less-specific-nested-argument-type"
+message = '''Argument type mismatch for argument #1 of `app\jobs\EnviarCorreo::normalizarLogo`: expected `list<array{'id': string, 'mime': string, 'path': string}>`, but provided type `list<mixed>` is less specific.'''
+count = 2
+
+[[issues]]
+file = "app/jobs/EnviarCorreo.php"
+code = "less-specific-nested-argument-type"
+message = 'Argument type mismatch for argument #4 of `app\services\MailService::enviarConAdjuntos`: expected `list<string>`, but provided type `non-empty-list<mixed>` is less specific.'
 count = 1
+
+[[issues]]
+file = "app/jobs/EnviarCorreo.php"
+code = "less-specific-nested-argument-type"
+message = '''Argument type mismatch for argument #5 of `app\services\MailService::enviar`: expected `list<array{'id': string, 'mime': string, 'path': string}>`, but provided type `list<mixed>` is less specific.'''
+count = 1
+
+[[issues]]
+file = "app/jobs/EnviarCorreo.php"
+code = "less-specific-nested-argument-type"
+message = 'Argument type mismatch for argument #6 of `app\services\MailService::enviarTemplate`: expected `list<string>`, but provided type `list<mixed>` is less specific.'
+count = 2
+
+[[issues]]
+file = "app/jobs/EnviarCorreo.php"
+code = "less-specific-nested-argument-type"
+message = 'Argument type mismatch for argument #6 of `app\services\MailService::enviar`: expected `list<string>`, but provided type `list<mixed>` is less specific.'
+count = 1
+
+[[issues]]
+file = "app/jobs/EnviarCorreo.php"
+code = "possibly-invalid-argument"
+message = '''Possible argument type mismatch for argument #1 of `app\services\MailService::enviarConAdjuntos`: expected `array{'email': string, 'name'?: string}`, but possibly received `array<array-key, mixed>`.'''
+count = 1
+
+[[issues]]
+file = "app/jobs/EnviarCorreo.php"
+code = "redundant-cast"
+message = "Redundant cast to `(string)`: the expression already has this type."
+count = 1
+
+[[issues]]
+file = "app/jobs/EnviarCorreo.php"
+code = "redundant-null-coalesce"
+message = "Redundant null coalesce: left-hand side can never be `null` or undefined."
+count = 3
 
 [[issues]]
 file = "app/jobs/EnviarCorreo.php"
@@ -1924,7 +2014,7 @@ count = 1
 file = "app/middleware/AuthMiddleware.php"
 code = "docblock-type-mismatch"
 message = "Docblock return type `array<array-key, mixed>|null` is incompatible with native return type `array<array-key, mixed>|true`."
-count = 3
+count = 1
 
 [[issues]]
 file = "app/middleware/AuthMiddleware.php"
@@ -1934,21 +2024,9 @@ count = 1
 
 [[issues]]
 file = "app/middleware/AuthMiddleware.php"
-code = "invalid-return-statement"
-message = 'Invalid return type for function `app\middleware\AuthMiddleware::validateAttemps`: expected `array<array-key, mixed>|null`, but found `true`.'
-count = 1
-
-[[issues]]
-file = "app/middleware/AuthMiddleware.php"
-code = "invalid-return-statement"
-message = 'Invalid return type for function `app\middleware\AuthMiddleware::validateParamsApplyResetPassword`: expected `array<array-key, mixed>|null`, but found `true`.'
-count = 1
-
-[[issues]]
-file = "app/middleware/AuthMiddleware.php"
 code = "mixed-argument"
 message = 'Invalid argument type for argument #1 of `versaWYS\kernel\helpers\Functions::validateParams`: expected `array<array-key, mixed>`, but found `mixed`.'
-count = 3
+count = 2
 
 [[issues]]
 file = "app/middleware/AuthMiddleware.php"
@@ -1960,13 +2038,13 @@ count = 1
 file = "app/middleware/AuthMiddleware.php"
 code = "mixed-array-access"
 message = "Unsafe array access on type `mixed`."
-count = 5
+count = 2
 
 [[issues]]
 file = "app/middleware/AuthMiddleware.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 8
+count = 4
 
 [[issues]]
 file = "app/middleware/AuthMiddleware.php"
@@ -1977,38 +2055,8 @@ count = 1
 [[issues]]
 file = "app/middleware/AuthMiddleware.php"
 code = "mixed-method-access"
-message = "Attempting to call method `get()` on a non-object type (`mixed`)."
-count = 3
-
-[[issues]]
-file = "app/middleware/AuthMiddleware.php"
-code = "mixed-method-access"
 message = "Attempting to call method `getAllParams()` on a non-object type (`mixed`)."
-count = 3
-
-[[issues]]
-file = "app/middleware/AuthMiddleware.php"
-code = "mixed-method-access"
-message = "Attempting to call method `getAttempts()` on a non-object type (`mixed`)."
-count = 1
-
-[[issues]]
-file = "app/middleware/AuthMiddleware.php"
-code = "mixed-method-access"
-message = "Attempting to call method `maximumAttempts()` on a non-object type (`mixed`)."
-count = 1
-
-[[issues]]
-file = "app/middleware/AuthMiddleware.php"
-code = "mixed-method-access"
-message = "Attempting to call method `setAttempts()` on a non-object type (`mixed`)."
-count = 1
-
-[[issues]]
-file = "app/middleware/AuthMiddleware.php"
-code = "mixed-method-access"
-message = "Attempting to call method `setAttemptsSession()` on a non-object type (`mixed`)."
-count = 1
+count = 2
 
 [[issues]]
 file = "app/middleware/AuthMiddleware.php"
@@ -2041,39 +2089,45 @@ message = "Attempting to call method `getAllParams()` on a non-object type (`mix
 count = 1
 
 [[issues]]
-file = "app/middleware/EmpresasMiddleware.php"
+file = "app/middleware/EmpresasMiddlewareBase.php"
 code = "mixed-argument"
 message = 'Invalid argument type for argument #1 of `versaWYS\kernel\helpers\Functions::validateParams`: expected `array<array-key, mixed>`, but found `mixed`.'
 count = 2
 
 [[issues]]
-file = "app/middleware/EmpresasMiddleware.php"
+file = "app/middleware/EmpresasMiddlewareBase.php"
 code = "mixed-array-assignment"
 message = "Unsafe array assignment on type `mixed`."
 count = 3
 
 [[issues]]
-file = "app/middleware/EmpresasMiddleware.php"
+file = "app/middleware/EmpresasMiddlewareBase.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
 count = 5
 
 [[issues]]
-file = "app/middleware/EmpresasMiddleware.php"
+file = "app/middleware/EmpresasMiddlewareBase.php"
 code = "mixed-method-access"
 message = "Attempting to call method `getAllParams()` on a non-object type (`mixed`)."
 count = 4
 
 [[issues]]
-file = "app/middleware/EmpresasMiddleware.php"
+file = "app/middleware/EmpresasMiddlewareBase.php"
 code = "mixed-method-access"
 message = "Attempting to call method `setParam()` on a non-object type (`mixed`)."
-count = 2
+count = 3
 
 [[issues]]
-file = "app/middleware/EmpresasMiddleware.php"
+file = "app/middleware/EmpresasMiddlewareBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\middleware\EmpresasMiddleware::validateSlugEmpresa`.'
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\middleware\EmpresasMiddlewareBase::validateSlugEmpresa`.'
+count = 1
+
+[[issues]]
+file = "app/middleware/EmpresasMiddlewareBase.php"
+code = "unused-parameter"
+message = "Parameter `$referencia` is never used."
 count = 1
 
 [[issues]]
@@ -2227,6 +2281,12 @@ message = "Attempting to call method `getName()` on a non-object type (`nonnull`
 count = 1
 
 [[issues]]
+file = "app/models/EmpresaCorreo.php"
+code = "mixed-operand"
+message = "Casting `mixed` to `bool`."
+count = 2
+
+[[issues]]
 file = "app/models/Empresa_modulo.php"
 code = "invalid-operand"
 message = "Invalid type `never` for right operand in string concatenation."
@@ -2264,105 +2324,9 @@ count = 1
 
 [[issues]]
 file = "app/models/Empresas.php"
-code = "invalid-return-statement"
-message = 'Invalid return type for function `app\models\Empresas::getEmpresasStats`: expected `array<array-key, mixed>`, but found `array<string, mixed>|null`.'
-count = 1
-
-[[issues]]
-file = "app/models/Empresas.php"
-code = "invalid-return-statement"
-message = 'Invalid return type for function `app\models\Empresas::saveEmpresa`: expected `int`, but found `int|null|string`.'
-count = 1
-
-[[issues]]
-file = "app/models/Empresas.php"
-code = "invalid-type-cast"
-message = "Casting `mixed` to `array`."
-count = 1
-
-[[issues]]
-file = "app/models/Empresas.php"
-code = "less-specific-argument"
-message = 'Argument type mismatch for argument #1 of `VersaORM\QueryBuilder::select`: expected `array<int, string>`, but provided type `array<array-key, mixed>` is less specific.'
-count = 1
-
-[[issues]]
-file = "app/models/Empresas.php"
-code = "less-specific-argument"
-message = 'Argument type mismatch for argument #2 of `VersaORM\QueryBuilder::whereRaw`: expected `array<int, mixed>`, but provided type `array<array-key, mixed>` is less specific.'
-count = 1
-
-[[issues]]
-file = "app/models/Empresas.php"
-code = "missing-override-attribute"
-message = 'Missing `#[Override]` attribute on overriding method `app\models\Empresas::validateSingleRule`.'
-count = 1
-
-[[issues]]
-file = "app/models/Empresas.php"
-code = "mixed-argument"
-message = "Invalid argument type for argument #1 of `json_decode`: expected `string`, but found `nonnull`."
-count = 1
-
-[[issues]]
-file = "app/models/Empresas.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `versaWYS\kernel\helpers\Functions::validarRut`: expected `string`, but found `mixed`.'
-count = 1
-
-[[issues]]
-file = "app/models/Empresas.php"
 code = "mixed-argument"
 message = 'Invalid argument type for argument #2 of `VersaORM\VersaModel::load`: expected `int|string`, but found `mixed`.'
-count = 5
-
-[[issues]]
-file = "app/models/Empresas.php"
-code = "mixed-array-access"
-message = "Unsafe array access on type `mixed`."
 count = 1
-
-[[issues]]
-file = "app/models/Empresas.php"
-code = "mixed-assignment"
-message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 1
-
-[[issues]]
-file = "app/models/Empresas.php"
-code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `app\models\Empresas::changeStatus`. Saw type `mixed`.'
-count = 1
-
-[[issues]]
-file = "app/models/Empresas.php"
-code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `app\models\Empresas::saveModuloEmpresaAsociado`. Saw type `mixed`.'
-count = 1
-
-[[issues]]
-file = "app/models/Empresas.php"
-code = "non-documented-property"
-message = 'Ambiguous property access: $created_at on class `app\models\Empresas`.'
-count = 1
-
-[[issues]]
-file = "app/models/Empresas.php"
-code = "non-documented-property"
-message = 'Ambiguous property access: $email on class `app\models\Empresas`.'
-count = 1
-
-[[issues]]
-file = "app/models/Empresas.php"
-code = "non-documented-property"
-message = 'Ambiguous property access: $estado on class `app\models\Empresas`.'
-count = 1
-
-[[issues]]
-file = "app/models/Empresas.php"
-code = "non-documented-property"
-message = 'Ambiguous property access: $id on class `app\models\Empresas`.'
-count = 2
 
 [[issues]]
 file = "app/models/Empresas.php"
@@ -2372,104 +2336,242 @@ count = 1
 
 [[issues]]
 file = "app/models/Empresas.php"
-code = "non-documented-property"
-message = 'Ambiguous property access: $nombre on class `app\models\Empresas`.'
-count = 1
-
-[[issues]]
-file = "app/models/Empresas.php"
-code = "non-documented-property"
-message = 'Ambiguous property access: $rut on class `app\models\Empresas`.'
-count = 2
-
-[[issues]]
-file = "app/models/Empresas.php"
-code = "non-documented-property"
-message = 'Ambiguous property access: $telefono on class `app\models\Empresas`.'
-count = 1
-
-[[issues]]
-file = "app/models/Empresas.php"
-code = "non-documented-property"
-message = 'Ambiguous property access: $token_empresa on class `app\models\Empresas`.'
-count = 1
-
-[[issues]]
-file = "app/models/Empresas.php"
-code = "non-documented-property"
-message = 'Ambiguous property access: $updated_at on class `app\models\Empresas`.'
-count = 1
-
-[[issues]]
-file = "app/models/Empresas.php"
-code = "nullable-return-statement"
-message = 'Function `app\models\Empresas::getEmpresasStats` is declared to return `array<array-key, mixed>` but possibly returns a nullable value (inferred as `array<string, mixed>|null`).'
-count = 1
-
-[[issues]]
-file = "app/models/Empresas.php"
-code = "nullable-return-statement"
-message = 'Function `app\models\Empresas::saveEmpresa` is declared to return `int` but possibly returns a nullable value (inferred as `int|null|string`).'
-count = 1
-
-[[issues]]
-file = "app/models/Empresas.php"
 code = "possible-method-access-on-null"
 message = "Attempting to call a method on `null`."
-count = 2
+count = 1
 
 [[issues]]
 file = "app/models/Empresas.php"
 code = "possibly-null-property-access"
 message = "Attempting to access a property on a possibly `null` value."
-count = 9
-
-[[issues]]
-file = "app/models/Empresas.php"
-code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Exception` in `app\models\Empresas::saveEmpresa`.'
-count = 1
-
-[[issues]]
-file = "app/models/Empresas.php"
-code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Exception` in `app\models\Empresas::saveModuloEmpresaAsociado`.'
-count = 1
-
-[[issues]]
-file = "app/models/Empresas.php"
-code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Random\RandomException` in `app\models\Empresas::saveEmpresa`.'
-count = 1
-
-[[issues]]
-file = "app/models/Empresas.php"
-code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\models\Empresas::changeStatus`.'
-count = 1
-
-[[issues]]
-file = "app/models/Empresas.php"
-code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\models\Empresas::getModulesByEmpresa`.'
-count = 1
-
-[[issues]]
-file = "app/models/Empresas.php"
-code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\models\Empresas::saveEmpresa`.'
-count = 1
-
-[[issues]]
-file = "app/models/Empresas.php"
-code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\models\Empresas::saveModuloEmpresaAsociado`.'
 count = 1
 
 [[issues]]
 file = "app/models/Empresas.php"
 code = "unhandled-thrown-type"
 message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\models\Empresas::updateLogo`.'
+count = 1
+
+[[issues]]
+file = "app/models/EmpresasBase.php"
+code = "invalid-return-statement"
+message = 'Invalid return type for function `app\models\EmpresasBase::saveEmpresa`: expected `int`, but found `int|null|string`.'
+count = 1
+
+[[issues]]
+file = "app/models/EmpresasBase.php"
+code = "invalid-type-cast"
+message = "Casting `mixed` to `array`."
+count = 1
+
+[[issues]]
+file = "app/models/EmpresasBase.php"
+code = "less-specific-argument"
+message = 'Argument type mismatch for argument #1 of `VersaORM\QueryBuilder::select`: expected `array<int, string>`, but provided type `array<array-key, mixed>` is less specific.'
+count = 1
+
+[[issues]]
+file = "app/models/EmpresasBase.php"
+code = "less-specific-argument"
+message = 'Argument type mismatch for argument #2 of `VersaORM\QueryBuilder::whereRaw`: expected `array<int, mixed>`, but provided type `array<array-key, mixed>` is less specific.'
+count = 1
+
+[[issues]]
+file = "app/models/EmpresasBase.php"
+code = "missing-override-attribute"
+message = 'Missing `#[Override]` attribute on overriding method `app\models\EmpresasBase::validateSingleRule`.'
+count = 1
+
+[[issues]]
+file = "app/models/EmpresasBase.php"
+code = "mixed-argument"
+message = "Invalid argument type for argument #1 of `json_decode`: expected `string`, but found `nonnull`."
+count = 1
+
+[[issues]]
+file = "app/models/EmpresasBase.php"
+code = "mixed-argument"
+message = 'Invalid argument type for argument #2 of `VersaORM\VersaModel::load`: expected `int|string`, but found `mixed`.'
+count = 4
+
+[[issues]]
+file = "app/models/EmpresasBase.php"
+code = "mixed-array-access"
+message = "Unsafe array access on type `mixed`."
+count = 1
+
+[[issues]]
+file = "app/models/EmpresasBase.php"
+code = "mixed-assignment"
+message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
+count = 1
+
+[[issues]]
+file = "app/models/EmpresasBase.php"
+code = "mixed-return-statement"
+message = 'Could not infer a precise return type for function `app\models\EmpresasBase::changeStatus`. Saw type `mixed`.'
+count = 1
+
+[[issues]]
+file = "app/models/EmpresasBase.php"
+code = "mixed-return-statement"
+message = 'Could not infer a precise return type for function `app\models\EmpresasBase::saveModuloEmpresaAsociado`. Saw type `mixed`.'
+count = 1
+
+[[issues]]
+file = "app/models/EmpresasBase.php"
+code = "non-documented-property"
+message = 'Ambiguous property access: $created_at on class `app\models\EmpresasBase`.'
+count = 1
+
+[[issues]]
+file = "app/models/EmpresasBase.php"
+code = "non-documented-property"
+message = 'Ambiguous property access: $email on class `app\models\EmpresasBase`.'
+count = 1
+
+[[issues]]
+file = "app/models/EmpresasBase.php"
+code = "non-documented-property"
+message = 'Ambiguous property access: $estado on class `app\models\EmpresasBase`.'
+count = 1
+
+[[issues]]
+file = "app/models/EmpresasBase.php"
+code = "non-documented-property"
+message = 'Ambiguous property access: $id on class `app\models\EmpresasBase`.'
+count = 2
+
+[[issues]]
+file = "app/models/EmpresasBase.php"
+code = "non-documented-property"
+message = 'Ambiguous property access: $nombre on class `app\models\EmpresasBase`.'
+count = 1
+
+[[issues]]
+file = "app/models/EmpresasBase.php"
+code = "non-documented-property"
+message = 'Ambiguous property access: $rut on class `app\models\EmpresasBase`.'
+count = 2
+
+[[issues]]
+file = "app/models/EmpresasBase.php"
+code = "non-documented-property"
+message = 'Ambiguous property access: $telefono on class `app\models\EmpresasBase`.'
+count = 1
+
+[[issues]]
+file = "app/models/EmpresasBase.php"
+code = "non-documented-property"
+message = 'Ambiguous property access: $token_empresa on class `app\models\EmpresasBase`.'
+count = 1
+
+[[issues]]
+file = "app/models/EmpresasBase.php"
+code = "non-documented-property"
+message = 'Ambiguous property access: $updated_at on class `app\models\EmpresasBase`.'
+count = 1
+
+[[issues]]
+file = "app/models/EmpresasBase.php"
+code = "nullable-return-statement"
+message = 'Function `app\models\EmpresasBase::saveEmpresa` is declared to return `int` but possibly returns a nullable value (inferred as `int|null|string`).'
+count = 1
+
+[[issues]]
+file = "app/models/EmpresasBase.php"
+code = "possible-method-access-on-null"
+message = "Attempting to call a method on `null`."
+count = 1
+
+[[issues]]
+file = "app/models/EmpresasBase.php"
+code = "possibly-null-property-access"
+message = "Attempting to access a property on a possibly `null` value."
+count = 8
+
+[[issues]]
+file = "app/models/EmpresasBase.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `Exception` in `app\models\EmpresasBase::saveEmpresa`.'
+count = 1
+
+[[issues]]
+file = "app/models/EmpresasBase.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `Exception` in `app\models\EmpresasBase::saveModuloEmpresaAsociado`.'
+count = 1
+
+[[issues]]
+file = "app/models/EmpresasBase.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `Random\RandomException` in `app\models\EmpresasBase::saveEmpresa`.'
+count = 1
+
+[[issues]]
+file = "app/models/EmpresasBase.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\models\EmpresasBase::changeStatus`.'
+count = 1
+
+[[issues]]
+file = "app/models/EmpresasBase.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\models\EmpresasBase::getModulesByEmpresa`.'
+count = 1
+
+[[issues]]
+file = "app/models/EmpresasBase.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\models\EmpresasBase::saveEmpresa`.'
+count = 1
+
+[[issues]]
+file = "app/models/EmpresasBase.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\models\EmpresasBase::saveModuloEmpresaAsociado`.'
+count = 1
+
+[[issues]]
+file = "app/models/Incidencias.php"
+code = "invalid-type-cast"
+message = "Casting type `null` to `array` will produce an empty array."
+count = 1
+
+[[issues]]
+file = "app/models/Incidencias.php"
+code = "less-specific-argument"
+message = '''Argument type mismatch for argument #1 of `VersaORM\QueryBuilder::insertGetId`: expected `array<string, mixed>`, but provided type `array{'created_at': mixed, 'estado': mixed, 'ocurrencias': mixed, 'updated_at': mixed, ...}` is less specific.'''
+count = 1
+
+[[issues]]
+file = "app/models/Incidencias.php"
+code = "less-specific-argument"
+message = '''Argument type mismatch for argument #1 of `VersaORM\QueryBuilder::insert`: expected `array<int, array<string, mixed>>|array<string, mixed>`, but provided type `array{'created_at': mixed, 'id_incidencia': mixed, ...}` is less specific.'''
+count = 1
+
+[[issues]]
+file = "app/models/Incidencias.php"
+code = "less-specific-return-statement"
+message = 'Returned type `array<array-key, mixed>` is less specific than the declared return type `array<string, int>` for function `app\models\Incidencias::pendientes`.'
+count = 1
+
+[[issues]]
+file = "app/models/Incidencias.php"
+code = "mixed-operand"
+message = "Invalid right operand: type `nonnull` cannot be reliably used in string concatenation."
+count = 1
+
+[[issues]]
+file = "app/models/Incidencias.php"
+code = "possibly-invalid-argument"
+message = '''Possible argument type mismatch for argument #3 of `app\models\Notificaciones::avisar`: expected `array{'id_usuario'?: int, 'mensaje'?: string, 'nivel'?: string, 'permiso'?: string, 'tipo': string, 'titulo': string, 'url'?: string}`, but possibly received `array{'id_usuario'?: int, 'nivel': string('aviso'), 'permiso': null, 'tipo': string('incidencia'), 'titulo': truthy-string, 'url': string('/admin/incidencias')|string('/admin/suscripcion')}`.'''
+count = 1
+
+[[issues]]
+file = "app/models/Incidencias.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\models\Incidencias::registrar`.'
 count = 1
 
 [[issues]]
@@ -2917,6 +3019,102 @@ message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\
 count = 1
 
 [[issues]]
+file = "app/models/Notificaciones.php"
+code = "invalid-type-cast"
+message = "Casting `mixed` to `array`."
+count = 1
+
+[[issues]]
+file = "app/models/Notificaciones.php"
+code = "invalid-type-cast"
+message = "Casting type `null` to `array` will produce an empty array."
+count = 2
+
+[[issues]]
+file = "app/models/Notificaciones.php"
+code = "less-specific-argument"
+message = 'Argument type mismatch for argument #2 of `VersaORM\QueryBuilder::whereIn`: expected `array<int, mixed>`, but provided type `non-empty-array<array-key, mixed>` is less specific.'
+count = 2
+
+[[issues]]
+file = "app/models/Notificaciones.php"
+code = "less-specific-nested-argument-type"
+message = "Argument type mismatch for argument #1 of `array_column`: expected `array<array-key, array<string('url_submenu'), ('V.array_column() extends mixed)>|object>|list<array<string('url_submenu'), ('V.array_column() extends mixed)>|object>`, but provided type `array<array-key, mixed>` is less specific."
+count = 1
+
+[[issues]]
+file = "app/models/Notificaciones.php"
+code = "less-specific-nested-argument-type"
+message = "Argument type mismatch for argument #1 of `array_diff`: expected `array<array-key, truthy-string>`, but provided type `array<array-key, mixed>` is less specific."
+count = 1
+
+[[issues]]
+file = "app/models/Notificaciones.php"
+code = "less-specific-nested-argument-type"
+message = "Argument type mismatch for argument #1 of `array_sum`: expected `array<array-key, numeric>`, but provided type `array<array-key, mixed>` is less specific."
+count = 1
+
+[[issues]]
+file = "app/models/Notificaciones.php"
+code = "mixed-argument"
+message = "Invalid argument type for argument #1 of `htmlspecialchars`: expected `string`, but found `mixed`."
+count = 1
+
+[[issues]]
+file = "app/models/Notificaciones.php"
+code = "mixed-assignment"
+message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
+count = 3
+
+[[issues]]
+file = "app/models/Notificaciones.php"
+code = "redundant-cast"
+message = "Redundant cast to `(string)`: the expression already has this type."
+count = 1
+
+[[issues]]
+file = "app/models/Notificaciones.php"
+code = "template-constraint-violation"
+message = "Argument type mismatch for template `V`."
+count = 1
+
+[[issues]]
+file = "app/models/Notificaciones.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\models\Notificaciones::avisar`.'
+count = 1
+
+[[issues]]
+file = "app/models/Notificaciones.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\models\Notificaciones::cambiarCorreo`.'
+count = 1
+
+[[issues]]
+file = "app/models/Notificaciones.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\models\Notificaciones::limpiar`.'
+count = 1
+
+[[issues]]
+file = "app/models/Notificaciones.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\models\Notificaciones::marcarLeidas`.'
+count = 1
+
+[[issues]]
+file = "app/models/Notificaciones.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\models\Notificaciones::resolver`.'
+count = 1
+
+[[issues]]
+file = "app/models/Notificaciones.php"
+code = "unused-parameter"
+message = "Parameter `$clave` is never used."
+count = 1
+
+[[issues]]
 file = "app/models/Pagination.php"
 code = "less-specific-argument"
 message = 'Argument type mismatch for argument #1 of `VersaORM\QueryBuilder::select`: expected `array<int, string>`, but provided type `array<array-key, mixed>` is less specific.'
@@ -2929,417 +3127,435 @@ message = 'Argument type mismatch for argument #2 of `VersaORM\QueryBuilder::whe
 count = 1
 
 [[issues]]
-file = "app/models/Perfil.php"
-code = "invalid-iterator"
-message = "The expression provided to `foreach` is not iterable. It resolved to type `mixed`, which is not iterable."
-count = 2
-
-[[issues]]
-file = "app/models/Perfil.php"
+file = "app/models/PerfilBase.php"
 code = "mixed-argument"
 message = 'Invalid argument type for argument #2 of `VersaORM\VersaModel::load`: expected `int|string`, but found `mixed`.'
 count = 2
 
 [[issues]]
-file = "app/models/Perfil.php"
-code = "mixed-argument"
-message = "Invalid argument type for argument #2 of `array_key_exists`: expected `array<array-key, mixed>`, but found `mixed`."
-count = 3
-
-[[issues]]
-file = "app/models/Perfil.php"
+file = "app/models/PerfilBase.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 4
+count = 1
 
 [[issues]]
-file = "app/models/Perfil.php"
+file = "app/models/PerfilBase.php"
 code = "mixed-operand"
 message = "Right operand in `&&` operation has `mixed` type."
 count = 1
 
 [[issues]]
-file = "app/models/Perfil.php"
+file = "app/models/PerfilBase.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `app\models\Perfil::changeState`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `app\models\PerfilBase::changeState`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
-file = "app/models/Perfil.php"
+file = "app/models/PerfilBase.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `app\models\Perfil::getPerfilPermisos`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `app\models\PerfilBase::getPerfilPermisos`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
-file = "app/models/Perfil.php"
+file = "app/models/PerfilBase.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `app\models\Perfil::savePerfilPermisos`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `app\models\PerfilBase::savePerfilPermisos`. Saw type `mixed`.'
 count = 2
 
 [[issues]]
-file = "app/models/Perfil.php"
+file = "app/models/PerfilBase.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `app\models\Perfil::savePerfil`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `app\models\PerfilBase::savePerfil`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
-file = "app/models/Perfil.php"
+file = "app/models/PerfilBase.php"
 code = "non-documented-property"
-message = 'Ambiguous property access: $estado on class `app\models\Perfil`.'
+message = 'Ambiguous property access: $estado on class `app\models\PerfilBase`.'
 count = 3
 
 [[issues]]
-file = "app/models/Perfil.php"
+file = "app/models/PerfilBase.php"
 code = "non-documented-property"
-message = 'Ambiguous property access: $id on class `app\models\Perfil`.'
+message = 'Ambiguous property access: $id on class `app\models\PerfilBase`.'
 count = 4
 
 [[issues]]
-file = "app/models/Perfil.php"
+file = "app/models/PerfilBase.php"
 code = "non-documented-property"
-message = 'Ambiguous property access: $id_empresa on class `app\models\Perfil`.'
+message = 'Ambiguous property access: $id_empresa on class `app\models\PerfilBase`.'
 count = 3
 
 [[issues]]
-file = "app/models/Perfil.php"
+file = "app/models/PerfilBase.php"
 code = "non-documented-property"
-message = 'Ambiguous property access: $menu_id on class `app\models\Perfil`.'
+message = 'Ambiguous property access: $menu_id on class `app\models\PerfilBase`.'
 count = 2
 
 [[issues]]
-file = "app/models/Perfil.php"
+file = "app/models/PerfilBase.php"
 code = "non-documented-property"
-message = 'Ambiguous property access: $nombre on class `app\models\Perfil`.'
+message = 'Ambiguous property access: $nombre on class `app\models\PerfilBase`.'
 count = 2
 
 [[issues]]
-file = "app/models/Perfil.php"
+file = "app/models/PerfilBase.php"
 code = "non-documented-property"
-message = 'Ambiguous property access: $pagina_inicio on class `app\models\Perfil`.'
+message = 'Ambiguous property access: $pagina_inicio on class `app\models\PerfilBase`.'
 count = 2
 
 [[issues]]
-file = "app/models/Perfil.php"
+file = "app/models/PerfilBase.php"
 code = "non-documented-property"
-message = 'Ambiguous property access: $perfil_id on class `app\models\Perfil`.'
+message = 'Ambiguous property access: $perfil_id on class `app\models\PerfilBase`.'
 count = 2
 
 [[issues]]
-file = "app/models/Perfil.php"
+file = "app/models/PerfilBase.php"
 code = "non-documented-property"
-message = 'Ambiguous property access: $submenu_id on class `app\models\Perfil`.'
+message = 'Ambiguous property access: $submenu_id on class `app\models\PerfilBase`.'
 count = 2
 
 [[issues]]
-file = "app/models/Perfil.php"
-code = "possible-method-access-on-null"
-message = "Attempting to call a method on `null`."
-count = 1
-
-[[issues]]
-file = "app/models/Perfil.php"
-code = "possibly-null-property-access"
-message = "Attempting to access a property on a possibly `null` value."
-count = 1
-
-[[issues]]
-file = "app/models/Perfil.php"
+file = "app/models/PerfilBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\models\Perfil::changeState`.'
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\models\PerfilBase::changeState`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/PerfilBase.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `versaWYS\kernel\NotFound` in `app\models\PerfilBase::savePerfilPermisos`.'
+count = 1
+
+[[issues]]
+file = "app/models/Tabla.php"
+code = "invalid-array-element"
+message = "Cannot use spread operator on non-iterable type `mixed`."
+count = 1
+
+[[issues]]
+file = "app/models/Tabla.php"
+code = "less-specific-argument"
+message = 'Argument type mismatch for argument #2 of `VersaORM\VersaModel::getAll`: expected `array<int, mixed>`, but provided type `array<array-key, mixed>` is less specific.'
+count = 1
+
+[[issues]]
+file = "app/models/Tabla.php"
+code = "mixed-operand"
+message = "Left operand in spaceship comparison (`<=>`) has `mixed` type."
+count = 1
+
+[[issues]]
+file = "app/models/Tabla.php"
+code = "mixed-operand"
+message = "Right operand in spaceship comparison (`<=>`) has `mixed` type."
+count = 1
+
+[[issues]]
+file = "app/models/UsersBase.php"
 code = "less-specific-argument"
 message = 'Argument type mismatch for argument #1 of `VersaORM\QueryBuilder::select`: expected `array<int, string>`, but provided type `array<array-key, mixed>` is less specific.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `app\models\Users::setPerfilUser`: expected `int`, but found `truthy-mixed`.'
+message = 'Invalid argument type for argument #1 of `app\models\UsersBase::setPerfilUser`: expected `int`, but found `truthy-mixed`.'
 count = 2
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `app\models\Users::setUpdatePassword`: expected `string`, but found `mixed`.'
+message = 'Invalid argument type for argument #1 of `app\models\UsersBase::setUpdatePassword`: expected `string`, but found `mixed`.'
 count = 3
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "mixed-argument"
 message = 'Invalid argument type for argument #2 of `VersaORM\VersaModel::load`: expected `int|string`, but found `mixed`.'
 count = 3
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "mixed-argument"
 message = "Invalid argument type for argument #2 of `sprintf`: expected `Stringable|null|scalar`, but found `nonnull`."
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "mixed-assignment"
 message = "Assigning `nonnull` type to a variable may lead to unexpected behavior."
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `app\models\Users::createUser`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `app\models\UsersBase::createUser`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `app\models\Users::delete`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `app\models\UsersBase::delete`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `app\models\Users::updateAvatar`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `app\models\UsersBase::updateAvatar`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `app\models\Users::updatePassworById`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `app\models\UsersBase::updatePassworById`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `app\models\Users::updatePasswordByTokenId`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `app\models\UsersBase::updatePasswordByTokenId`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `app\models\Users::updateUser`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `app\models\UsersBase::updateUser`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "non-documented-property"
-message = 'Ambiguous property access: $avatar on class `app\models\Users`.'
+message = 'Ambiguous property access: $avatar on class `app\models\UsersBase`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "non-documented-property"
-message = 'Ambiguous property access: $created_at on class `app\models\Users`.'
+message = 'Ambiguous property access: $created_at on class `app\models\UsersBase`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "non-documented-property"
-message = 'Ambiguous property access: $email on class `app\models\Users`.'
+message = 'Ambiguous property access: $email on class `app\models\UsersBase`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "non-documented-property"
 message = 'Ambiguous property access: $expiration_pass on class `VersaORM\VersaModel`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "non-documented-property"
-message = 'Ambiguous property access: $expiration_pass on class `app\models\Users`.'
-count = 4
+message = 'Ambiguous property access: $expiration_pass on class `app\models\UsersBase`.'
+count = 3
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "non-documented-property"
 message = 'Ambiguous property access: $id on class `VersaORM\VersaModel`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "non-documented-property"
-message = 'Ambiguous property access: $id on class `app\models\Users`.'
+message = 'Ambiguous property access: $id on class `app\models\UsersBase`.'
 count = 5
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "non-documented-property"
 message = 'Ambiguous property access: $id_empresa on class `VersaORM\VersaModel`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "non-documented-property"
-message = 'Ambiguous property access: $id_empresa on class `app\models\Users`.'
+message = 'Ambiguous property access: $id_empresa on class `app\models\UsersBase`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "non-documented-property"
 message = 'Ambiguous property access: $id_perfil on class `VersaORM\VersaModel`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "non-documented-property"
-message = 'Ambiguous property access: $id_perfil on class `app\models\Users`.'
+message = 'Ambiguous property access: $id_perfil on class `app\models\UsersBase`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "non-documented-property"
-message = 'Ambiguous property access: $last_login on class `app\models\Users`.'
+message = 'Ambiguous property access: $last_login on class `app\models\UsersBase`.'
 count = 3
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "non-documented-property"
 message = 'Ambiguous property access: $name on class `VersaORM\VersaModel`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "non-documented-property"
-message = 'Ambiguous property access: $name on class `app\models\Users`.'
+message = 'Ambiguous property access: $name on class `app\models\UsersBase`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "non-documented-property"
 message = 'Ambiguous property access: $password on class `VersaORM\VersaModel`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "non-documented-property"
-message = 'Ambiguous property access: $password on class `app\models\Users`.'
-count = 5
+message = 'Ambiguous property access: $password on class `app\models\UsersBase`.'
+count = 4
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "non-documented-property"
 message = 'Ambiguous property access: $restore_token on class `VersaORM\VersaModel`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
-code = "non-documented-property"
-message = 'Ambiguous property access: $restore_token on class `app\models\Users`.'
-count = 1
-
-[[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "non-documented-property"
 message = 'Ambiguous property access: $role on class `VersaORM\VersaModel`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "non-documented-property"
-message = 'Ambiguous property access: $role on class `app\models\Users`.'
+message = 'Ambiguous property access: $role on class `app\models\UsersBase`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "non-documented-property"
-message = 'Ambiguous property access: $status on class `app\models\Users`.'
+message = 'Ambiguous property access: $status on class `app\models\UsersBase`.'
 count = 3
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "non-documented-property"
-message = 'Ambiguous property access: $tokenid on class `app\models\Users`.'
+message = 'Ambiguous property access: $tokenid on class `app\models\UsersBase`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "non-documented-property"
 message = 'Ambiguous property access: $updated_at on class `VersaORM\VersaModel`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "non-documented-property"
-message = 'Ambiguous property access: $updated_at on class `app\models\Users`.'
+message = 'Ambiguous property access: $updated_at on class `app\models\UsersBase`.'
 count = 3
 
 [[issues]]
-file = "app/models/Users.php"
-code = "possible-method-access-on-null"
-message = "Attempting to call a method on `null`."
-count = 9
-
-[[issues]]
-file = "app/models/Users.php"
-code = "possibly-false-argument"
-message = "Argument #2 of function `date` is possibly `false`, but parameter type `int|null` does not accept it."
+file = "app/models/UsersBase.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `Random\RandomException` in `app\models\UsersBase::createUser`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
-code = "possibly-null-property-access"
-message = "Attempting to access a property on a possibly `null` value."
-count = 28
-
-[[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Random\RandomException` in `app\models\Users::createUser`.'
+message = 'Potentially unhandled exception `Random\RandomException` in `app\models\UsersBase::newResetToken`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `Random\RandomException` in `app\models\Users::newResetToken`.'
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\models\UsersBase::createUser`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\models\Users::createUser`.'
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\models\UsersBase::rehashPassword`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\models\Users::rehashPassword`.'
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\models\UsersBase::saveTokenResetPass`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\models\Users::saveTokenResetPass`.'
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\models\UsersBase::updateLastLogin`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\models\Users::updateLastLogin`.'
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\models\UsersBase::updatePassworById`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\models\Users::updatePassworById`.'
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\models\UsersBase::updatePasswordByTokenId`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\models\Users::updatePasswordByTokenId`.'
+message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\models\UsersBase::updateUser`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\models\Users::updatePassword`.'
+message = 'Potentially unhandled exception `versaWYS\kernel\NotFound` in `app\models\UsersBase::delete`.'
 count = 1
 
 [[issues]]
-file = "app/models/Users.php"
+file = "app/models/UsersBase.php"
 code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `VersaORM\VersaORMException` in `app\models\Users::updateUser`.'
+message = 'Potentially unhandled exception `versaWYS\kernel\NotFound` in `app\models\UsersBase::rehashPassword`.'
+count = 1
+
+[[issues]]
+file = "app/models/UsersBase.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `versaWYS\kernel\NotFound` in `app\models\UsersBase::updateAvatar`.'
+count = 1
+
+[[issues]]
+file = "app/models/UsersBase.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `versaWYS\kernel\NotFound` in `app\models\UsersBase::updateLastLogin`.'
+count = 1
+
+[[issues]]
+file = "app/models/UsersBase.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `versaWYS\kernel\NotFound` in `app\models\UsersBase::updatePassworById`.'
+count = 1
+
+[[issues]]
+file = "app/models/UsersBase.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `versaWYS\kernel\NotFound` in `app\models\UsersBase::updatePasswordByTokenId`.'
+count = 1
+
+[[issues]]
+file = "app/models/UsersBase.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `versaWYS\kernel\NotFound` in `app\models\UsersBase::updateUser`.'
 count = 1
 
 [[issues]]
@@ -3571,7 +3787,85 @@ message = "Assigning `mixed` type to a variable may lead to unexpected behavior.
 count = 1
 
 [[issues]]
-file = "app/services/DatabaseQueryService.php"
-code = "mixed-method-access"
-message = "Attempting to call method `exec()` on a non-object type (`mixed`)."
+file = "app/services/MailService.php"
+code = "less-specific-argument"
+message = '''Argument type mismatch for argument #2 of `versaWYS\kernel\versaTwig::renderDirect`: expected `array<string, mixed>`, but provided type `array{'content': string, 'copyright': non-empty-string, 'title': string, 'url_logo': string, ...}` is less specific.'''
+count = 1
+
+[[issues]]
+file = "app/services/MailService.php"
+code = "less-specific-argument"
+message = 'Argument type mismatch for argument #2 of `versaWYS\kernel\versaTwig::render`: expected `array<string, mixed>`, but provided type `array<array-key, mixed>` is less specific.'
+count = 1
+
+[[issues]]
+file = "app/services/MailService.php"
+code = "mixed-array-access"
+message = "Unsafe array access on type `mixed`."
+count = 2
+
+[[issues]]
+file = "app/services/MailService.php"
+code = "mixed-assignment"
+message = "Assigning `nonnull` type to a variable may lead to unexpected behavior."
+count = 1
+
+[[issues]]
+file = "app/services/MailService.php"
+code = "possibly-invalid-argument"
+message = '''Possible argument type mismatch for argument #2 of `app\services\MailService::conLogo`: expected `list<array{'id': string, 'mime': string, 'path': string}>`, but possibly received `array<array-key, mixed>`.'''
+count = 1
+
+[[issues]]
+file = "app/services/MailService.php"
+code = "redundant-cast"
+message = "Redundant cast to `(string)`: the expression already has this type."
+count = 3
+
+[[issues]]
+file = "app/services/MailService.php"
+code = "redundant-condition-given-docblock-type"
+message = "Redundant null coalesce: left-hand side can never be `null` or undefined."
+count = 1
+
+[[issues]]
+file = "app/services/MailService.php"
+code = "redundant-null-coalesce"
+message = "Redundant null coalesce: left-hand side can never be `null` or undefined."
+count = 1
+
+[[issues]]
+file = "app/services/MailService.php"
+code = "reference-to-undefined-variable"
+message = "Reference created from a previously undefined variable `$coincidencias`."
+count = 1
+
+[[issues]]
+file = "app/services/MailService.php"
+code = "unhandled-thrown-type"
+message = "Potentially unhandled exception `Exception` in `{closure:app/services/MailService.php:156:36}`."
+count = 1
+
+[[issues]]
+file = "app/services/MailService.php"
+code = "unhandled-thrown-type"
+message = "Potentially unhandled exception `Exception` in `{closure:app/services/MailService.php:184:36}`."
+count = 1
+
+[[issues]]
+file = "app/services/MailService.php"
+code = "unhandled-thrown-type"
+message = "Potentially unhandled exception `Exception` in `{closure:app/services/MailService.php:305:36}`."
+count = 1
+
+[[issues]]
+file = "app/services/MailService.php"
+code = "unhandled-thrown-type"
+message = "Potentially unhandled exception `Exception` in `{closure:app/services/MailService.php:71:37}`."
+count = 1
+
+[[issues]]
+file = "app/services/MailService.php"
+code = "unhandled-thrown-type"
+message = 'Potentially unhandled exception `Throwable` in `app\services\MailService::intentar`.'
 count = 1

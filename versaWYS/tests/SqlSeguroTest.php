@@ -97,4 +97,12 @@ const SQL_REVISADAS = [
     'models/UsersBase.php::getUsersPaginate::$filter',
     'models/UsersBase.php::getUsersPaginate::$order',
     'services/DatabaseQueryService.php::run::$trimmed',
+    // Módulo de incidencias y notificaciones portado desde anima (2026-12-11), donde ya estaban revisadas: los
+    // fragmentos son fijos y los valores van como parámetros
+    'models/Incidencias.php::listar::$sql',
+    'models/Notificaciones.php::porCorreo::$condiciones',
+    'models/Notificaciones.php::contador::$sql',
+    'models/Notificaciones.php::ultimas::$cantidad',
+    'models/Notificaciones.php::marcarLeidas::$filtro',
+    'models/Tabla.php::paginar::$p,$sql,$where',
 ];

@@ -34,23 +34,33 @@
     },
     "minimum-stability": "stable",
     "scripts": {
-        "post-create-project-cmd": [
-            "@php versaCLI config:init"
-        ],
-        "mago:fmt": "mago fmt",
-        "mago:fmt:check": "mago fmt --dry-run",
-        "mago:lint": "mago lint",
-        "mago:lint:fix": "mago lint --fix --unsafe --format-after-fix",
-        "rector:check": "rector process --config versaWYS/rector.php --dry-run --ansi",
-        "rector:fix": "rector process --config versaWYS/rector.php --ansi",
-        "test": "pest --configuration versaWYS/phpunit.xml --test-directory=versaWYS/tests",
         "check": [
             "@mago:fmt:check",
+            "@mago:lint",
+            "@mago:analyze",
             "@test"
         ],
         "fix": [
             "@rector:fix",
             "@mago:fmt"
+        ],
+        "mago:analyze": "mago analyze",
+        "mago:analyze:baseline": "mago analyze --generate-baseline --baseline mago-baseline.toml",
+        "mago:analyze:fix": "mago analyze --fix",
+        "mago:fmt": "mago fmt",
+        "mago:fmt:check": "mago fmt --dry-run",
+        "mago:lint": "mago lint",
+        "mago:lint:baseline": "mago lint --generate-baseline --baseline mago-lint-baseline.toml",
+        "mago:lint:fix": "mago lint --fix --unsafe --format-after-fix",
+        "post-create-project-cmd": [
+            "@php versaCLI config:init"
+        ],
+        "rector:check": "rector process --config versaWYS/rector.php --dry-run --ansi",
+        "rector:fix": "rector process --config versaWYS/rector.php --ansi",
+        "test": [
+            "Composer\\Config::disableProcessTimeout",
+            "@putenv XDEBUG_MODE=off",
+            "pest --configuration versaWYS/phpunit.xml --test-directory=versaWYS/tests"
         ]
     }
 }

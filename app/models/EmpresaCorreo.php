@@ -45,7 +45,7 @@ class EmpresaCorreo extends VersaORMModel
     public static function smtp(int $empresaId, bool $soloActiva = true): ?array
     {
         $f = self::fila($empresaId);
-        if ($f === null || ($soloActiva && !in_array($f['activo'], [true, 't', 1, '1'], true))) {
+        if ($f === null || $soloActiva && !in_array($f['activo'], [true, 't', 1, '1'], true)) {
             return null;
         }
 
@@ -105,7 +105,9 @@ class EmpresaCorreo extends VersaORMModel
             'seguridad' => $seguridad,
             'usuario' => $usuario,
             'password' => $password,
-            'nombre' => trim((string) ($d['nombre'] ?? '')) !== '' ? mb_substr(trim((string) $d['nombre']), 0, 100) : null,
+            'nombre' => trim((string) ($d['nombre'] ?? '')) !== ''
+                ? mb_substr(trim((string) $d['nombre']), 0, 100)
+                : null,
             'updated_at' => date('Y-m-d H:i:s'),
         ];
         $tabla = self::orm()->table('empresa_correo');

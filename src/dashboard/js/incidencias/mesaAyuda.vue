@@ -94,19 +94,26 @@
                                 class="flex w-full items-center justify-between gap-3 py-3 text-left"
                                 @click="abierta = inc.id">
                                 <span>
-                                    <span class="block text-sm font-medium text-gray-900 dark:text-white">{{ inc.titulo }}</span>
+                                    <span class="block text-sm font-medium text-gray-900 dark:text-white">
+                                        {{ inc.titulo }}
+                                    </span>
                                     <span class="block text-xs text-gray-500 dark:text-gray-400">
                                         {{ String(inc.updated_at).slice(0, 16).replace('T', ' ') }}
                                     </span>
                                 </span>
                                 <span
-                                    :class="'px-2 py-0.5 rounded-full text-xs font-medium ' + (ESTADOS[inc.estado]?.[1] ?? '')">
+                                    :class="
+                                        'px-2 py-0.5 rounded-full text-xs font-medium ' +
+                                        (ESTADOS[inc.estado]?.[1] ?? '')
+                                    ">
                                     {{ ESTADOS[inc.estado]?.[0] ?? inc.estado }}
                                 </span>
                             </button>
                         </li>
                     </ul>
-                    <p v-else class="mt-3 text-sm text-gray-500 dark:text-gray-400">Aún no tienes incidencias abiertas.</p>
+                    <p v-else class="mt-3 text-sm text-gray-500 dark:text-gray-400">
+                        Aún no tienes incidencias abiertas.
+                    </p>
                 </section>
             </div>
         </div>
@@ -120,6 +127,6 @@
                         cargar();
                     }
                 }
-           " />
+            " />
     </div>
 </template>

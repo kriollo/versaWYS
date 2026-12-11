@@ -13,7 +13,7 @@ use versaWYS\kernel\File;
  *       -p 127.0.0.1:55432:5432 docker.io/library/postgres:18-alpine
  *   VERSA_TEST_PG=127.0.0.1:55432:respaldo:postgres:prueba-local composer test
  *
- * Sin la variable se salta: las demás pruebas usan SQLite, que no tiene cliente de respaldo.
+ * Sin la variable la arma tests/bootstrap.php (base `<base>_test_pg`, desechable).
  */
 
 /** @return array{host: string, port: string, database: string, username: string, password: string}|null */

@@ -38,9 +38,11 @@ class CorreoEmpresaController extends GlobalControllers
     {
         $error = EmpresaCorreo::guardar((int) $this->empresaSelected['id'], $request->getAllParams());
 
-        return $error === null
-            ? ['success' => 1, 'message' => 'Correo de envío guardado.']
-            : ['success' => 0, 'message' => $error, 'code' => 422];
+        return (
+            $error === null
+                ? ['success' => 1, 'message' => 'Correo de envío guardado.']
+                : ['success' => 0, 'message' => $error, 'code' => 422]
+        );
     }
 
     /** POST /correo-envio/api/probar: envía una prueba con la cuenta guardada al correo del usuario. */

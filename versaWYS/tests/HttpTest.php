@@ -5,7 +5,7 @@ declare(strict_types=1);
 use versaWYS\kernel\helpers\Functions;
 
 /*
- * Pruebas de extremo a extremo: levantan la aplicación real con `php -S` contra una base SQLite
+ * Pruebas de extremo a extremo: levantan la aplicación real con `php -S` contra su propia base PostgreSQL desechable
  * desechable y le hacen peticiones HTTP. Cubren lo que un test unitario no ve: cabeceras,
  * cookies, sesión, tokens y la forma de los errores. No tocan config.json: la configuración
  * de prueba se pasa con la variable de entorno VERSAWYS_CONFIG.
@@ -26,7 +26,7 @@ function httpEnv(?array $set = null): array
 
 function httpDb(): PDO
 {
-    return new PDO('sqlite:' . httpEnv()['dir'] . '/test.sqlite', options: [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+    return pruebaPdo(httpEnv()['db']);
 }
 
 /**
@@ -107,7 +107,8 @@ beforeAll(function (): void {
     @mkdir($dir, 0o700, true);
 
     $config = versaWYS\kernel\cli\ConfigManager::defaults();
-    $config['database'] = ['driver' => 'sqlite', 'database' => $dir . '/test.sqlite', 'log_path' => $dir . '/orm/'] + $config['database'];
+    $db = pruebaPostgres('http');
+    $config['database'] = $db + ['log_path' => $dir . '/orm/'] + $config['database'];
     $config['session']['key'] = bin2hex(random_bytes(32));
     $config['session']['user_cookie']['secure'] = false; // el servidor de prueba es HTTP
     // Caché de Twig como en producción, en una carpeta propia de esta ejecución: nunca plantillas viejas
@@ -132,10 +133,10 @@ beforeAll(function (): void {
         throw new RuntimeException("No se pudo preparar la base de prueba:\n" . implode("\n", $output));
     }
 
-    httpEnv(['dir' => $dir]);
+    httpEnv(['dir' => $dir, 'db' => $db]);
     $insert = httpDb()->prepare(
         'INSERT INTO versa_users (id_empresa, tokenid, name, email, password, expiration_pass, role, status, id_perfil)
-         VALUES (1, ?, ?, ?, ?, ?, ?, 1, 1)',
+         VALUES (1, ?, ?, ?, ?, ?, ?, TRUE, 1)',
     );
     foreach ([['Admin', 'admin@test.cl', 'superadmin'], ['Usuario', 'user@test.cl', 'user']] as [$name, $email, $role]) {
         $insert->execute([bin2hex(random_bytes(16)), $name, $email, Functions::hash(HTTP_TEST_PASSWORD), date('Y-m-d', strtotime('+90 days')), $role]);
@@ -156,7 +157,7 @@ beforeAll(function (): void {
         usleep(100_000);
     }
 
-    httpEnv(['dir' => $dir, 'url' => 'http://127.0.0.1:' . $port, 'server' => $server, 'previous_config' => $previousConfig]);
+    httpEnv(['dir' => $dir, 'db' => $db, 'url' => 'http://127.0.0.1:' . $port, 'server' => $server, 'previous_config' => $previousConfig]);
 });
 
 afterAll(function (): void {
@@ -442,7 +443,7 @@ describe('seguridad del kernel', function (): void {
         $old = password_hash(HTTP_TEST_PASSWORD, PASSWORD_BCRYPT, ['cost' => 4]);
         httpDb()->prepare(
             'INSERT INTO versa_users (id_empresa, tokenid, name, email, password, expiration_pass, role, status, id_perfil)
-             VALUES (1, ?, ?, ?, ?, ?, ?, 1, 1)',
+             VALUES (1, ?, ?, ?, ?, ?, ?, TRUE, 1)',
         )->execute([bin2hex(random_bytes(16)), 'Hash antiguo', 'hashantiguo@test.cl', $old, date('Y-m-d', strtotime('+90 days')), 'user']);
 
         loginAs('hashantiguo@test.cl');
@@ -596,7 +597,7 @@ describe('cuentas inactivas', function (): void {
     it('desactiva al ingresar las cuentas sin uso en auth.inactive_account_days, salvo el superadministrador', function (): void {
         $insert = httpDb()->prepare(
             'INSERT INTO versa_users (id_empresa, tokenid, name, email, password, expiration_pass, role, status, id_perfil, last_login)
-             VALUES (1, ?, ?, ?, ?, ?, ?, 1, 1, ?)',
+             VALUES (1, ?, ?, ?, ?, ?, ?, TRUE, 1, ?)',
         );
         $longAgo = date('Y-m-d H:i:s', strtotime('-400 days'));
         foreach ([['Inactivo', 'inactivo@test.cl', 'user'], ['Super inactivo', 'superinactivo@test.cl', 'superadmin']] as [$name, $email, $role]) {

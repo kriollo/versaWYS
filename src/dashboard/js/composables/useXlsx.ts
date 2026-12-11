@@ -4,7 +4,7 @@ import * as cptable from 'xlsx/dist/cpexcel.full';
 import { GLOBAL_CONSTANTS } from '@/dashboard/js/constants';
 
 // SheetJS desde pnpm (CDN oficial: en npm «xlsx» quedó en 0.18.5). Las codificaciones de los .xls antiguos no
-// vienen en xlsx.mjs: se cargan aparte, como las traía el build «full» que se usaba antes.
+// Vienen en xlsx.mjs: se cargan aparte, como las traía el build «full» que se usaba antes.
 set_cptable(cptable);
 
 /**

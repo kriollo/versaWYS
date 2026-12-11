@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace app\services;
 
+use app\models\EmpresaCorreo;
 use Closure;
 use Symfony\Component\Mailer\Mailer;
 use Symfony\Component\Mime\Address;
 use Symfony\Component\Mime\Email;
 use Throwable;
-use app\models\EmpresaCorreo;
 use versaWYS\kernel\ContentType;
 use versaWYS\kernel\Loggin;
 use versaWYS\kernel\MailSender;
@@ -337,10 +337,12 @@ class MailService
         try {
             $correo = self::conBaja(
                 (new Email())
-                    ->from(new Address(
-                        (string) ($this->cuenta ?? $config['mail'])['username'],
-                        (string) ($this->cuenta ?? $config['mail'])['name_from'],
-                    ))
+                    ->from(
+                        new Address(
+                            (string) ($this->cuenta ?? $config['mail'])['username'],
+                            (string) ($this->cuenta ?? $config['mail'])['name_from'],
+                        ),
+                    )
                     ->to(new Address((string) $to['email'], (string) ($to['name'] ?? '')))
                     ->subject($asunto)
                     ->html($twig->render($template, $contexto)),

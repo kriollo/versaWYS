@@ -181,7 +181,7 @@
         });
     };
 
-    const splitInChunks = <T,>(items: T[], size: number): T[][] => {
+    const splitInChunks = <T>(items: T[], size: number): T[][] => {
         const chunks: T[][] = [];
         for (let index = 0; index < items.length; index += size) {
             chunks.push(items.slice(index, index + size));
@@ -1074,7 +1074,10 @@
                                 :key="index"
                                 class="flex items-center gap-2 px-3 py-1 bg-brand/10 text-brand border border-brand/20 rounded-full text-xs">
                                 <span class="max-w-[150px] truncate">{{ file.name }}</span>
-                                <button aria-label="Quitar archivo" @click="removeSelectedFile(index)" class="hover:text-red-500 transition-colors">
+                                <button
+                                    aria-label="Quitar archivo"
+                                    @click="removeSelectedFile(index)"
+                                    class="hover:text-red-500 transition-colors">
                                     <i class="bi bi-x-lg" aria-hidden="true"></i>
                                 </button>
                             </div>
@@ -1135,7 +1138,9 @@
                             Raíz
                         </button>
                         <template v-for="(crumb, idx) in folderPath" :key="crumb.id">
-                            <i class="bi bi-chevron-right text-[0.625rem] text-gray-300 dark:text-gray-600" aria-hidden="true"></i>
+                            <i
+                                class="bi bi-chevron-right text-[0.625rem] text-gray-300 dark:text-gray-600"
+                                aria-hidden="true"></i>
                             <button
                                 class="hover:text-brand transition-colors"
                                 :class="
@@ -1188,7 +1193,9 @@
                 class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl px-4 py-3">
                 <div class="flex flex-col sm:flex-row sm:items-center gap-2 w-full lg:max-w-2xl">
                     <div class="relative flex-1">
-                        <i class="bi bi-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden="true"></i>
+                        <i
+                            class="bi bi-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                            aria-hidden="true"></i>
                         <input
                             v-model="searchTerm"
                             type="text"
@@ -1494,7 +1501,9 @@
                                         class="text-[0.625rem] text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
                                         Cancelar
                                     </button>
-                                    <button @click="confirmMove" class="text-[0.625rem] text-brand font-bold">Mover</button>
+                                    <button @click="confirmMove" class="text-[0.625rem] text-brand font-bold">
+                                        Mover
+                                    </button>
                                 </div>
                             </div>
 
@@ -1628,7 +1637,8 @@
                             </template>
                         </div>
 
-                        <span class="hidden md:block text-[0.6875rem] text-gray-500 dark:text-gray-400 whitespace-nowrap">
+                        <span
+                            class="hidden md:block text-[0.6875rem] text-gray-500 dark:text-gray-400 whitespace-nowrap">
                             {{ formatDate(asset.created_at) }}
                         </span>
 

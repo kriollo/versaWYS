@@ -370,7 +370,10 @@
                                 :key="index"
                                 class="flex items-center gap-2 px-3 py-1 bg-brand/10 text-brand border border-brand/20 rounded-full text-[0.625rem]">
                                 <span class="max-w-[120px] truncate">{{ file.name }}</span>
-                                <button aria-label="Quitar archivo" @click="removeSelectedFile(index)" class="hover:text-red-500 transition-colors">
+                                <button
+                                    aria-label="Quitar archivo"
+                                    @click="removeSelectedFile(index)"
+                                    class="hover:text-red-500 transition-colors">
                                     <i class="bi bi-x-lg" aria-hidden="true"></i>
                                 </button>
                             </div>
@@ -416,7 +419,9 @@
                             Inicio
                         </button>
                         <template v-for="(crumb, idx) in folderPath" :key="crumb.id">
-                            <i class="bi bi-chevron-right text-[0.625rem] text-gray-300 dark:text-gray-600" aria-hidden="true"></i>
+                            <i
+                                class="bi bi-chevron-right text-[0.625rem] text-gray-300 dark:text-gray-600"
+                                aria-hidden="true"></i>
                             <button
                                 class="hover:text-brand transition-colors"
                                 :class="

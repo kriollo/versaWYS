@@ -53,10 +53,15 @@ class SaludServidor
     {
         $graves = [];
         $cpus = max(1, (int) ($m['cpus'] ?? 1));
-        if (($m['carga5'] ?? null) !== null && $m['carga5'] >= $cpus * 2) {
+        if (($m['carga5'] ?? null) !== null && $m['carga5'] >= ($cpus * 2)) {
             $graves['cpu'] = [
                 'Sobrecarga: CPU saturada',
-                sprintf('Carga promedio de 5 min %.1f con %d CPU (umbral %d). Las respuestas se atrasan.', $m['carga5'], $cpus, $cpus * 2),
+                sprintf(
+                    'Carga promedio de 5 min %.1f con %d CPU (umbral %d). Las respuestas se atrasan.',
+                    $m['carga5'],
+                    $cpus,
+                    $cpus * 2,
+                ),
             ];
         }
         if (
@@ -66,7 +71,11 @@ class SaludServidor
         ) {
             $graves['memoria'] = [
                 'Sobrecarga: memoria casi agotada',
-                sprintf('Quedan %.2f GB libres de %.2f GB (menos del 10 %%).', $m['mem_disponible_kb'] / 1_048_576, $m['mem_total_kb'] / 1_048_576),
+                sprintf(
+                    'Quedan %.2f GB libres de %.2f GB (menos del 10 %%).',
+                    $m['mem_disponible_kb'] / 1_048_576,
+                    $m['mem_total_kb'] / 1_048_576,
+                ),
             ];
         }
         if (($m['disco_libre_pct'] ?? null) !== null && $m['disco_libre_pct'] < 10) {
@@ -115,13 +124,13 @@ class SaludServidor
             'cpus' => max(1, (int) trim((string) shell_exec('nproc 2>/dev/null'))),
             'mem_total_kb' => $mem['MemTotal'] ?? null,
             'mem_disponible_kb' => $mem['MemAvailable'] ?? null,
-            'disco_libre_pct' => $total ? round((float) $libre / $total * 100, 1) : null,
+            'disco_libre_pct' => $total ? round(((float) $libre / $total) * 100, 1) : null,
             'cola_atrasada' => $atrasada['queue'] ?? null,
             'cola_atraso_s' => $atrasada === null ? 0 : $ahora - (int) $atrasada['available_at'],
-            'fallos_1h' => (int) Incidencias::getCell(
-                'SELECT COUNT(*) FROM versa_jobs WHERE failed_at IS NOT NULL AND failed_at > ?',
-                [$ahora - 3600],
-            ),
+            'fallos_1h' =>
+                (int) Incidencias::getCell('SELECT COUNT(*) FROM versa_jobs WHERE failed_at IS NOT NULL AND failed_at > ?', [
+                    $ahora - 3600,
+                ]),
         ];
     }
 }

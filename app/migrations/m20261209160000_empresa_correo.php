@@ -48,7 +48,10 @@ class m20261209160000_empresa_correo extends VersaORMModel
 
             return ['message' => 'Migración revertida con éxito.', 'success' => true];
         } catch (Exception $exception) {
-            return ['message' => 'Error revirtiendo el correo de envío: ' . $exception->getMessage(), 'success' => false];
+            return [
+                'message' => 'Error revirtiendo el correo de envío: ' . $exception->getMessage(),
+                'success' => false,
+            ];
         }
     }
 }

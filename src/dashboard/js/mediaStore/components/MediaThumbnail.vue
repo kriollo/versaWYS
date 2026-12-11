@@ -61,11 +61,15 @@
         </template>
 
         <template v-else-if="isAudio">
-            <i class="bi bi-music-note-beamed text-2xl text-brand group-hover:scale-110 transition-transform" aria-hidden="true"></i>
+            <i
+                class="bi bi-music-note-beamed text-2xl text-brand group-hover:scale-110 transition-transform"
+                aria-hidden="true"></i>
         </template>
 
         <template v-else>
-            <i :class="['bi text-2xl text-gray-400 group-hover:scale-110 transition-transform', fileIcon]" aria-hidden="true"></i>
+            <i
+                :class="['bi text-2xl text-gray-400 group-hover:scale-110 transition-transform', fileIcon]"
+                aria-hidden="true"></i>
         </template>
     </div>
 </template>

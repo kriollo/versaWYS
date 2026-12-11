@@ -7,6 +7,4 @@ namespace app\controllers;
 /**
  * Configuración del sitio: lo común está en ConfigSettingsBase; aquí no se agrega nada.
  */
-class ConfigSettingsController extends ConfigSettingsBase
-{
-}
+class ConfigSettingsController extends ConfigSettingsBase {}

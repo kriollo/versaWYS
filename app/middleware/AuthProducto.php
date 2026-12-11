@@ -9,6 +9,4 @@ use versaWYS\kernel\GlobalMiddleware;
 /**
  * Autenticación propia de este producto. AuthMiddleware (común) la extiende: aquí no se agrega nada.
  */
-class AuthProducto extends GlobalMiddleware
-{
-}
+class AuthProducto extends GlobalMiddleware {}
