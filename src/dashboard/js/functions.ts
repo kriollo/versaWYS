@@ -454,8 +454,9 @@ export const versaAlert = async (Params: VersaAlertParams): Promise<void> => {
 
     const result = await Swal.fire({
         title,
-        text: message,
-        html,
+        // Con html presente (aunque vacío) SweetAlert ignora text: todos los avisos salían sin su mensaje
+        // (p. ej. «Autenticación correcta» al iniciar sesión era una caja vacía)
+        ...(html ? { html } : { text: message }),
         icon: type,
         confirmButtonText: 'Aceptar',
         allowOutsideClick: true,
