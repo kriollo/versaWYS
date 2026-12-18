@@ -4,6 +4,7 @@ export default defineConfig({
     root: './src',
     build: {
         outDir: './public',
+        importVersion: true,
     },
     resolve: {
         alias: {

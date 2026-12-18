@@ -72,6 +72,12 @@ Options -Indexes
         Header append Content-Encoding gzip
         Header append Vary Accept-Encoding
     </FilesMatch>
+
+    # JS/CSS: revalidar siempre (304 vía ETag). Evita que navegador y proxy (Cloudflare)
+    # mezclen módulos viejos y nuevos tras compilar; nunca "immutable" sin hash en el nombre.
+    <FilesMatch "\.(js|css)(\.gz)?$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
 </IfModule>
 
 # ==============================================================================
@@ -89,10 +95,8 @@ Options -Indexes
     ExpiresByType image/x-icon           "access plus 1 month"
     ExpiresByType font/woff2             "access plus 1 month"
     ExpiresByType font/woff              "access plus 1 month"
-    # CSS y JS: 1 semana (los builds llevan hash en el nombre)
-    ExpiresByType text/css               "access plus 1 week"
-    ExpiresByType application/javascript "access plus 1 week"
-    ExpiresByType text/javascript        "access plus 1 week"
+    # CSS y JS: sin expiración larga. Los nombres NO llevan hash y los imports entre módulos van
+    # sin ?v=, así que se revalidan siempre (Cache-Control: no-cache en mod_headers, abajo).
 </IfModule>
 
 # ==============================================================================
