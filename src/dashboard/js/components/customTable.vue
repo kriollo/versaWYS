@@ -153,7 +153,7 @@
         externalFilters: '',
         fieldOrder: 'id',
         orderDirection: 'asc',
-        perPage: () => (globalThis as any).AppConfig?.tabla?.perPage ?? 25,
+        perPage: () => (globalThis as any).AppConfig?.tabla?.perPage ?? 5,
         showPerPage: true,
         showExportExcel: true,
         showSearch: true,
@@ -482,44 +482,8 @@
     };
 
     let cargaInicialHecha = false;
-    // Vista con una sola tabla: ocupa el alto libre y hace scroll por dentro; filtros y paginación quedan a la vista.
-    // Fuera de #main-content, en modales o con varias tablas en la página no cambia nada.
     const cajaTabla = ref<HTMLElement | null>(null);
     const pieTabla = ref<HTMLElement | null>(null);
-    const altoTabla = ref<string | undefined>(undefined);
-    const medirAltoTabla = () => {
-        const caja = cajaTabla.value;
-        const main = caja?.closest<HTMLElement>('#main-content');
-        if (
-            props.altoFijo ||
-            configTabla.altoAutomatico === false ||
-            !caja ||
-            !main ||
-            caja.closest('[role="dialog"]') ||
-            main.querySelectorAll('table[id^="table_"]').length !== 1
-        ) {
-            altoTabla.value = undefined;
-            return;
-        }
-        let inicio = caja.getBoundingClientRect().top;
-        for (let e = caja.parentElement; e && e !== main.parentElement; e = e.parentElement) {
-            inicio += e.scrollTop;
-        }
-        const fin =
-            main.getBoundingClientRect().bottom - Number(getComputedStyle(main).paddingBottom.replace('px', ''));
-        altoTabla.value = `${Math.max(220, fin - inicio - (pieTabla.value?.offsetHeight ?? 0) - 24)}px`;
-    };
-    let observadorAlto: ResizeObserver | null = null;
-    onMounted(() => {
-        medirAltoTabla();
-        const main = cajaTabla.value?.closest('#main-content');
-        if (main) {
-            observadorAlto = new ResizeObserver(medirAltoTabla);
-            observadorAlto.observe(main);
-        }
-    });
-    onUnmounted(() => observadorAlto?.disconnect());
-    watch(() => data.data, medirAltoTabla, { flush: 'post' });
 
     onMounted(async () => {
         // Con recarga por filtros, los filtros del slot emiten su valor al montarse antes de la primera carga
@@ -1020,9 +984,8 @@
         <!-- Table Container -->
         <div
             ref="cajaTabla"
-            :style="{ maxHeight: altoTabla }"
-            class="relative isolate overflow-auto rounded-2xl border border-gray-100 dark:border-gray-800 shadow-xl bg-white dark:bg-[#0a0a0a] w-full"
-            :class="altoFijo ? 'flex-1 min-h-[220px]' : ''">
+            class="relative isolate min-h-[320px] overflow-auto rounded-2xl border border-gray-100 dark:border-gray-800 shadow-xl bg-white dark:bg-[#0a0a0a] w-full"
+            :class="altoFijo ? 'flex-1' : ''">
             <table
                 :id="'table_' + idTable"
                 class="w-full text-sm text-left text-gray-500 dark:text-gray-400 table-auto">

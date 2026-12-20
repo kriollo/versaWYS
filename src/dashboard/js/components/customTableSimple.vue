@@ -55,7 +55,7 @@
         id: 'table',
         tablaTitle: '',
         fieldOrder: 'id',
-        perPage: 25,
+        perPage: 5,
         showPerPage: true,
         showExportExcel: true,
         showSearch: true,
@@ -89,7 +89,7 @@
     const columnsValue = computed(() => columns.value ?? []);
     const dataInputValue = computed(() => dataInput.value ?? []);
     const fieldOrderValue = computed(() => fieldOrder.value ?? 'id');
-    const perPageValue = computed(() => perPage.value ?? 25);
+    const perPageValue = computed(() => perPage.value ?? 5);
 
     const showPerPages = [...PAGINATION.PER_PAGE_OPTIONS];
 
@@ -318,7 +318,7 @@
             </div>
         </div>
         <div
-            class="relative isolate overflow-auto rounded-2xl border border-gray-100 dark:border-gray-800 shadow-xl bg-white dark:bg-[#0a0a0a] w-full">
+            class="relative isolate min-h-[320px] overflow-auto rounded-2xl border border-gray-100 dark:border-gray-800 shadow-xl bg-white dark:bg-[#0a0a0a] w-full">
             <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400 table-auto">
                 <caption
                     v-if="tablaTitle !== ''"
@@ -360,7 +360,7 @@
                         </th>
                     </tr>
                 </thead>
-                <tbody class="overflow-y-auto max-h-72">
+                <tbody>
                     <tr v-if="data.data.length === 0" class="text-center">
                         <td :colspan="data.columns.length" class="py-12">
                             <div class="flex flex-col items-center justify-center text-gray-400 dark:text-gray-600">
