@@ -44,6 +44,6 @@
         "oxlint": "1.97.0",
         "prettier": "3.10.2",
         "tailwindcss": "4.3.5",
-        "versacompiler": "3.2.1"
+        "versacompiler": "3.3.0"
     }
 }
