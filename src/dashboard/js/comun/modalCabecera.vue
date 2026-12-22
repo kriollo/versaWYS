@@ -4,8 +4,8 @@
     const emit = defineEmits<{ cerrar: [] }>();
 </script>
 <template>
-    <div class="flex justify-between">
-        <h3 class="text-lg font-medium text-gray-900 dark:text-white">{{ titulo }}</h3>
+    <div class="flex justify-between gap-2">
+        <h3 class="min-w-0 wrap-break-word text-lg font-medium text-gray-900 dark:text-white">{{ titulo }}</h3>
         <button
             type="button"
             aria-label="Cerrar"

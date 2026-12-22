@@ -57,7 +57,7 @@
         return [];
     });
 
-    const mensaje = ref('Arrastra y Suelta Archivos');
+    const mensaje = ref('Toca aquí o arrastra el archivo');
     const classActive = ref(false);
     const fileInput = ref<HTMLInputElement | null>(null);
 
@@ -189,7 +189,7 @@
     const drop = (e: DragEvent) => {
         e.preventDefault();
         classActive.value = false;
-        mensaje.value = 'Arrastra y Suelta Archivos';
+        mensaje.value = 'Toca aquí o arrastra el archivo';
         if (e.dataTransfer?.files) {
             setFilesLocal(e.dataTransfer.files);
         }
@@ -197,7 +197,7 @@
     const dragleave = (e: DragEvent) => {
         e.preventDefault();
         classActive.value = false;
-        mensaje.value = 'Arrastra y Suelta Archivos';
+        mensaje.value = 'Toca aquí o arrastra el archivo';
     };
 </script>
 <template>

@@ -645,11 +645,6 @@ html {
     }
 }
 
-/* --- Layout para Dashboard y Footer Sticky --- */
-.flex.min-h-dvh {
-    min-height: 100dvh;
-}
-
 /* El shell respeta la barra fija y el area segura del dispositivo */
 .dashboard-shell {
     padding-top: calc(4.5rem + env(safe-area-inset-top, 0px));
