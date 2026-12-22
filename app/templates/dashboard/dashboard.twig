@@ -14,9 +14,10 @@
             class="fixed inset-0 z-10 hidden bg-gray-900/50 dark:bg-black/80 backdrop-blur-xs"
             id="sidebarBackdrop"></div>
 
+        {# min-w-0: sin él, el contenido más ancho (una tabla, una grilla) ensancha toda la pantalla en el teléfono #}
         <div
             id="main"
-            class="dashboard-main flex-1 lg:ml-56 dark:bg-[#050505] flex flex-col transition-all duration-300">
+            class="dashboard-main flex-1 min-w-0 lg:ml-56 dark:bg-[#050505] flex flex-col transition-all duration-300">
             <div id="main-content" class="flex-1 p-6">
                 {% block appDashboard %}
 

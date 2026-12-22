@@ -910,3 +910,48 @@ ul[id^='dropdown-'] {
         scroll-behavior: auto !important;
     }
 }
+
+/* Tabla escrita a mano que en teléfono se lee como tarjetas (igual que customTable):
+   cada <td data-label="Título"> muestra su título a la izquierda y el valor a la derecha */
+@layer utilities {
+    @media (width < 40rem) {
+        .tabla-tarjetas thead {
+            display: none;
+        }
+
+        .tabla-tarjetas,
+        .tabla-tarjetas tbody,
+        .tabla-tarjetas tr {
+            display: block;
+            width: 100%;
+        }
+
+        .tabla-tarjetas tr {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--color-gray-100);
+        }
+
+        .dark .tabla-tarjetas tr {
+            border-color: var(--color-gray-700);
+        }
+
+        .tabla-tarjetas td {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 0.375rem 0;
+            text-align: right;
+        }
+
+        .tabla-tarjetas td[data-label]::before {
+            content: attr(data-label);
+            flex-shrink: 0;
+            text-align: left;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--color-gray-500);
+        }
+    }
+}

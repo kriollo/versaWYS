@@ -207,10 +207,14 @@
     );
 
     // --- Responsive Functionality ---
-    const isSmallScreen = ref(false);
+    // Mobile first: bajo ANCHO_TARJETAS px de contenedor cada fila es una tarjeta (columna: valor)
+    // Más ancho, la vista compacta muestra las columnas que caben (medidas de verdad) y el resto se expande con «+»
+    const ANCHO_TARJETAS = 672;
+    const tarjetas = ref(false);
+    const anchoContenedor = ref(0);
+    const anchosColumna = reactive<Record<string, number>>({});
     const expandedRows = reactive<Record<string | number, boolean>>({});
     const tableContainer = ref<HTMLElement | null>(null);
-    const maxVisibleColumns = ref(10);
     // Auto: compacta sola en pantallas angostas (teléfono); el botón la fija en compacta o normal
     const viewMode = ref<'auto' | 'compact' | 'normal'>('auto');
 
@@ -384,18 +388,50 @@
         });
     };
 
+    // Las columnas con `visible: false` viajan al exportar, pero no se dibujan
+    const columnasMostradas = computed(() => data.columns.filter(col => col.visible !== false));
+
+    // Cuántas columnas de datos caben: suma los anchos medidos (estimados si aún no se dibujan) después de lo fijo
+    const maxVisibleColumns = computed(() => {
+        const columnas = columnasMostradas.value;
+        const ancho = anchoContenedor.value;
+        if (ancho <= 0) {
+            return columnas.length;
+        }
+        const medida = (col: TableColumn): number => anchosColumna[col.field] ?? 140;
+        const fijo =
+            columnas.filter(col => col.type === 'actions').reduce((suma, col) => suma + medida(col), 0) +
+            (multipleSelected.value ? 48 : 0);
+        const datos = columnas.filter(col => col.type !== 'actions');
+        const total = datos.reduce((suma, col) => suma + medida(col), 0);
+        if (fijo + total <= ancho) {
+            return datos.length;
+        }
+        // Al compactar se suma la columna del botón «+» (48 px)
+        let usado = fijo + 48;
+        let caben = 0;
+        for (const col of datos) {
+            usado += medida(col);
+            if (usado > ancho) {
+                break;
+            }
+            caben++;
+        }
+        return Math.max(caben, 1);
+    });
+
     const shouldUseResponsiveMode = computed(() => {
+        if (tarjetas.value) {
+            return false;
+        }
         if (viewMode.value === 'compact') {
             return true;
         }
         if (viewMode.value === 'normal') {
             return false;
         }
-        return isSmallScreen.value;
+        return columnasMostradas.value.filter(col => col.type !== 'actions').length > maxVisibleColumns.value;
     });
-
-    // Las columnas con `visible: false` viajan al exportar, pero no se dibujan
-    const columnasMostradas = computed(() => data.columns.filter(col => col.visible !== false));
 
     const getVisibleColumns = computed(() => {
         const isResponsive = shouldUseResponsiveMode.value;
@@ -496,17 +532,33 @@
             resizeObserver = new ResizeObserver(entries => {
                 for (const entry of entries) {
                     const { width } = entry.contentRect;
-                    // Aproximación: 200px por columna promedio
-                    const calculatedCols = Math.floor((width - 150) / 200);
-                    maxVisibleColumns.value = Math.max(calculatedCols, 1);
-
-                    // Solo en contenedores angostos (teléfono): en escritorio la tabla queda completa con scroll
-                    isSmallScreen.value = width < 640;
+                    anchoContenedor.value = width;
+                    tarjetas.value = width < ANCHO_TARJETAS;
                 }
             });
             resizeObserver.observe(tableContainer.value);
         }
     });
+
+    // Mide el ancho natural de cada columna dibujada como tabla (las ocultas conservan su última medida)
+    // Se mide con la tabla a su ancho natural (no estirada al 100 %) y se restaura en el mismo frame
+    // Un texto largo se ajusta en líneas, así que cada columna cuenta como máximo 320 px
+    const medirColumnas = () => {
+        const tabla = cajaTabla.value?.querySelector<HTMLElement>('table');
+        if (tarjetas.value || !tabla) {
+            return;
+        }
+        const previo = tabla.style.width;
+        tabla.style.width = 'max-content';
+        tabla.querySelectorAll<HTMLElement>('th[data-campo]').forEach(th => {
+            const campo = th.dataset.campo ?? '';
+            if (campo !== '') {
+                anchosColumna[campo] = Math.min(th.offsetWidth, 320);
+            }
+        });
+        tabla.style.width = previo;
+    };
+    watch(() => [data.columns, data.data, tarjetas.value], medirColumnas, { flush: 'post' });
 
     onUnmounted(() => {
         if (resizeObserver) {
@@ -911,8 +963,9 @@
                     from="excel"
                     :list="['Exportar Página', 'Exportar todo']" />
 
-                <!-- Botón Modo Vista (Responsive) -->
+                <!-- Botón Modo Vista (Responsive); en tarjetas no aplica -->
                 <button
+                    v-if="!tarjetas"
                     type="button"
                     @click="toggleViewMode"
                     class="flex items-center gap-2 px-4 py-2 text-sm font-bold rounded-xl transition-all border"
@@ -988,11 +1041,12 @@
             :class="altoFijo ? 'flex-1' : ''">
             <table
                 :id="'table_' + idTable"
-                class="w-full text-sm text-left text-gray-500 dark:text-gray-400 table-auto">
+                class="w-full text-sm text-left text-gray-500 dark:text-gray-400"
+                :class="tarjetas ? 'block' : 'table-auto'">
                 <caption
                     v-if="tablaTitle !== ''"
                     class="font-bold text-left text-gray-900 bg-white dark:text-white dark:bg-[#0a0a0a] border-b border-gray-100 dark:border-gray-800"
-                    :class="altoFijo ? 'px-4 py-2 text-sm' : 'p-5 text-lg'">
+                    :class="[altoFijo ? 'px-4 py-2 text-sm' : 'p-5 text-lg', tarjetas ? 'block' : '']">
                     <div class="flex justify-between items-center w-full">
                         <div class="flex items-center gap-2">
                             <div class="w-1 h-6 bg-brand rounded-full"></div>
@@ -1006,7 +1060,7 @@
 
                 <!-- Colspan Header -->
                 <thead
-                    v-if="data.colspan && data.colspan.length && !shouldUseResponsiveMode"
+                    v-if="data.colspan && data.colspan.length && !shouldUseResponsiveMode && !tarjetas"
                     class="text-xs uppercase bg-gray-50 dark:bg-gray-900 text-gray-700 dark:text-gray-300 border-b border-gray-200 dark:border-gray-700">
                     <tr>
                         <th
@@ -1019,8 +1073,9 @@
                     </tr>
                 </thead>
 
-                <!-- Main Header -->
+                <!-- Main Header (en tarjetas cada valor lleva su título) -->
                 <thead
+                    v-if="!tarjetas"
                     class="sticky top-0 z-20 text-xs text-white uppercase bg-black dark:bg-black/90 border-b-2 border-brand">
                     <tr>
                         <!-- Columna de selección -->
@@ -1044,6 +1099,8 @@
                         <th
                             scope="col"
                             v-for="col in getVisibleColumns"
+                            :key="col.field"
+                            :data-campo="col.field"
                             :class="[
                                 smallLine ? 'py-2 px-3' : 'py-4 px-6',
                                 'font-bold tracking-wider hover:bg-white/5 transition-colors cursor-pointer group select-none',
@@ -1078,9 +1135,10 @@
                         </th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr class="text-center" v-if="data.data.length === 0">
+                <tbody :class="tarjetas ? 'block' : ''">
+                    <tr class="text-center" :class="tarjetas ? 'block' : ''" v-if="data.data.length === 0">
                         <td
+                            :class="tarjetas ? 'block' : ''"
                             :colspan="
                                 shouldUseResponsiveMode && getHiddenColumns.length > 0
                                     ? getVisibleColumns.length + 1
@@ -1095,9 +1153,16 @@
                     </tr>
                     <template :key="row.id ?? index" v-for="(row, index) in data.data">
                         <!-- Fila Principal -->
-                        <tr :class="classLineTable(row)" @dblclick="rowDblClick($event, row)">
+                        <tr
+                            :class="[
+                                classLineTable(row),
+                                tarjetas ? 'block px-4 py-3 border-b border-gray-100 dark:border-gray-800' : '',
+                            ]"
+                            @dblclick="rowDblClick($event, row)">
                             <!-- Selección -->
-                            <td v-if="multipleSelected" class="text-center align-middle w-12 py-2 px-2">
+                            <td
+                                v-if="multipleSelected"
+                                :class="tarjetas ? 'flex py-1' : 'text-center align-middle w-12 py-2 px-2'">
                                 <div class="flex justify-center">
                                     <check
                                         :id="`check-${row.id ?? index}`"
@@ -1126,12 +1191,24 @@
                             </td>
 
                             <td
-                                :class="[
-                                    smallLine ? 'py-2 px-3' : 'py-4 px-6',
-                                    esFija(col) ? 'sticky right-0 z-10 bg-white dark:bg-[#0a0a0a]' : '',
-                                ]"
+                                :class="
+                                    tarjetas
+                                        ? [
+                                              'flex items-start gap-4 py-1.5 text-right',
+                                              col.type === 'actions' ? 'justify-end pt-3' : 'justify-between',
+                                          ]
+                                        : [
+                                              smallLine ? 'py-2 px-3' : 'py-4 px-6',
+                                              esFija(col) ? 'sticky right-0 z-10 bg-white dark:bg-[#0a0a0a]' : '',
+                                          ]
+                                "
                                 :key="col.field"
                                 v-for="col in getVisibleColumns">
+                                <span
+                                    v-if="tarjetas && col.type !== 'actions'"
+                                    class="shrink-0 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
+                                    {{ col.title }}
+                                </span>
                                 <!--datetime-->
                                 <div v-if="col.type === 'datetime'" class="font-mono text-xs">
                                     <span>{{ convertDate(row[col.field]) }}</span>
@@ -1433,7 +1510,10 @@
                                     </div>
                                 </div>
                                 <!--actions-->
-                                <div v-else-if="col.type === 'actions'" class="flex justify-start items-center gap-2">
+                                <div
+                                    v-else-if="col.type === 'actions'"
+                                    class="flex items-center gap-2"
+                                    :class="tarjetas ? 'flex-wrap justify-end' : 'justify-start'">
                                     <template v-for="action in (col.buttons ?? []).filter(b => !b.menu)">
                                         <!-- Loader condition -->
                                         <div
@@ -1445,10 +1525,15 @@
                                         </div>
                                         <button
                                             v-else
-                                            :class="computedActionClass(action, row)"
+                                            :class="[
+                                                computedActionClass(action, row),
+                                                tarjetas
+                                                    ? 'inline-flex items-center gap-1.5 min-h-11 px-3 rounded-lg border border-current/30 text-sm font-medium'
+                                                    : 'transform hover:scale-110 transition-transform duration-200',
+                                            ]"
                                             :key="action.id"
                                             :title="action.title"
-                                            class="transform hover:scale-110 transition-transform duration-200"
+                                            :aria-label="action.title"
                                             @click="
                                                 accion({
                                                     item: row,
@@ -1456,16 +1541,25 @@
                                                 })
                                             "
                                             v-if="!action.condition || action.condition_value == row[action.condition]">
-                                            <i :class="action.icon"></i>
+                                            <i :class="action.icon" aria-hidden="true"></i>
+                                            <!-- En tarjetas hay espacio: la acción lleva su nombre (más fácil de entender) -->
+                                            <span v-if="tarjetas">{{ action.title }}</span>
                                         </button>
                                     </template>
                                     <template v-if="gruposMenu(col.buttons ?? [], row).length > 0">
                                         <button
                                             type="button"
                                             title="Más acciones"
-                                            class="w-8 h-8 flex items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:hover:bg-gray-800 dark:hover:text-white"
+                                            aria-label="Más acciones"
+                                            class="flex items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:hover:bg-gray-800 dark:hover:text-white"
+                                            :class="
+                                                tarjetas
+                                                    ? 'min-h-11 gap-1 px-3 border border-gray-200 text-sm font-medium dark:border-gray-700'
+                                                    : 'w-8 h-8'
+                                            "
                                             @click="abrirMenu($event, `acciones-${uidMenu}-${index}`)">
                                             <i class="bi bi-three-dots-vertical text-xl" aria-hidden="true"></i>
+                                            <span v-if="tarjetas">Más</span>
                                         </button>
                                         <div
                                             :id="`acciones-${uidMenu}-${index}`"
@@ -1729,7 +1823,7 @@
             </div>
 
             <ul
-                class="inline-flex items-center -space-x-px text-sm bg-white dark:bg-[#0a0a0a] rounded-xl shadow-xs border border-gray-100 dark:border-gray-800 p-1">
+                class="inline-flex flex-wrap justify-center items-center -space-x-px text-sm bg-white dark:bg-[#0a0a0a] rounded-xl shadow-xs border border-gray-100 dark:border-gray-800 p-1">
                 <template v-if="Array.isArray(getLimitPages)">
                     <li>
                         <a

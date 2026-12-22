@@ -1,5 +1,6 @@
 // Clases e íconos del panel (los de empresaForm, MailSection y dashConfigSettings) para las pantallas de DTE,
 // Facturación e incidencias
+// Botones: en teléfono miden al menos 44 px de alto (objetivo táctil); desde sm vuelven a su alto normal
 
 export const INPUT =
     'bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-brand/30 focus:border-brand block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-brand/30 dark:focus:border-brand';
@@ -7,13 +8,13 @@ export const INPUT =
 export const LABEL = 'block mb-2 text-sm font-medium text-gray-900 dark:text-white';
 
 export const BTN_PRIMARY =
-    'text-white bg-brand hover:bg-brand-600 focus:ring-4 focus:outline-hidden focus:ring-brand/30 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center gap-2 dark:bg-brand dark:hover:bg-brand-600 dark:focus:ring-brand-600 cursor-pointer disabled:opacity-50';
+    'text-white bg-brand hover:bg-brand-600 focus:ring-4 focus:outline-hidden focus:ring-brand/30 font-medium rounded-lg text-sm px-5 py-2.5 min-h-11 sm:min-h-0 justify-center text-center inline-flex items-center gap-2 dark:bg-brand dark:hover:bg-brand-600 dark:focus:ring-brand-600 cursor-pointer disabled:opacity-50';
 
 export const BTN_SAVE =
-    'text-white bg-green-700 hover:bg-green-800 focus:ring-4 focus:outline-hidden focus:ring-brand/30 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800 disabled:opacity-50';
+    'text-white bg-green-700 hover:bg-green-800 focus:ring-4 focus:outline-hidden focus:ring-brand/30 font-medium rounded-lg text-sm px-5 py-2.5 min-h-11 sm:min-h-0 justify-center text-center inline-flex items-center dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800 disabled:opacity-50';
 
 export const BTN_SECONDARY =
-    'text-gray-900 bg-white border border-gray-300 hover:bg-gray-100 focus:ring-4 focus:outline-hidden focus:ring-gray-100 font-medium rounded-lg text-sm px-5 py-2.5 inline-flex items-center gap-2 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:bg-gray-700 dark:focus:ring-gray-700';
+    'text-gray-900 bg-white border border-gray-300 hover:bg-gray-100 focus:ring-4 focus:outline-hidden focus:ring-gray-100 font-medium rounded-lg text-sm px-5 py-2.5 min-h-11 sm:min-h-0 justify-center inline-flex items-center gap-2 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:bg-gray-700 dark:focus:ring-gray-700';
 
 // Pestañas (dashConfigSettings) y filtros tipo píldora (empresaList)
 export const tabClass = (activa: boolean): string =>
@@ -137,10 +138,10 @@ export const base64 = (archivo: File): Promise<string> =>
 
 // Botones del pie de un modal (empresaForm)
 export const BTN_MODAL_OK =
-    'text-white bg-brand-600 hover:bg-brand-700 focus:ring-4 focus:outline-hidden focus:ring-brand/30 rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center dark:bg-brand dark:hover:bg-brand-600 dark:focus:ring-brand-600 disabled:opacity-50';
+    'text-white bg-brand-600 hover:bg-brand-700 focus:ring-4 focus:outline-hidden focus:ring-brand/30 rounded-lg text-sm px-5 py-2.5 min-h-11 sm:min-h-0 justify-center text-center inline-flex items-center dark:bg-brand dark:hover:bg-brand-600 dark:focus:ring-brand-600 disabled:opacity-50';
 
 export const BTN_MODAL_CANCEL =
-    'text-white bg-corporate-orange-700 hover:bg-corporate-orange-800 focus:ring-4 focus:outline-hidden focus:ring-corporate-orange-300 rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center dark:bg-corporate-orange-600 dark:hover:bg-corporate-orange-700 dark:focus:ring-corporate-orange-800';
+    'text-white bg-corporate-orange-700 hover:bg-corporate-orange-800 focus:ring-4 focus:outline-hidden focus:ring-corporate-orange-300 rounded-lg text-sm px-5 py-2.5 min-h-11 sm:min-h-0 justify-center text-center inline-flex items-center dark:bg-corporate-orange-600 dark:hover:bg-corporate-orange-700 dark:focus:ring-corporate-orange-800';
 
 // RUT chileno con su dígito verificador (módulo 11), con o sin puntos: '76.192.083-9', '11111111-1'
 /** El RUT como lo guarda y lo exige el SII: sin puntos ni espacios, K mayúscula y con guion (760864285 → 76086428-5) */

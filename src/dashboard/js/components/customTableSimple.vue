@@ -17,7 +17,7 @@
 </docs>
 
 <script setup lang="ts">
-    import { computed, reactive, ref, toRefs, watch, watchEffect } from 'vue';
+    import { computed, onMounted, onUnmounted, reactive, ref, toRefs, watch, watchEffect } from 'vue';
 
     import dropDown from '@/dashboard/js/components/dropDown.vue';
     import loader from '@/dashboard/js/components/loader.vue';
@@ -261,6 +261,24 @@
     });
 
     //Detectar cambios en itemSelected y crear clase para linea de la tabla
+    // Mobile first: en un contenedor angosto cada fila es una tarjeta con «columna: valor»
+    const ANCHO_TARJETAS = 672;
+    const caja = ref<HTMLElement | null>(null);
+    const tarjetas = ref(false);
+    let observador: ResizeObserver | null = null;
+    onMounted(() => {
+        // Sin ResizeObserver (p. ej. jsdom) queda como tabla
+        if (caja.value && typeof ResizeObserver !== 'undefined') {
+            observador = new ResizeObserver(([entrada]) => {
+                tarjetas.value = (entrada?.contentRect.width ?? ANCHO_TARJETAS) < ANCHO_TARJETAS;
+            });
+            observador.observe(caja.value);
+        }
+    });
+    onUnmounted(() => observador?.disconnect());
+    const titulo = (col: unknown): string =>
+        typeof col === 'string' ? col : String((col as { title?: string } | null)?.title ?? '');
+
     const classLineTable = (item: any): string => {
         if (itemSelected.value?.fieldCompare !== undefined && itemSelected.value.id === item.id) {
             return 'bg-brand-100 border border-brand dark:bg-brand-700 dark:border-brand-600 transition-colors';
@@ -318,10 +336,14 @@
             </div>
         </div>
         <div
+            ref="caja"
             class="relative isolate min-h-[320px] overflow-auto rounded-2xl border border-gray-100 dark:border-gray-800 shadow-xl bg-white dark:bg-[#0a0a0a] w-full">
-            <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400 table-auto">
+            <table
+                class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400"
+                :class="tarjetas ? 'block' : 'table-auto'">
                 <caption
                     v-if="tablaTitle !== ''"
+                    :class="tarjetas ? 'block' : ''"
                     class="p-5 text-lg font-bold text-left text-gray-900 bg-white dark:text-white dark:bg-[#0a0a0a] border-b border-gray-100 dark:border-gray-800">
                     <div class="flex justify-between items-center w-full">
                         <div class="flex items-center gap-2">
@@ -334,6 +356,7 @@
                     </div>
                 </caption>
                 <thead
+                    v-if="!tarjetas"
                     class="text-xs uppercase bg-gray-50 dark:bg-gray-900 text-gray-700 dark:text-gray-300 border-b border-gray-200 dark:border-gray-700">
                     <tr>
                         <th
@@ -349,6 +372,7 @@
                     </tr>
                 </thead>
                 <thead
+                    v-if="!tarjetas"
                     class="sticky top-0 z-20 text-xs text-white uppercase bg-black dark:bg-black/90 border-b-2 border-brand">
                     <tr>
                         <th
@@ -360,20 +384,40 @@
                         </th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr v-if="data.data.length === 0" class="text-center">
-                        <td :colspan="data.columns.length" class="py-12">
+                <tbody :class="tarjetas ? 'block' : ''">
+                    <tr v-if="data.data.length === 0" class="text-center" :class="tarjetas ? 'block' : ''">
+                        <td :colspan="data.columns.length" class="py-12" :class="tarjetas ? 'block' : ''">
                             <div class="flex flex-col items-center justify-center text-gray-400 dark:text-gray-600">
                                 <i class="bi bi-inbox text-4xl mb-2 opacity-50" aria-hidden="true"></i>
                                 <span class="text-base font-medium" v-html="msg"></span>
                             </div>
                         </td>
                     </tr>
-                    <tr v-for="(row, index) in data.data" :key="index + '_row'" :class="classLineTable(row)">
+                    <tr
+                        v-for="(row, index) in data.data"
+                        :key="index + '_row'"
+                        :class="[
+                            classLineTable(row),
+                            tarjetas ? 'block px-4 py-3 border-b border-gray-100 dark:border-gray-800' : '',
+                        ]">
                         <td
                             v-for="(col, key) in data.columns"
                             :key="key + '_col'"
-                            :class="smallLine ? 'py-2 px-3' : 'py-4 px-6'">
+                            :class="
+                                tarjetas
+                                    ? [
+                                          'flex items-start gap-4 py-1.5 text-right',
+                                          col === 'acciones' ? 'justify-end pt-3' : 'justify-between',
+                                      ]
+                                    : smallLine
+                                      ? 'py-2 px-3'
+                                      : 'py-4 px-6'
+                            ">
+                            <span
+                                v-if="tarjetas && col !== 'acciones'"
+                                class="shrink-0 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
+                                {{ titulo(col) }}
+                            </span>
                             <div v-if="col === 'acciones'" class="flex justify-end gap-2" v-html="row[key]"></div>
                             <div v-else>
                                 {{ typeof col === 'string' ? row[key] : row[col.field] }}
@@ -397,7 +441,7 @@
             </span>
 
             <ul
-                class="inline-flex items-center -space-x-px rtl:space-x-reverse text-sm bg-white dark:bg-[#0a0a0a] rounded-xl shadow-xs border border-gray-100 dark:border-gray-800 p-1">
+                class="inline-flex flex-wrap justify-center items-center -space-x-px rtl:space-x-reverse text-sm bg-white dark:bg-[#0a0a0a] rounded-xl shadow-xs border border-gray-100 dark:border-gray-800 p-1">
                 <li>
                     <a
                         class="flex items-center justify-center px-3 py-2 leading-tight rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-800 transition-colors"

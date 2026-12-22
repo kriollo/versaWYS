@@ -119,7 +119,7 @@
 <template>
     <modal idModal="uploadFile" :showModal="showModal">
         <template #modalTitle>
-            <div class="flex justify-between">
+            <div class="flex flex-wrap gap-2 justify-between">
                 <h3 class="text-lg font-medium text-gray-900 dark:text-white flex gap-2">
                     Importar Archivo
                     <loader v-if="showLoader" />
