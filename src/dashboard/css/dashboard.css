@@ -955,3 +955,21 @@ ul[id^='dropdown-'] {
         }
     }
 }
+
+/* Dentro de un modal, la fila de botones de un formulario (la última, con su botón de enviar) queda fija abajo, igual
+   que el pie del modal: Guardar siempre está a mano aunque el formulario sea largo */
+@layer utilities {
+    .versa-modal form > :last-child:has(> button[type='submit']) {
+        position: sticky;
+        bottom: 0;
+        z-index: 5;
+        padding-block: 0.75rem;
+        border-top: 1px solid var(--color-gray-200);
+        background-color: var(--color-white);
+    }
+
+    .dark .versa-modal form > :last-child:has(> button[type='submit']) {
+        border-color: var(--color-gray-700);
+        background-color: #050505;
+    }
+}

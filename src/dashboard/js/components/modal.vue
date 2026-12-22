@@ -18,7 +18,7 @@
  */
 </docs>
 <script setup lang="ts">
-    import { computed, nextTick, onMounted, onUnmounted, ref, toRefs, watch } from 'vue';
+    import { computed, nextTick, onMounted, onUnmounted, ref, toRefs, useSlots, watch } from 'vue';
 
     import { GLOBAL_CONSTANTS } from '@/dashboard/js/constants';
 
@@ -52,7 +52,9 @@
     const emit = defineEmits(['accion']);
     const componentKey = ref(GLOBAL_CONSTANTS.ZERO);
 
-    const showFooter = computed(() => props.showFooter);
+    // Sin contenido para el pie no se dibuja: en teléfono quedaría una franja fija vacía tapando el final del formulario
+    const slots = useSlots();
+    const showFooter = computed(() => props.showFooter && slots.modalFooter !== undefined);
 
     const { blurBackground, showModal, idModal, size, zIndexClass, drag, resizable, minWidth, minHeight } =
         toRefs(props);
@@ -416,7 +418,7 @@
                     <!-- Modal footer -->
                     <div
                         v-if="showFooter"
-                        class="sticky bottom-0 z-10 sm:static flex flex-wrap justify-between gap-2 items-center p-4 md:p-5 border-t border-gray-200 sm:rounded-b bg-white dark:bg-[#050505] dark:border-gray-600">
+                        class="sticky bottom-0 z-10 flex flex-wrap justify-between gap-2 items-center p-4 md:p-5 border-t border-gray-200 sm:rounded-b bg-white dark:bg-[#050505] dark:border-gray-600">
                         <slot name="modalFooter"></slot>
                     </div>
 
