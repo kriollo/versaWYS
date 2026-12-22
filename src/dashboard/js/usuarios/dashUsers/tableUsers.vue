@@ -153,7 +153,7 @@
                                 fill-rule="evenodd" />
                         </svg>
 
-                        <span class="max-lg:hidden ms-2">Agregar Nuevo usuario</span>
+                        <span class="ms-2">Agregar Nuevo usuario</span>
                     </a>
                     <!--<div class="flex justify-end gap-2">
                         <button

@@ -141,7 +141,7 @@
                                 fill-rule="evenodd" />
                         </svg>
 
-                        <span class="max-lg:hidden ms-2">Agregar Nueva Empresa</span>
+                        <span class="ms-2">Agregar Nueva Empresa</span>
                     </button>
 
                     <div class="bg-gray-100 dark:bg-gray-800 p-1 rounded-xl flex items-center">
