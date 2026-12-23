@@ -1,11 +1,13 @@
-import { read, set_cptable, utils, writeFile } from 'xlsx';
-import * as cptable from 'xlsx/dist/cpexcel.full';
-
 import { GLOBAL_CONSTANTS } from '@/dashboard/js/constants';
 
 // SheetJS desde pnpm (CDN oficial: en npm «xlsx» quedó en 0.18.5). Las codificaciones de los .xls antiguos no
 // Vienen en xlsx.mjs: se cargan aparte, como las traía el build «full» que se usaba antes.
-set_cptable(cptable);
+// Pesa ~420 KB comprimida y todas las tablas importan este archivo: se descarga recién al leer o exportar.
+const cargar = async () => {
+    const [xlsx, cptable] = await Promise.all([import('xlsx'), import('xlsx/dist/cpexcel.full')]);
+    xlsx.set_cptable(cptable);
+    return xlsx;
+};
 
 /**
  * @preserve
@@ -14,6 +16,7 @@ set_cptable(cptable);
  * @returns {Promise<string[]>} - A promise that resolves to an array of sheet names.
  */
 export const getSheetNames = async (file: File): Promise<string[]> => {
+    const { read } = await cargar();
     const f = await file.arrayBuffer();
     const w = new Uint8Array(f);
 
@@ -30,6 +33,7 @@ export const getSheetNames = async (file: File): Promise<string[]> => {
  * @returns { Promise<Array> } - A promise that resolves to an array of arrays, where each array represents a row of the sheet.
  */
 export const readXlsx = async (file: File, hoja: number = GLOBAL_CONSTANTS.ZERO): Promise<{}[]> => {
+    const { read, utils } = await cargar();
     const f = await file.arrayBuffer();
     const w = new Uint8Array(f);
 
@@ -52,6 +56,7 @@ export const readXlsx = async (file: File, hoja: number = GLOBAL_CONSTANTS.ZERO)
  * @returns {Promise<void>} - A promise that resolves when the XLSX file is created.
  */
 export const createXlsxFromJson = async (data: {}[], sheetName: string = 'Sheet1'): Promise<void> => {
+    const { utils, writeFile } = await cargar();
     const wb = utils.book_new();
     const ws = await utils.json_to_sheet(data);
     await utils.book_append_sheet(wb, ws, sheetName);
