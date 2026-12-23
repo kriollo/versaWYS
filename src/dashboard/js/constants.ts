@@ -51,7 +51,8 @@ export const TIMEOUTS = {
 // === PAGINACIÓN ===
 export const PAGINATION = {
     DEFAULT_PAGE: 1,
-    PER_PAGE_OPTIONS: [1, 5, 10, 25, 50, 100],
+    PER_PAGE_OPTIONS: [5, 10, 25, 50, 100],
+    MIN_FILAS_BARRA: 5,
     PAGES_LIMIT_MULTIPLIER: 2,
     FIRST_PAGE: 1,
     ARRAY_FIRST_INDEX: 0,

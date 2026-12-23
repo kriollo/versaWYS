@@ -153,7 +153,7 @@
         externalFilters: '',
         fieldOrder: 'id',
         orderDirection: 'asc',
-        perPage: () => (globalThis as any).AppConfig?.tabla?.perPage ?? 5,
+        perPage: () => (globalThis as any).AppConfig?.tabla?.perPage ?? 10,
         showPerPage: true,
         showExportExcel: true,
         showSearch: true,
@@ -246,6 +246,10 @@
             clase: 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300',
             icono: 'bi-dash-circle',
         };
+    // En tarjetas, la primera columna de texto (el nombre) es el título: no necesita etiqueta
+    const TITULO_TARJETA = 'text-base font-semibold text-gray-900 dark:text-white';
+    const esTituloTarjeta = (col: TableColumn): boolean =>
+        getVisibleColumns.value[0]?.field === col.field && (col.type === undefined || col.type === 'text');
     const esFija = (col: TableColumn): boolean =>
         col.fija ?? (col.type === 'actions' && configTabla.accionesFijas !== false);
     // Un proyecto puede registrar su visor (window.versaAbrirArchivo); sin él, el enlace abre otra pestaña
@@ -934,7 +938,7 @@
 </script>
 
 <template>
-    <div ref="tableContainer" class="flex flex-col" :class="altoFijo ? 'flex-1 min-h-0 gap-3' : 'space-y-6'">
+    <div ref="tableContainer" class="flex flex-col" :class="altoFijo ? 'flex-1 min-h-0 gap-3' : 'space-y-4'">
         <!-- Top Controls Section -->
         <div :class="configTabla.botonesEnFila ? 'flex flex-wrap items-end gap-3' : ''">
             <!-- Wrapper to separate slots from table controls if needed -->
@@ -1037,7 +1041,10 @@
         <!-- Table Container -->
         <div
             ref="cajaTabla"
-            class="relative isolate min-h-[320px] overflow-auto rounded-2xl border border-gray-100 dark:border-gray-800 shadow-xl bg-white dark:bg-[#0a0a0a] w-full"
+            tabindex="0"
+            role="region"
+            :aria-label="tablaTitle || 'Tabla de datos'"
+            class="relative isolate overflow-auto rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#0a0a0a] w-full"
             :class="altoFijo ? 'flex-1' : ''">
             <table
                 :id="'table_' + idTable"
@@ -1046,7 +1053,7 @@
                 <caption
                     v-if="tablaTitle !== ''"
                     class="font-bold text-left text-gray-900 bg-white dark:text-white dark:bg-[#0a0a0a] border-b border-gray-100 dark:border-gray-800"
-                    :class="[altoFijo ? 'px-4 py-2 text-sm' : 'p-5 text-lg', tarjetas ? 'block' : '']">
+                    :class="[altoFijo ? 'px-4 py-2 text-sm' : 'px-4 py-3 text-base', tarjetas ? 'block' : '']">
                     <div class="flex justify-between items-center w-full">
                         <div class="flex items-center gap-2">
                             <div class="w-1 h-6 bg-brand rounded-full"></div>
@@ -1076,7 +1083,7 @@
                 <!-- Main Header (en tarjetas cada valor lleva su título) -->
                 <thead
                     v-if="!tarjetas"
-                    class="sticky top-0 z-20 text-xs text-white uppercase bg-black dark:bg-black/90 border-b-2 border-brand">
+                    class="sticky top-0 z-20 text-xs text-gray-600 bg-gray-50 dark:bg-gray-900 dark:text-gray-300 border-b border-gray-200 dark:border-gray-700">
                     <tr>
                         <!-- Columna de selección -->
                         <th v-if="multipleSelected" class="w-12 text-center py-4 px-2 select-none">
@@ -1102,9 +1109,9 @@
                             :key="col.field"
                             :data-campo="col.field"
                             :class="[
-                                smallLine ? 'py-2 px-3' : 'py-4 px-6',
-                                'font-bold tracking-wider hover:bg-white/5 transition-colors cursor-pointer group select-none',
-                                esFija(col) ? 'sticky right-0 z-10 bg-black' : '',
+                                smallLine ? 'py-2 px-3' : 'py-3 px-4',
+                                'font-semibold hover:bg-gray-100 dark:hover:bg-white/5 transition-colors cursor-pointer group select-none',
+                                esFija(col) ? 'sticky right-0 z-10 bg-gray-50 dark:bg-gray-900' : '',
                             ]"
                             @click="
                                 col.type !== 'actions' && col.type !== 'file' && col.type !== 'position'
@@ -1196,17 +1203,18 @@
                                         ? [
                                               'flex items-start gap-4 py-1.5 text-right',
                                               col.type === 'actions' ? 'justify-end pt-3' : 'justify-between',
+                                              esTituloTarjeta(col) ? TITULO_TARJETA : '',
                                           ]
                                         : [
-                                              smallLine ? 'py-2 px-3' : 'py-4 px-6',
+                                              smallLine ? 'py-2 px-3' : 'py-3 px-4',
                                               esFija(col) ? 'sticky right-0 z-10 bg-white dark:bg-[#0a0a0a]' : '',
                                           ]
                                 "
                                 :key="col.field"
                                 v-for="col in getVisibleColumns">
                                 <span
-                                    v-if="tarjetas && col.type !== 'actions'"
-                                    class="shrink-0 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
+                                    v-if="tarjetas && col.type !== 'actions' && !esTituloTarjeta(col)"
+                                    class="shrink-0 text-left text-sm text-gray-600 dark:text-gray-300">
                                     {{ col.title }}
                                 </span>
                                 <!--datetime-->
@@ -1543,7 +1551,9 @@
                                             v-if="!action.condition || action.condition_value == row[action.condition]">
                                             <i :class="action.icon" aria-hidden="true"></i>
                                             <!-- En tarjetas hay espacio: la acción lleva su nombre (más fácil de entender) -->
-                                            <span v-if="tarjetas">{{ action.title }}</span>
+                                            <span v-if="tarjetas || col.buttons?.some(b => b.menu)" class="ms-1">
+                                                {{ action.title }}
+                                            </span>
                                         </button>
                                     </template>
                                     <template v-if="gruposMenu(col.buttons ?? [], row).length > 0">
@@ -1586,7 +1596,9 @@
                                     </template>
                                 </div>
                                 <!--others-->
-                                <div v-else class="text-gray-700 dark:text-gray-300">
+                                <div
+                                    v-else
+                                    :class="tarjetas && esTituloTarjeta(col) ? '' : 'text-gray-700 dark:text-gray-300'">
                                     {{ row[col.field] }}
                                 </div>
                             </td>
@@ -1810,7 +1822,10 @@
         </div>
 
         <!-- Pagination -->
-        <nav ref="pieTabla" class="flex flex-col md:flex-row justify-between items-center w-full px-2 gap-4">
+        <nav
+            v-show="Number(data.meta?.total ?? 0) > 0"
+            ref="pieTabla"
+            class="flex flex-col md:flex-row justify-between items-center w-full px-2 gap-4">
             <div
                 class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 bg-white dark:bg-[#0a0a0a] px-4 py-2 rounded-xl shadow-xs border border-gray-100 dark:border-gray-800">
                 <span>Mostrando</span>

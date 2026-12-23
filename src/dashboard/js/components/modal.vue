@@ -418,7 +418,7 @@
                     <!-- Modal footer -->
                     <div
                         v-if="showFooter"
-                        class="sticky bottom-0 z-10 flex flex-wrap justify-between gap-2 items-center p-4 md:p-5 border-t border-gray-200 sm:rounded-b bg-white dark:bg-[#050505] dark:border-gray-600">
+                        class="sticky bottom-0 z-10 flex flex-wrap justify-between gap-2 items-center p-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:p-5 border-t border-gray-200 sm:rounded-b bg-white dark:bg-[#050505] dark:border-gray-600">
                         <slot name="modalFooter"></slot>
                     </div>
 

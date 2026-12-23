@@ -55,7 +55,7 @@
         id: 'table',
         tablaTitle: '',
         fieldOrder: 'id',
-        perPage: 5,
+        perPage: 10,
         showPerPage: true,
         showExportExcel: true,
         showSearch: true,
@@ -276,8 +276,18 @@
         }
     });
     onUnmounted(() => observador?.disconnect());
+    // La primera columna (el nombre) encabeza la tarjeta: no necesita etiqueta
+    const TITULO_TARJETA = 'text-base font-semibold text-gray-900 dark:text-white';
+    const esTituloTarjeta = (col: Columna, i: number): boolean => i === 0 && col !== 'acciones';
     const titulo = (col: unknown): string =>
         typeof col === 'string' ? col : String((col as { title?: string } | null)?.title ?? '');
+
+    // Con pocas filas y sin búsqueda, la barra y la paginación solo estorban
+    const hayBarra = computed(
+        () =>
+            (props.showPerPage || props.showExportExcel || props.showSearch) &&
+            (dataInputValue.value.length > PAGINATION.MIN_FILAS_BARRA || data.meta.filter !== ''),
+    );
 
     const classLineTable = (item: any): string => {
         if (itemSelected.value?.fieldCompare !== undefined && itemSelected.value.id === item.id) {
@@ -288,10 +298,10 @@
 </script>
 
 <template>
-    <div class="flex flex-col space-y-6">
+    <div class="flex flex-col space-y-4">
         <slot name="buttons"></slot>
         <div
-            v-if="showPerPage || showExportExcel || showSearch"
+            v-if="hayBarra"
             class="flex items-center justify-between flex-wrap gap-4 bg-white dark:bg-[#0a0a0a] p-4 rounded-2xl shadow-xs border border-gray-100 dark:border-gray-800">
             <dropDown
                 v-if="showPerPage"
@@ -301,7 +311,7 @@
                 from="per_page"
                 :list="showPerPages" />
 
-            <!-- input buscar: Enter o la lupa aplican la búsqueda -->
+            <!-- Los datos ya están aquí: se filtra mientras se escribe -->
             <div v-if="showSearch" class="relative w-full md:w-auto">
                 <input
                     :id="id + '_table-search-users'"
@@ -313,7 +323,7 @@
                     ]"
                     placeholder="Buscar..."
                     aria-label="Buscar en la tabla"
-                    @keyup.enter="setFilter" />
+                    @input="setFilter" />
                 <div class="absolute inset-y-0 right-0 flex items-center gap-0.5 pr-1.5">
                     <button
                         v-if="data.meta.filter"
@@ -337,14 +347,17 @@
         </div>
         <div
             ref="caja"
-            class="relative isolate min-h-[320px] overflow-auto rounded-2xl border border-gray-100 dark:border-gray-800 shadow-xl bg-white dark:bg-[#0a0a0a] w-full">
+            tabindex="0"
+            role="region"
+            :aria-label="tablaTitle || 'Tabla de datos'"
+            class="relative isolate overflow-auto rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#0a0a0a] w-full">
             <table
                 class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400"
                 :class="tarjetas ? 'block' : 'table-auto'">
                 <caption
                     v-if="tablaTitle !== ''"
                     :class="tarjetas ? 'block' : ''"
-                    class="p-5 text-lg font-bold text-left text-gray-900 bg-white dark:text-white dark:bg-[#0a0a0a] border-b border-gray-100 dark:border-gray-800">
+                    class="px-4 py-3 text-base font-bold text-left text-gray-900 bg-white dark:text-white dark:bg-[#0a0a0a] border-b border-gray-100 dark:border-gray-800">
                     <div class="flex justify-between items-center w-full">
                         <div class="flex items-center gap-2">
                             <div class="w-1 h-6 bg-brand rounded-full"></div>
@@ -373,14 +386,18 @@
                 </thead>
                 <thead
                     v-if="!tarjetas"
-                    class="sticky top-0 z-20 text-xs text-white uppercase bg-black dark:bg-black/90 border-b-2 border-brand">
+                    class="sticky top-0 z-20 text-xs text-gray-600 bg-gray-50 dark:bg-gray-900 dark:text-gray-300 border-b border-gray-200 dark:border-gray-700">
                     <tr>
                         <th
                             v-for="(col, index) in data.columns"
                             :key="index + '_col'"
-                            :class="[smallLine ? 'py-2 px-3' : 'py-4 px-6', 'font-bold tracking-wider']"
+                            :class="[
+                                smallLine ? 'py-2 px-3' : 'py-3 px-4',
+                                'font-semibold',
+                                col === 'acciones' ? 'sticky right-0 bg-gray-50 dark:bg-gray-900' : '',
+                            ]"
                             scope="col">
-                            {{ typeof col === 'string' ? col : col.title }}
+                            {{ col === 'acciones' ? 'Acciones' : titulo(col) }}
                         </th>
                     </tr>
                 </thead>
@@ -408,14 +425,16 @@
                                     ? [
                                           'flex items-start gap-4 py-1.5 text-right',
                                           col === 'acciones' ? 'justify-end pt-3' : 'justify-between',
+                                          esTituloTarjeta(col, key) ? TITULO_TARJETA : '',
                                       ]
-                                    : smallLine
-                                      ? 'py-2 px-3'
-                                      : 'py-4 px-6'
+                                    : [
+                                          smallLine ? 'py-2 px-3' : 'py-3 px-4',
+                                          col === 'acciones' ? 'sticky right-0 bg-white dark:bg-[#0a0a0a]' : '',
+                                      ]
                             ">
                             <span
-                                v-if="tarjetas && col !== 'acciones'"
-                                class="shrink-0 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
+                                v-if="tarjetas && col !== 'acciones' && !esTituloTarjeta(col, key)"
+                                class="shrink-0 text-left text-sm text-gray-600 dark:text-gray-300">
                                 {{ titulo(col) }}
                             </span>
                             <div v-if="col === 'acciones'" class="flex justify-end gap-2" v-html="row[key]"></div>
@@ -428,7 +447,10 @@
             </table>
         </div>
 
-        <nav class="flex flex-col md:flex-row justify-between items-center w-full px-2 gap-4">
+        <nav
+            v-if="data.meta.total > 0"
+            aria-label="Páginas de la tabla"
+            class="flex flex-col md:flex-row justify-between items-center w-full px-2 gap-4">
             <span
                 class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 bg-white dark:bg-[#0a0a0a] px-4 py-2 rounded-xl shadow-xs border border-gray-100 dark:border-gray-800">
                 Mostrando
@@ -441,6 +463,7 @@
             </span>
 
             <ul
+                v-if="data.meta.total_pages > 1"
                 class="inline-flex flex-wrap justify-center items-center -space-x-px rtl:space-x-reverse text-sm bg-white dark:bg-[#0a0a0a] rounded-xl shadow-xs border border-gray-100 dark:border-gray-800 p-1">
                 <li>
                     <a

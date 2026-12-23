@@ -26,7 +26,7 @@
     const volver = computed(() => props.items.findLast(item => item.type === 'link' && item.link !== ''));
 </script>
 <template>
-    <div class="mx-2 my-2 sm:mx-4 sm:my-4 lg:flex lg:justify-between max-sm:flex-col max-sm:flex-wrap">
+    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
         <div class="flex gap-2 items-center min-w-0">
             <VersaLink
                 v-if="volver"
