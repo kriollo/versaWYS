@@ -154,8 +154,8 @@ class Notificaciones extends VersaORMModel
         $abiertas = self::getAll("SELECT referencia FROM notificaciones WHERE id_empresa = ? AND referencia LIKE 'aviso:%' AND resuelta_at IS NULL", [
             $idEmpresa,
         ]);
-        foreach (array_diff(array_column($abiertas, 'referencia'), $vigentes) as $referencia) {
-            self::resolver($idEmpresa, (string) $referencia);
+        foreach (array_diff(array_map(strval(...), array_column($abiertas, 'referencia')), $vigentes) as $referencia) {
+            self::resolver($idEmpresa, $referencia);
         }
     }
 
@@ -175,7 +175,7 @@ class Notificaciones extends VersaORMModel
             $niveles,
         )));
 
-        return ['no_leidas' => (int) array_sum($niveles), 'nivel' => $nivel[0] ?? null];
+        return ['no_leidas' => array_sum(array_map(intval(...), $niveles)), 'nivel' => $nivel[0] ?? null];
     }
 
     /** Las más recientes visibles, con su lectura. @return list<array<string, mixed>> */

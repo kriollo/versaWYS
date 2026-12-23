@@ -104,7 +104,7 @@ class AuthMiddleware extends AuthProducto
     /**
      * Check if the email parameter is present and valid in the request.
      *
-     * @return array|null returns an array with error details if the email parameter is missing or invalid, or null if the email parameter is present and valid
+     * @return true|array true if the email parameter is present and valid, or an array with error details if it is missing or invalid
      */
     public function checkMail(): true|array
     {

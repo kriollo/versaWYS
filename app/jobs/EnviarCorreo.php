@@ -57,10 +57,24 @@ final readonly class EnviarCorreo implements Job
             );
         }
 
-        $adjuntos = array_values(array_filter((array) ($data['adjuntos'] ?? []), is_file(...)));
+        $adjuntos = $this->adjuntos($data);
         if ($adjuntos !== []) {
             array_map(unlink(...), $adjuntos);
         }
+    }
+
+    /**
+     * Los adjuntos que siguen en disco.
+     *
+     * @param array<array-key, mixed> $data
+     * @return list<string>
+     */
+    private function adjuntos(array $data): array
+    {
+        return array_values(array_filter(
+            array_filter((array) ($data['adjuntos'] ?? []), is_string(...)),
+            static fn(string $ruta): bool => is_file($ruta),
+        ));
     }
 
     /** @param array<array-key, mixed> $data */
@@ -78,7 +92,7 @@ final readonly class EnviarCorreo implements Job
             (array) ($data['images_embed'] ?? []),
             static fn(mixed $img): bool => is_array($img) && is_file((string) ($img['path'] ?? '')),
         ));
-        $adjuntos = array_values(array_filter((array) ($data['adjuntos'] ?? []), is_file(...)));
+        $adjuntos = $this->adjuntos($data);
         $baja = (string) ($data['baja'] ?? '');
 
         if ($type === 'twig') {

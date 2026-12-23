@@ -115,23 +115,25 @@ class DatabaseBackupService
             return ['success' => false, 'message' => self::UNSUPPORTED];
         }
 
+        $archivo = $uploadedFile->getTmpName();
+        if ($archivo === '') {
+            return ['success' => false, 'message' => 'No se recibió el archivo.'];
+        }
+
         if (!$this->isMysql()) {
-            $this->stripTransactionTimeout($uploadedFile->getTmpName());
+            $this->stripTransactionTimeout($archivo);
         }
 
         $result = $this->isMysql()
             // El cliente mysql lee el dump por stdin
-            ? $this->runProcess(
-                ['mysql', ...$this->connectionArgs(), $this->db()['database'] ?? ''],
-                $uploadedFile->getTmpName(),
-            )
+            ? $this->runProcess(['mysql', ...$this->connectionArgs(), $this->db()['database'] ?? ''], $archivo)
             : $this->runProcess([
                 'psql',
                 ...$this->connectionArgs(),
                 '--set=ON_ERROR_STOP=1',
                 '--single-transaction',
                 '--quiet',
-                '--file=' . $uploadedFile->getTmpName(),
+                '--file=' . $archivo,
             ]);
 
         if ($result['exit_code'] !== 0) {
@@ -224,7 +226,7 @@ class DatabaseBackupService
      * Ejecuta el cliente de BD sin exponer la contraseña en la línea de comandos: viaja en
      * variables de entorno del proceso hijo (PGPASSWORD / MYSQL_PWD).
      *
-     * @param string|null $stdinFile Archivo que se entrega al proceso por stdin
+     * @param non-empty-string|null $stdinFile Archivo que se entrega al proceso por stdin
      */
     private function runProcess(array $command, ?string $stdinFile = null): array
     {

@@ -7,6 +7,7 @@ namespace app\middleware;
 use app\models\Empresas;
 use versaWYS\kernel\GlobalMiddleware;
 use versaWYS\kernel\helpers\Functions;
+use versaWYS\kernel\Request;
 use versaWYS\kernel\Tenant;
 
 /**
@@ -46,6 +47,7 @@ abstract class EmpresasMiddlewareBase extends GlobalMiddleware
 
     public function validateParamsEditEmpresa(): true|array
     {
+        /** @var Request $request */
         global $request;
 
         $params = $request->getAllParams();
@@ -76,6 +78,7 @@ abstract class EmpresasMiddlewareBase extends GlobalMiddleware
 
     public function validateParamsChangeStatus(): true|array
     {
+        /** @var Request $request */
         global $request;
 
         $params = $request->getAllParams();
@@ -99,6 +102,7 @@ abstract class EmpresasMiddlewareBase extends GlobalMiddleware
 
     public function validateParamsSaveModuloEmpresaAsociado(): true|array
     {
+        /** @var Request $request */
         global $request;
 
         $params = $request->getAllParams();
