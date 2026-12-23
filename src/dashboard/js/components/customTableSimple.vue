@@ -4,9 +4,9 @@
     * @typedef {Object} Props
     * @property {String} id - Id de la tabla
     * @property {String} tablaTitle - Titulo de la tabla
-    * @property {Array} columns - Columnas de la tabla
+    * @property {Array} columns - Columnas de la tabla. En { field, title, ordenarPor }, ordenarPor ordena por otro campo
     * @property {Array} dataInput - Datos de la tabla
-    * @property {String} fieldOrder - Campo de orden
+    * @property {String} fieldOrder - Sin efecto: los datos llegan ordenados y el usuario reordena desde el encabezado
     * @property {Number} perPage - Registros por página
     * @property {Boolean} showPerPage - Mostrar registros por página
     * @property {Boolean} showExportExcel - Mostrar exportar a excel
@@ -34,7 +34,7 @@
     }
 
     // Una columna es el título (la celda sale de la fila por posición) o { field, title } (por nombre)
-    type Columna = string | { field: string; title: string };
+    type Columna = string | { field: string; title: string; ordenarPor?: string };
     interface Props {
         id?: string;
         tablaTitle?: string;
@@ -73,7 +73,6 @@
     const {
         tablaTitle,
         id,
-        fieldOrder,
         perPage,
         showPerPage,
         showExportExcel,
@@ -88,7 +87,6 @@
 
     const columnsValue = computed(() => columns.value ?? []);
     const dataInputValue = computed(() => dataInput.value ?? []);
-    const fieldOrderValue = computed(() => fieldOrder.value ?? 'id');
     const perPageValue = computed(() => perPage.value ?? 5);
 
     const showPerPages = [...PAGINATION.PER_PAGE_OPTIONS];
@@ -105,7 +103,7 @@
             filter: string;
             from: number;
             to: number;
-            order: string[];
+            order: [string, 'asc' | 'desc'];
         };
     }
 
@@ -121,9 +119,57 @@
             filter: '',
             from: 0,
             to: 0,
-            order: [`${fieldOrderValue.value}`, 'asc'],
+            order: ['', 'asc'],
         },
     });
+
+    const claveColumna = (col: Columna): string => (typeof col === 'string' ? col : col.field);
+    const MESES = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' ');
+    const comparador = new Intl.Collator('es', { numeric: true, sensitivity: 'base' });
+
+    // Las celdas llegan con formato: $1.234, 10,5, 31-12-2026 o «Noviembre 2026» se ordenan por su valor
+    const valorOrden = (celda: unknown): number | string | null => {
+        const texto = String(celda ?? '').trim();
+        if (typeof celda === 'number' || texto === '' || texto === '—' || texto === '-') {
+            return typeof celda === 'number' ? celda : null;
+        }
+        if (/^-?\$?\s?-?\d{1,3}(\.\d{3})+(,\d+)?%?$/.test(texto) || /^-?\$?\s?-?\d+([.,]\d+)?%?$/.test(texto)) {
+            const miles = /\.\d{3}(\D|$)/.test(texto);
+            return Number((miles ? texto.replaceAll('.', '') : texto).replaceAll(/[$\s%]/g, '').replace(',', '.'));
+        }
+        const fecha = /^(\d{1,2})[-/](\d{1,2})[-/](\d{4})(.*)$/.exec(texto);
+        if (fecha) {
+            return `${fecha[3]}-${fecha[2]?.padStart(2, '0')}-${fecha[1]?.padStart(2, '0')}${fecha[4]}`;
+        }
+        const [mes = '', anio = ''] = texto.toLowerCase().split(' ');
+        return MESES.includes(mes) && /^\d{4}$/.test(anio)
+            ? `${anio}-${String(MESES.indexOf(mes) + 1).padStart(2, '0')}`
+            : texto;
+    };
+
+    const ordenarFilas = (filas: any[]): any[] => {
+        const [clave, sentido] = data.meta.order;
+        const indice = data.columns.findIndex(col => claveColumna(col) === clave);
+        const col = data.columns[indice];
+        if (clave === '' || col === undefined) {
+            return filas;
+        }
+        const campo = typeof col === 'string' ? indice : (col.ordenarPor ?? col.field);
+        const signo = sentido === 'asc' ? 1 : -1;
+        return filas
+            .map(fila => ({ fila, valor: valorOrden(fila[campo]) }))
+            .toSorted(({ valor: a }, { valor: b }) => {
+                // Sin dato, al final en ambos sentidos
+                if (a === null || b === null) {
+                    return Number(a === null) - Number(b === null);
+                }
+                return (
+                    signo *
+                    (typeof a === 'number' && typeof b === 'number' ? a - b : comparador.compare(String(a), String(b)))
+                );
+            })
+            .map(({ fila }) => fila);
+    };
 
     const dataTemp = ref<any[]>([]);
     const refreshData = () => {
@@ -137,6 +183,7 @@
         } else {
             dataTemp.value = dataInputValue.value;
         }
+        dataTemp.value = ordenarFilas(dataTemp.value);
         // Paginación
         const start = (data.meta.page - PAGINATION.DEFAULT_PAGE) * data.meta.per_page;
         const end = data.meta.page * data.meta.per_page;
@@ -199,13 +246,18 @@
         data.meta.page = PAGINATION.DEFAULT_PAGE;
         refreshData();
     };
-    const setOrder = (field: string, order: string) => {
+    const setOrder = (col: Columna) => {
+        const clave = claveColumna(col);
+        const [actual, sentido] = data.meta.order;
         data.meta.page = PAGINATION.DEFAULT_PAGE;
-
-        const newOrder = data.meta.order[PAGINATION.ARRAY_FIRST_INDEX] !== field ? 'asc' : order;
-
-        data.meta.order = [field, newOrder];
+        data.meta.order = [clave, actual === clave && sentido === 'asc' ? 'desc' : 'asc'];
         refreshData();
+    };
+    const sentidoOrden = (col: Columna): 'ascending' | 'descending' | undefined => {
+        if (data.meta.order[0] !== claveColumna(col)) {
+            return undefined;
+        }
+        return data.meta.order[1] === 'asc' ? 'ascending' : 'descending';
     };
     const changePage = (page: number | string) => {
         let goPage = GLOBAL_CONSTANTS.ZERO;
@@ -396,8 +448,28 @@
                                 'font-semibold',
                                 col === 'acciones' ? 'sticky right-0 bg-gray-50 dark:bg-gray-900' : '',
                             ]"
+                            :aria-sort="sentidoOrden(col)"
                             scope="col">
-                            {{ col === 'acciones' ? 'Acciones' : titulo(col) }}
+                            <template v-if="col === 'acciones'">Acciones</template>
+                            <button
+                                v-else
+                                type="button"
+                                class="group flex items-center gap-2 text-left font-semibold cursor-pointer select-none hover:text-gray-900 dark:hover:text-white"
+                                title="Ordenar por esta columna"
+                                @click="setOrder(col)">
+                                {{ titulo(col) }}
+                                <span
+                                    class="flex flex-col transition-opacity group-hover:opacity-100"
+                                    :class="sentidoOrden(col) ? 'opacity-100' : 'opacity-30'"
+                                    aria-hidden="true">
+                                    <i
+                                        class="bi bi-caret-up-fill text-[0.5rem] leading-none"
+                                        :class="sentidoOrden(col) === 'ascending' ? 'text-brand' : ''"></i>
+                                    <i
+                                        class="bi bi-caret-down-fill text-[0.5rem] leading-none"
+                                        :class="sentidoOrden(col) === 'descending' ? 'text-brand' : ''"></i>
+                                </span>
+                            </button>
                         </th>
                     </tr>
                 </thead>
