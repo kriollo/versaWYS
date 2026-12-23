@@ -253,6 +253,17 @@
         data.meta.order = [clave, actual === clave && sentido === 'asc' ? 'desc' : 'asc'];
         refreshData();
     };
+    // En tarjetas no hay encabezados: la columna se elige en una lista ('' = orden original)
+    const elegirOrden = (e: Event) => {
+        data.meta.page = PAGINATION.DEFAULT_PAGE;
+        data.meta.order = [(e.target as HTMLSelectElement).value, 'asc'];
+        refreshData();
+    };
+    const invertirOrden = () => {
+        data.meta.page = PAGINATION.DEFAULT_PAGE;
+        data.meta.order = [data.meta.order[0], data.meta.order[1] === 'asc' ? 'desc' : 'asc'];
+        refreshData();
+    };
     const sentidoOrden = (col: Columna): 'ascending' | 'descending' | undefined => {
         if (data.meta.order[0] !== claveColumna(col)) {
             return undefined;
@@ -396,6 +407,38 @@
                     </button>
                 </div>
             </div>
+        </div>
+        <div v-if="tarjetas && data.meta.total > 1" class="flex items-center gap-2">
+            <label :for="id + '_orden'" class="shrink-0 text-sm text-gray-600 dark:text-gray-300">Ordenar por</label>
+            <select
+                :id="id + '_orden'"
+                :value="data.meta.order[0]"
+                class="min-h-11 min-w-0 flex-1 rounded-xl border border-gray-200 bg-white px-3 text-base text-gray-900 focus:border-brand focus:ring-2 focus:ring-brand dark:border-gray-800 dark:bg-gray-900 dark:text-white"
+                @change="elegirOrden">
+                <option value="">Orden original</option>
+                <option
+                    v-for="col in data.columns.filter(c => c !== 'acciones')"
+                    :key="claveColumna(col)"
+                    :value="claveColumna(col)">
+                    {{ titulo(col) }}
+                </option>
+            </select>
+            <button
+                v-if="data.meta.order[0] !== ''"
+                type="button"
+                data-invertir
+                class="flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-gray-200 bg-white text-gray-700 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-200"
+                :aria-label="
+                    data.meta.order[1] === 'asc'
+                        ? 'Orden ascendente. Cambiar a descendente'
+                        : 'Orden descendente. Cambiar a ascendente'
+                "
+                @click="invertirOrden">
+                <i
+                    class="bi text-lg"
+                    :class="data.meta.order[1] === 'asc' ? 'bi-sort-down-alt' : 'bi-sort-down'"
+                    aria-hidden="true"></i>
+            </button>
         </div>
         <div
             ref="caja"
