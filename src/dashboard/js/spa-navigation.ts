@@ -732,6 +732,17 @@ class SPANavigation {
      * Inserta HTML de forma segura utilizando DOMParser y ejecuta scripts inline correctamente
      */
     private safeInsertHTML(container: HTMLElement, htmlContent: string): void {
+        // Antes de vaciar: Vue recorre sus nodos al desmontar y falla si ya no están en la página
+        // Solo la app de la página: la barra superior tiene sus propias apps y no se tocan al navegar
+        const contenedorVue = document.querySelector<Element & { __vue_app__?: { unmount: () => void } }>(
+            DOM_SELECTORS.MAIN_CONTENT,
+        );
+        try {
+            contenedorVue?.__vue_app__?.unmount();
+        } catch (error) {
+            console.warn('Error al desmontar instancia de Vue:', error);
+        }
+
         // Limpiar contenido anterior
         container.innerHTML = '';
 
@@ -834,16 +845,6 @@ class SPANavigation {
 
     private loadVueModule(modulePath: string): void {
         try {
-            // Solo la app de la página: la barra superior tiene sus propias apps y no se tocan al navegar
-            const contenedorVue = document.querySelector(DOM_SELECTORS.MAIN_CONTENT) as
-                | (Element & { __vue_app__?: { unmount: () => void } })
-                | null;
-            try {
-                contenedorVue?.__vue_app__?.unmount();
-            } catch (error) {
-                console.warn('Error al desmontar instancia de Vue:', error);
-            }
-
             // Verificar que el contenedor existe
             const container = document.querySelector(DOM_SELECTORS.MAIN_CONTENT);
             if (!container) {
