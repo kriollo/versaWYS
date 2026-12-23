@@ -43,9 +43,8 @@ jobs:
       - run: composer install --no-interaction --no-progress
       - run: composer audit
       # mago fmt (formato, el mismo de los proyectos) y pest (tests); el análisis estático del kernel corre en versawys-kernel
+      # Las pruebas corren en PostgreSQL, el motor de producción
       - run: composer check
-      # La misma suite con la base de prueba en PostgreSQL, el motor de producción
-      - run: composer test
         env:
           VERSA_TEST_DB: 127.0.0.1:55433:panel:postgres:prueba-local
 
