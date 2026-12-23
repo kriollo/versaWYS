@@ -259,10 +259,11 @@ html.dark :is([type='checkbox'], [type='radio']):not(:checked) {
     }
 }
 
-@media (pointer: coarse) {
-    #main-content td button {
-        min-width: 2.25rem;
-        min-height: 2.25rem;
+@media (pointer: coarse), (max-width: 639px) {
+    /* :not() iguala la especificidad de la regla de textos pequeños de arriba, que las dejaba en 1.5rem */
+    #main-content td button:not(.text-sm.inline-block) {
+        min-width: 2.75rem;
+        min-height: 2.75rem;
     }
 }
 
