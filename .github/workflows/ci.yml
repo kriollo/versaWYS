@@ -22,7 +22,7 @@ jobs:
         image: postgres:16-alpine
         env:
           POSTGRES_PASSWORD: prueba-local
-          POSTGRES_DB: panel
+          POSTGRES_DB: panel_test
         ports: ["55433:5432"]
         options: --health-cmd pg_isready --health-interval 2s --health-timeout 5s --health-retries 15
     env:
@@ -46,7 +46,7 @@ jobs:
       # Las pruebas corren en PostgreSQL, el motor de producción
       - run: composer check
         env:
-          VERSA_TEST_DB: 127.0.0.1:55433:panel:postgres:prueba-local
+          VERSA_TEST_DB: 127.0.0.1:55433:panel_test:postgres:prueba-local
 
   frontend:
     runs-on: ubuntu-latest
