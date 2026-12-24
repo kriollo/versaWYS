@@ -3,6 +3,7 @@ import { html } from 'code-tag';
 import { $dom } from '@/dashboard/js/composables/dom';
 import { API_RESPONSE_CODES, GLOBAL_CONSTANTS } from '@/dashboard/js/constants';
 import { getPanelUrl, versaAlert, versaFetch } from '@/dashboard/js/functions';
+import { pedirCodigo } from '@/dashboard/js/login/pedirCodigo';
 import type { VersaParamsFetch } from '@/dashboard/types/versaTypes';
 
 // Login Form
@@ -80,15 +81,23 @@ if (login) {
             `;
             return false;
         }
-        versaAlert({
-            message: data.message,
-            type: 'success',
-            callback: () => {
-                globalThis.location.href = `/${panelUrl}/${data.redirect?.startsWith('/') ? data.redirect.slice(1) : data.redirect || `dashboard`}`;
-            },
-        });
+        if (data.data?.dos_pasos) {
+            pedirCodigo(formulario, entrar);
+            return;
+        }
+        entrar(data);
     });
 }
+
+const entrar = (data: { message: string; redirect?: string }): void => {
+    versaAlert({
+        message: data.message,
+        type: 'success',
+        callback: () => {
+            globalThis.location.href = `/${panelUrl}/${data.redirect?.startsWith('/') ? data.redirect.slice(1) : data.redirect || `dashboard`}`;
+        },
+    });
+};
 
 // Show Password
 const showPass = $dom('#togglePassword');

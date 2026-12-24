@@ -9,12 +9,14 @@ use app\models as Models;
 use app\services\MailService;
 use Exception;
 use InvalidArgumentException;
+use Override;
 use Throwable;
 use versaWYS\kernel\CacheUsers;
 use versaWYS\kernel\Cookie;
 use versaWYS\kernel\GlobalControllers;
 use versaWYS\kernel\GlobalMiddleware;
 use versaWYS\kernel\helpers\Functions;
+use versaWYS\kernel\IngresoDosPasos;
 use versaWYS\kernel\Loggin;
 use versaWYS\kernel\NotFound;
 use versaWYS\kernel\Queue;
@@ -28,6 +30,8 @@ use versaWYS\kernel\Session;
  */
 abstract class DashBoardBase extends GlobalControllers
 {
+    use IngresoDosPasos;
+
     /**
      * Renders the login view for the dashboard.
      * SPA navigation is handled automatically by versaTwig::render().
@@ -119,26 +123,13 @@ abstract class DashBoardBase extends GlobalControllers
 
             $remember = $params['remember'] ?? 'off';
 
-            $session->setUserSession($user, $remember);
-
-            $attemps = $session->getAllAttempts();
-            $session->restoreAttempts($attemps, $params['email']);
-
-            $userModel->updateLastLogin($user['id']);
-
             // Hash de un algoritmo o costo anterior: único momento en que se tiene la contraseña para renovarlo
             if (Functions::needsRehash($user['password'])) {
                 $userModel->rehashPassword((int) $user['id'], $params['password']);
             }
 
-            $session->set('id_user', $user['id']);
-            $session->set('empresa_id', $user['id_empresa']);
-
-            Response::json([
-                'success' => 1,
-                'message' => 'Autenticación correcta',
-                'redirect' => $user['pagina_inicio'],
-            ], 200);
+            // Abre la sesión, o pide antes el código a quien activó la verificación en dos pasos
+            $this->continuarIngreso($user, Functions::text($remember));
         } catch (Throwable $throwable) {
             Response::json([
                 'success' => 0,
@@ -148,6 +139,30 @@ abstract class DashBoardBase extends GlobalControllers
                 ],
             ], $throwable->getCode());
         }
+    }
+
+    /**
+     * Solo la llama continuarIngreso(): nadie más abre una sesión del panel.
+     *
+     * @throws \VersaORM\VersaORMException
+     */
+    #[Override]
+    protected function abrirSesion(array $user, string $remember): void
+    {
+        /** @var Session $session */
+        global $session;
+
+        $session->setUserSession($user, $remember);
+        $session->restoreAttempts($session->getAllAttempts(), Functions::text($user['email']));
+        (new Models\Users())->updateLastLogin((int) Functions::text($user['id']));
+        $session->set('id_user', $user['id']);
+        $session->set('empresa_id', $user['id_empresa']);
+
+        Response::json([
+            'success' => 1,
+            'message' => 'Autenticación correcta',
+            'redirect' => $user['pagina_inicio'],
+        ], 200);
     }
 
     /**

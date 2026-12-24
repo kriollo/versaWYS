@@ -6,6 +6,7 @@
     import { $dom } from '@/dashboard/js/composables/dom';
     import { API_RESPONSE_CODES } from '@/dashboard/js/constants';
     import { versaAlert, versaFetch, VersaToast } from '@/dashboard/js/functions';
+    import quitarDosPasos from '@/dashboard/js/usuarios/quitarDosPasos.vue';
     import type { AccionData, VersaParamsFetch } from '@/dashboard/types/versaTypes';
 
     interface Props {
@@ -244,6 +245,7 @@
                         required />
                 </div>
             </form>
+            <quitarDosPasos :tokenId="tokenId" />
         </template>
         <template #modalFooter>
             <button

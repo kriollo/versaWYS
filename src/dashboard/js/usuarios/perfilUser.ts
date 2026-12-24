@@ -1,6 +1,14 @@
+import { createApp } from 'vue';
+
 import { $dom, blockedForm, serializeToArray } from '@/dashboard/js/composables/dom';
 import { API_RESPONSE_CODES } from '@/dashboard/js/constants';
 import { showErrorResponse, versaAlert, versaFetch } from '@/dashboard/js/functions';
+import dosPasos from '@/dashboard/js/usuarios/dosPasos.vue';
+
+const $dosPasos = $dom('#dosPasos');
+if ($dosPasos) {
+    createApp(dosPasos).mount($dosPasos);
+}
 
 const $buttonResetPassword = $dom('#resetPassword');
 if ($buttonResetPassword instanceof HTMLButtonElement) {
