@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "24094edde16f425596755c9476eb6bd0",
+    "content-hash": "8addc8f037faf157b0224720cfeb6bb9",
     "packages": [
         {
             "name": "chillerlan/php-qrcode",
@@ -1765,16 +1765,16 @@
         },
         {
             "name": "versawys/kernel",
-            "version": "v4.2.1",
+            "version": "v4.2.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/kriollo/versawys-kernel.git",
-                "reference": "5404810334c23743efca71db21c0a0974a0bfa14"
+                "reference": "6b80e0cc334cba7ae8e28cf09c8b2f2c70756c71"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/kriollo/versawys-kernel/zipball/5404810334c23743efca71db21c0a0974a0bfa14",
-                "reference": "5404810334c23743efca71db21c0a0974a0bfa14",
+                "url": "https://api.github.com/repos/kriollo/versawys-kernel/zipball/6b80e0cc334cba7ae8e28cf09c8b2f2c70756c71",
+                "reference": "6b80e0cc334cba7ae8e28cf09c8b2f2c70756c71",
                 "shasum": ""
             },
             "require": {
@@ -1832,8 +1832,8 @@
                 "issues": "https://github.com/kriollo/versawys-kernel/issues",
                 "source": "https://github.com/kriollo/versawys-kernel"
             },
-            "time": "2026-12-24T16:51:45+00:00",
-            "published-time": "2026-12-24T16:51:51+00:00"
+            "time": "2026-12-24T19:06:10+00:00",
+            "published-time": "2026-12-24T19:06:15+00:00"
         }
     ],
     "packages-dev": [

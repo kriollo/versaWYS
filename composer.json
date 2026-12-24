@@ -7,7 +7,7 @@
         "php": ">=8.4",
         "twig/twig": "^3.31.1",
         "versaorm/versaorm-php": "^2.4.2",
-        "versawys/kernel": "^4.2.1"
+        "versawys/kernel": "^4.2.2"
     },
     "require-dev": {
         "friendsoftwig/twigcs": "^6.7.0",
