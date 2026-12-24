@@ -48,7 +48,7 @@ class Empresa_modulo extends VersaORMModel
      */
     public function all(): array
     {
-        return $this->getAll('SELECT * FROM ' . self::$table);
+        return $this->getAll('SELECT * FROM empresa_modulo');
     }
 
     public function deleteModulosByEmpresa($idEmpresa): void

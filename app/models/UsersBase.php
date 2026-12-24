@@ -251,7 +251,7 @@ abstract class UsersBase extends VersaORMModel
         $user->name = $params['name'];
         // La contraseña solo cambia si se envió una nueva
         if (($params['password'] ?? '') !== '') {
-            $newParams = $this->setUpdatePassword($params['password']);
+            $newParams = $this->setUpdatePassword((string) $params['password']);
             $user->password = $newParams['password'];
             $user->expiration_pass = $newParams['expiration_pass'];
         }
@@ -302,7 +302,7 @@ abstract class UsersBase extends VersaORMModel
     public function updatePassworById(array $params): int|string
     {
         $user = $this->load('versa_users', $params['id'], 'id') ?? throw new NotFound();
-        $newParams = $this->setUpdatePassword($params['password']);
+        $newParams = $this->setUpdatePassword((string) $params['password']);
         $user->password = $newParams['password'];
         $user->expiration_pass = $newParams['expiration_pass'];
         $user->store();

@@ -23,27 +23,27 @@
     },
     "dependencies": {
         "bootstrap-icons": "^1.13.2",
-        "flowbite": "2.2.1",
-        "sweetalert2": "^11.26.27",
-        "vue": "^3.5.47",
+        "flowbite": "5.0.0",
+        "sweetalert2": "^11.26.28",
+        "vue": "^3.5.48",
         "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
     },
     "devDependencies": {
         "@prettier/plugin-php": "^0.26.0",
         "@tailwindcss/cli": "4.3.5",
-        "@trivago/prettier-plugin-sort-imports": "^6.1.2",
+        "@trivago/prettier-plugin-sort-imports": "^7.0.0",
         "@types/node": "^26.6.12",
-        "@vue/compiler-dom": "^3.5.47",
-        "@vue/reactivity": "^3.5.47",
-        "@vue/runtime-core": "^3.5.47",
-        "@vue/runtime-dom": "^3.5.47",
+        "@vue/compiler-dom": "^3.5.48",
+        "@vue/reactivity": "^3.5.48",
+        "@vue/runtime-core": "^3.5.48",
+        "@vue/runtime-dom": "^3.5.48",
         "@zackad/prettier-plugin-twig": "^0.18.1",
         "code-tag": "^1.2.0",
-        "globals": "^17.15.0",
-        "oxfmt": "0.82.0",
-        "oxlint": "1.97.0",
-        "prettier": "3.10.2",
+        "globals": "^17.15.1",
+        "oxfmt": "0.84.0",
+        "oxlint": "1.99.0",
+        "prettier": "3.10.3",
         "tailwindcss": "4.3.5",
-        "versacompiler": "3.3.0"
+        "versacompiler": "3.3.4"
     }
 }
