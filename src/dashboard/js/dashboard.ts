@@ -33,11 +33,9 @@ class DashboardManager {
     }[] = [];
     private isInitialized = false;
     private initializationTimeout: number | null = null;
-    private readonly instanceId: string;
 
     private constructor() {
         // Constructor privado para el patrón Singleton
-        this.instanceId = `dashboard-${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
     }
 
     public static getInstance(): DashboardManager {
