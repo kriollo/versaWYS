@@ -20,8 +20,8 @@ importers:
         specifier: 5.0.0
         version: 5.0.0
       sweetalert2:
-        specifier: ^11.26.28
-        version: 11.26.28
+        specifier: ^11.26.40
+        version: 11.26.40
       vue:
         specifier: ^3.5.48
         version: 3.5.48(typescript@7.1.2)
@@ -1722,8 +1722,8 @@ packages:
     resolution: {integrity: sha512-qpCAvRl9stuOHveKsn7HncJRvv501qIacKzQlO/+Lwxc9+0q2wLyv4Dfvt80/DPn2pqOBsJdDiogXGR9+OvwRw==}
     engines: {node: '>=8'}
 
-  sweetalert2@11.26.28:
-    resolution: {integrity: sha512-UCLlliU5dgAT9BKnCFYVd320uZukb219WyZQD+Tg441FSlR0YekSK25iPr0BaZqQ5Wjbj2ypku72dyEcPaK8lw==}
+  sweetalert2@11.26.40:
+    resolution: {integrity: sha512-T4iZIHLOfou+yp6ZhnOBRDOsWs1N0k1sy8ll6JY/dxcWASAz4Satnz3iUnXK7uEi9mGBZJEagyGC7Xo+np+TmA==}
 
   tailwindcss@4.3.5:
     resolution: {integrity: sha512-FcQk9BuffmEHJP2G0XmB2SplU1aLTI7j07Kunk+U74Ny+XiWOtzXz9aujFZ/avntw1e2cOv/3PkgzflQ7gX2vQ==}
@@ -3205,7 +3205,7 @@ snapshots:
     dependencies:
       has-flag: 4.0.0
 
-  sweetalert2@11.26.28: {}
+  sweetalert2@11.26.40: {}
 
   tailwindcss@4.3.5: {}
 

@@ -24,7 +24,7 @@
     "dependencies": {
         "bootstrap-icons": "^1.13.2",
         "flowbite": "5.0.0",
-        "sweetalert2": "^11.26.28",
+        "sweetalert2": "^11.26.40",
         "vue": "^3.5.48",
         "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
     },
